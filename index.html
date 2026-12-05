@@ -1,19 +1,1383 @@
 <!doctype html>
-<html lang="ja">
-<head>
+<html lang="ja"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="MBTI・エニアグラム・ソシオニクスを図解とタイプカードで学ぶ、日本語の入門書。">
-<title>類型の教科書</title>
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="icon" href="data:,">
+<title>類型の教科書 — MBTI・エニアグラム・ソシオニクス入門</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffaf1; --bg2:#fdf0dd; --card:#ffffff; --ink:#4a3f35; --ink2:#8a7a68; --line:#f0dcc0;
+  --mbti:#2e8b8b; --mbti-bg:#e2f3f1; --enn:#d97b3f; --enn-bg:#fdeeda; --soc:#6f9e4a; --soc-bg:#ecf3df;
+  --warn:#b3543f; --warn-bg:#fdeae3; --gold:#bd942a;
+  --pink:#e58aa5; --pink-bg:#fdeef3; --pink-ink:#c05b7e;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#262019; --bg2:#2f2820; --card:#332b23; --ink:#f3e9dc; --ink2:#c6b198; --line:#504335;
+  --mbti:#6fd1c8; --mbti-bg:#1d3331; --enn:#f0a868; --enn-bg:#3a2a18; --soc:#a8d184; --soc-bg:#2c3a1e;
+  --warn:#f0988a; --warn-bg:#3d2320; --gold:#e3c56a;
+  --pink:#f0a8c0; --pink-bg:#382630; --pink-ink:#f0a8c0; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;line-height:1.85;font-size:16px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+h1,h2,h3,h4{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;line-height:1.4;color:var(--ink)}
+a{color:var(--mbti)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.top .wrap{display:flex;gap:4px;padding-top:8px;padding-bottom:8px;align-items:center}
+nav.top a{color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:700;padding:6px 10px;border-radius:999px}
+nav.top a:hover{background:var(--bg2)}
+nav.top .brand{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:900;margin-right:8px}
+.hero{padding:52px 0 36px;border-bottom:3px dotted var(--line)}
+.hero .kicker{font-size:.85rem;font-weight:700;letter-spacing:.12em;color:var(--enn)}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);margin:.2em 0 .3em;font-weight:900}
+.hero p.lead{font-size:1.08rem;max-width:44em;color:var(--ink)}
+.notice{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 20px;margin:24px 0}
+.notice strong{color:var(--warn)}
+section.chapter{padding:52px 0 8px}
+.ch-head{display:flex;gap:16px;align-items:center;border-bottom:3px dotted var(--line);padding-bottom:12px;margin-bottom:22px}
+.ch-num{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;font-size:1rem;padding:6px 14px;border-radius:999px;color:#fff;flex:none}
+.ch-mbti .ch-num{background:var(--mbti)} .ch-enn .ch-num{background:var(--enn)} .ch-soc .ch-num{background:var(--soc)} .ch-mix .ch-num{background:var(--gold)} .ch-app .ch-num{background:var(--ink2)}
+.ch-head h2{margin:0;font-size:clamp(1.5rem,4vw,2rem)}
+.ch-head p{margin:0;color:var(--ink2);font-size:.92rem}
+h3.sub{font-size:1.2rem;margin:36px 0 10px;padding:6px 14px;border-left:none;border-radius:12px;background:var(--bg2)}
+.ch-mbti h3.sub{background:var(--mbti-bg)} .ch-enn h3.sub{background:var(--enn-bg)} .ch-soc h3.sub{background:var(--soc-bg)}
+p{margin:.6em 0}
+.small{font-size:.86rem;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.lens{border-radius:var(--radius);padding:20px;border:1.5px solid}
+.lens h3{margin:0 0 6px;font-size:1.15rem}
+.lens p{font-size:.93rem}
+.lens .q{font-weight:900;font-size:1.02rem}
+.lens-m{background:var(--mbti-bg);border-color:var(--mbti)} .lens-e{background:var(--enn-bg);border-color:var(--enn)} .lens-s{background:var(--soc-bg);border-color:var(--soc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:18px 0}
+.deep{background:var(--bg2);border:2px dashed var(--line);border-radius:var(--radius);padding:16px 20px;margin:18px 0}
+.deep .tag{display:inline-block;font-size:.75rem;font-weight:900;letter-spacing:.08em;background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.callout{border-radius:var(--radius);padding:18px 20px;margin:18px 0;background:var(--mbti-bg);border:1.5px solid var(--mbti)}
+.func-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0}
+.func{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.func b.code{font-size:1.25rem;font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+.func .kind{font-size:.75rem;font-weight:700;color:var(--ink2)}
+.func p{font-size:.88rem;margin:.3em 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.filters button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:.88rem}
+.filters button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0 8px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:6px}
+.tcard .code{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:900;font-size:1.45rem}
+.tcard .stack{font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.ch-mbti .tcard .stack{color:var(--mbti)} .ch-enn .tcard .stack{color:var(--enn)} .ch-soc .tcard .stack{color:var(--soc)}
+.tcard .catch{font-weight:700;font-size:.98rem}
+.tcard dl{margin:6px 0 0;font-size:.88rem}
+.tcard dt{font-weight:900;font-size:.78rem;letter-spacing:.06em;color:var(--ink2);margin-top:8px}
+.tcard dd{margin:0}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-right:4px;background:var(--bg2);color:var(--ink)}
+ul.tight{margin:.4em 0;padding-left:1.3em} ul.tight li{margin:.25em 0}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+@media(max-width:760px){.case{grid-template-columns:1fr}}
+.case .box{margin:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 48px;color:var(--ink2);font-size:.85rem}
+.src{font-size:.85rem} .src li{margin:.35em 0;word-break:break-all}
+.hedge{font-size:.82rem;background:var(--bg2);border-radius:8px;padding:2px 8px;display:inline-block}
+/* fon-senpai & diagrams */
+.fon-row{display:flex;gap:18px;align-items:center;background:var(--pink-bg);border:2px dashed var(--pink);border-radius:24px;padding:16px 20px;margin:24px 0}
+.fon-row img{width:160px;max-width:44vw;height:auto;flex:none;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(120,80,40,.12)}
+.fon-row .who{font-weight:800;color:var(--pink-ink);font-size:.85rem;letter-spacing:.05em;margin:0 0 2px}
+.fon-row .bubble{margin:0;font-size:.98rem}
+.fon-row.small img{width:120px}
+@media(max-width:640px){.fon-row{flex-direction:column;text-align:left}.fon-row img{width:150px}}
+.fig{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px 20px;margin:24px 0}
+.fig .fig-cap{font-weight:800;text-align:center;margin:0 0 14px;font-size:1.02rem}
+.fig .fig-note{text-align:center;margin:12px 0 0}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.flowfig{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:6px 0}
+.fchip{border-radius:999px;padding:10px 20px;font-weight:800;text-align:center;border:2px solid}
+.fchip small{display:block;font-weight:500;font-size:.78rem}
+.farrow{font-weight:800;color:var(--ink2);font-size:1.2rem}
+.stackfig{max-width:540px;margin:0 auto}
+.sbar{display:flex;align-items:center;gap:12px;margin:9px auto}
+.sbar .bar{border-radius:14px;padding:10px 16px;font-weight:800;color:var(--bg);min-width:0}
+.sbar .lbl{font-size:.85rem;color:var(--ink2);flex:1;min-width:0}
+@media(max-width:640px){
+.sbar{flex-direction:column;align-items:stretch;gap:5px}
+.sbar .bar{width:100%!important;text-align:center}
+}
+.modela{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:580px;margin:0 auto}
+.mcell{border-radius:16px;padding:11px 14px;font-size:.9rem;border:2px solid var(--line)}
+.mcell b{font-size:1rem}
+.mcell .pos{font-size:.75rem;font-weight:800;color:var(--ink2)}
+.roadmap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+/* per-type diagrams (redrawn in this site's own style) */
+.diag-label{font-size:.75rem;font-weight:900;letter-spacing:.07em;color:var(--ink2);margin:10px 0 6px}
+.stack-mini{display:flex;flex-direction:column;gap:5px;margin:4px 0 2px}
+.stack-mini .srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stack-mini .sbar2{border-radius:10px;padding:5px 10px;font-weight:900;font-size:.88rem;color:#fff;white-space:nowrap}
+.stack-mini .srole{font-size:.76rem;color:var(--ink2);font-weight:700}
+.stack-mini .srow.inf .sbar2{background:var(--card)!important;color:var(--warn);border:2px dashed var(--warn)}
+.enn-mini{display:flex;gap:12px;align-items:center;background:var(--bg);border:1.5px dashed var(--line);border-radius:16px;padding:10px 12px;margin:4px 0 2px}
+.enn-mini svg{flex:none}
+.enn-mini .legend{font-size:.78rem;line-height:1.6}
+.enn-mini .legend b{font-size:.82rem}
+.modela-mini{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:4px 0 2px}
+.modela-mini .m2{border-radius:10px;padding:6px 9px;font-size:.84rem;border:1.5px solid var(--line);background:var(--bg)}
+.modela-mini .m2 b{font-size:.95rem}
+.modela-mini .m2 .p{font-size:.68rem;font-weight:900;color:var(--ink2);display:block;letter-spacing:.04em}
+.modela-mini .m2.ego{background:var(--soc-bg);border-color:var(--soc)}
+.modela-mini .m2.polr{background:var(--warn-bg);border-color:var(--warn)}
+.modela-mini .m2.sugg{background:var(--pink-bg);border-color:var(--pink)}
+.modela-mini .blockname{grid-column:1/-1;font-size:.7rem;font-weight:900;letter-spacing:.06em;color:var(--ink2);margin-top:3px}
+.quadra-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:0 auto}
+@media(max-width:520px){.quadra-grid{grid-template-columns:1fr}}
+.qcell{border-radius:16px;padding:12px 14px;border:2px solid var(--line);font-size:.9rem}
+.qcell b{font-size:1rem}
+.axis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}
+@media(max-width:520px){.axis-grid{grid-template-columns:1fr}}
+.acell{border-radius:16px;padding:14px;border:2px solid var(--line);text-align:center}
+.acell .big{font-size:1.5rem;font-weight:900}
+.center-tri{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.center-tri .ccell{flex:1 1 180px;max-width:300px;border-radius:16px;padding:14px;border:2px solid;text-align:center;font-size:.9rem;color:#4a3f35}
+.center-tri .ccell .small{color:#7a6a56}
+/* quadra axes figure */
+.qaxes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.qaxes{grid-template-columns:1fr}}
+.qax-card{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.qax-name{font-weight:900;font-size:1.05rem;margin:0 0 6px}
+.qax-row{margin:10px 0 2px}
+.qax-label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.06em;color:var(--ink2);margin-bottom:3px}
+.qax-bar{display:flex;gap:4px}
+.qp{flex:1 1 0;border-radius:10px;padding:6px 8px;font-size:.8rem;font-weight:700;text-align:center;line-height:1.5;min-width:0}
+.qp.off{background:var(--bg2);color:var(--ink2)}
+.qp.on{color:var(--bg)}
+/* car model figure */
+.car{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:580px;margin:0 auto;border:3px solid var(--line);border-radius:30px;padding:14px;background:var(--bg)}
+.seat{border-radius:16px;padding:12px 14px;font-size:.88rem;border:2px solid var(--line)}
+.seat b{font-size:.98rem}
+.seat.front{background:var(--mbti-bg);border-color:var(--mbti)}
+.seat.back{background:var(--bg2)}
+@media(max-width:480px){.car{grid-template-columns:1fr}}
+/* triads figure */
+.triads{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.triads .tcell{flex:1 1 180px;max-width:300px;border-radius:16px;padding:14px;border:2px solid;text-align:center;font-size:.9rem}
+.triads .tcell b{font-size:1rem}
+/* dual pairs figure */
+.dual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.dpair{border-radius:14px;padding:10px 14px;border:2px solid var(--line);font-size:.9rem;text-align:center;background:var(--bg)}
+.dpair b{font-size:1.05rem;letter-spacing:.03em}
+/* beebe 8-function figure */
+.b8{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.b8row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:640px){.b8row{grid-template-columns:1fr}}
+.b8cell{border-radius:14px;padding:12px 14px;font-size:.88rem;border:2px solid var(--line)}
+.b8cell .tag2{display:inline-block;font-size:.68rem;font-weight:900;letter-spacing:.06em;padding:1px 8px;border-radius:999px;margin-bottom:5px;color:#ffffff}
+.b8cell b{font-size:1rem}
+/* element comparison cards */
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.cmp{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.cmp h4{margin:0 0 4px;font-size:1.15rem}
+.cmp .side{border-radius:12px;padding:9px 12px;font-size:.87rem;margin:8px 0 0}
+.cmp .side .sl{display:block;font-size:.72rem;font-weight:900;letter-spacing:.05em;margin-bottom:2px;color:var(--ink2)}
+.cmp .side.m{background:var(--mbti-bg)}
+.cmp .side.s{background:var(--soc-bg)}
+/* element cube (flat) figure */
+.cube{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:660px;margin:0 auto}
+@media(max-width:520px){.cube{grid-template-columns:1fr}}
+.ccell2{border-radius:16px;padding:12px 14px;border:2px solid var(--line);background:var(--bg)}
+.ccell2 .ch{font-size:.78rem;font-weight:900;color:var(--ink2);letter-spacing:.05em;display:block;margin-bottom:4px}
+.elchip{display:flex;align-items:center;gap:10px;padding:5px 0}
+.elchip .gly{font-size:1.45rem;line-height:1;width:30px;text-align:center;flex:none}
+.elchip .gly svg{vertical-align:middle}
+.elchip b{font-size:1.05rem}
+.elchip span{font-size:.85rem}
+/* maslow pyramid figure */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}
+.pyr .lv{border-radius:14px;padding:10px 16px;text-align:center;font-weight:700;font-size:.92rem;color:#4a3f35;width:100%}
+.pyr .lv b{font-size:1rem}
+.pyr .lv small{display:block;font-weight:500;font-size:.8rem;color:#6b5b49}
+/* quadra x temperament matrix */
+.qm-block{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.qm-name{margin:0 0 6px;font-size:1.02rem}
+.qm-row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1.5px dashed var(--line);font-size:.92rem}
+.qm-t{flex:none;font-weight:900;font-size:.78rem;border-radius:8px;padding:2px 9px;background:var(--bg2);border:1.5px solid var(--line)}
+.qm-type{font-weight:900;letter-spacing:.03em}
+/* tables become stacked cards on narrow screens */
+@media(max-width:640px){
+table{border:none;background:transparent}
+table .thead-row{display:none}
+table tr{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 12px}
+table td,table th{display:block;border:none;padding:4px 0;text-align:left}
+table td::before,table th::before{content:attr(data-th);display:block;font-size:.72rem;font-weight:900;letter-spacing:.07em;color:var(--ink2)}
+table th.rh{font-size:1.08rem;padding-bottom:7px;border-bottom:2px dotted var(--line);margin-bottom:7px}
+table th.rh::before{display:none}
+}
+
+
+/* contrast guard: light text on any dark chip/badge */
+.qp.on,.stack-mini .sbar2{color:#ffffff}
+.deep .tag{color:#fffaf1}
+/* ===== v6 visual-first overhaul ===== */
+body{line-height:1.95}
+p{margin:.9em 0}
+section.chapter{padding:64px 0 12px}
+.fig{padding:26px 22px;margin:30px 0}
+.box,.deep,.callout{margin:24px 0}
+.tcard{padding:20px;gap:8px}
+/* foldable long reads */
+details.more{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:6px 18px 10px;margin:18px 0}
+details.more>summary{cursor:pointer;font-weight:800;font-size:.92rem;padding:10px 0;min-height:2.6rem;display:flex;align-items:center;gap:8px;color:var(--ink)}
+details.more>summary::before{content:"＋";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--line);font-weight:900;flex:none}
+details.more[open ]>summary::before{content:"－"}
+details.more .small,details.more p{font-size:.9rem}
+details.more.deep{background:var(--bg2);border:2px dashed var(--line)}
+details.more.deep>summary{color:var(--ink)}
+/* chapter door strip */
+.door{display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px 18px;margin:6px 0 26px}
+.door img{width:118px;height:88px;object-fit:cover;object-position:top center;flex:none;border-radius:16px;background:#fff}
+.door .door-t{font-weight:900;font-size:1.02rem;margin:0}
+.door .door-s{margin:2px 0 0;font-size:.9rem;color:var(--ink2)}
+@media(max-width:560px){.door img{width:92px;height:76px}}
+@media(max-width:640px){.fig{padding:20px 16px;margin:22px 0}.fig .fig-cap{font-size:.98rem}.b8row{gap:6px}.qm-block{padding:12px 14px}}
+/* generic visual panels replacing tables */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:8px 0}
+.vcard{border-radius:18px;padding:16px 18px;border:2px solid var(--line);background:var(--bg);min-width:0}
+.vcard h4{margin:0 0 6px;font-size:1.05rem}
+.vcard p{font-size:.9rem;margin:.35em 0}
+.vcard .vlabel{font-size:.72rem;font-weight:900;letter-spacing:.07em;color:var(--ink2);display:block;margin-top:10px}
+.bandrow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.bandrow .blab{flex:0 0 92px;font-weight:900;font-size:.85rem}
+.bandtrack{flex:1 1 160px;height:26px;background:var(--bg2);border-radius:999px;overflow:hidden;min-width:120px}
+.bandfill{height:100%;border-radius:999px}
+.bandrow .bnum{font-weight:900;font-size:1.05rem}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.dots i{width:13px;height:13px;border-radius:50%;display:block}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.nchip{border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:800;border:1.5px solid #d8c3a5;background:#ffffff;color:#4a3f35}
+/* new stack list: equal width, role small / code big */
+.stack-list{display:flex;flex-direction:column;max-width:540px;margin:0 auto}
+.stack-step{border-radius:16px;padding:10px 18px;border:2px solid var(--line);background:var(--bg);text-align:left}
+.stack-step .srole2{display:block;font-size:.74rem;font-weight:900;letter-spacing:.08em;color:var(--ink2)}
+.stack-step .scode2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stack-step .scode2 b{font-size:1.55rem;line-height:1.25}
+.stack-step .scode2 span{font-size:.88rem;font-weight:700}
+.stack-step .sdesc{display:block;font-size:.85rem;color:var(--ink2)}
+.stack-step.lv1{background:var(--mbti-bg);border-color:var(--mbti)}
+.stack-step.lv2{background:var(--card);border-color:var(--mbti)}
+.stack-step.lv4{border-style:dashed;border-color:var(--warn);background:var(--warn-bg)}
+.sconn{width:2px;height:14px;background:var(--ink2);opacity:.55;margin:0 0 0 34px;position:relative}
+.sconn::after{content:"";position:absolute;left:-4px;bottom:-1px;border:5px solid transparent;border-top:6px solid var(--ink2);border-bottom:none}
+/* compact one-screen type cards */
+.stack-slim{display:flex;flex-direction:column;gap:4px;margin:4px 0 2px}
+.sslim{display:flex;align-items:baseline;gap:9px;border-radius:10px;padding:5px 12px;border:1.5px solid var(--line);background:var(--bg)}
+.sslim .sr{font-size:.72rem;font-weight:900;letter-spacing:.05em;color:var(--ink2);flex:0 0 92px}
+.sslim b{font-size:1.18rem;line-height:1.3}
+.sslim .sn{font-size:.84rem;font-weight:700}
+.sslim.lv1{background:var(--mbti-bg);border-color:var(--mbti)}
+.sslim.lv2{border-color:var(--mbti)}
+.sslim.lv4{border-style:dashed;border-color:var(--warn);background:var(--warn-bg)}
+.modela-compact{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 2px}
+.modela-compact .m3{border-radius:9px;padding:5px 6px;font-size:.82rem;border:1.5px solid var(--line);background:var(--bg);text-align:center;min-width:0}
+.modela-compact .m3 b{font-size:.95rem;display:block;line-height:1.25}
+.modela-compact .m3 .p{font-size:.62rem;font-weight:900;color:var(--ink2);display:block;letter-spacing:.02em;white-space:nowrap}
+.modela-compact .m3.ego{background:var(--soc-bg);border-color:var(--soc)}
+.modela-compact .m3.polr{background:var(--warn-bg);border-color:var(--warn)}
+.modela-compact .m3.sugg{background:var(--pink-bg);border-color:var(--pink)}
+.tcard details.more{margin:8px 0 0;padding:0 12px 4px}
+.tcard details.more>summary{font-size:.85rem;padding:6px 0;min-height:2.2rem}
+/* type card bullets */
+.tbullets{list-style:none;margin:8px 0 0;padding:0;font-size:.89rem}
+.tbullets li{margin:0 0 8px;padding-left:14px;border-left:3px dotted var(--line)}
+.tbullets li b{display:block;font-size:.74rem;letter-spacing:.06em;color:var(--ink2)}
+.enn-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:.84rem}
+.enn-flow .ef{border-radius:12px;padding:6px 10px;font-weight:700;border:1.5px solid var(--line);background:var(--bg)}
+/* glossary list */
+.gloss{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.gitem{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px}
+.gitem h4{margin:0 0 8px;font-size:1.05rem}
+.grow{display:flex;gap:10px;padding:5px 0;font-size:.9rem;flex-wrap:wrap}
+.grow .gsys{flex:0 0 86px;font-weight:900;font-size:.78rem;border-radius:8px;padding:2px 8px;text-align:center;height:fit-content}
+/* relation groups */
+.rel-group{margin:14px 0}
+.rel-group h4{margin:0 0 8px;font-size:1rem}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.rel{border-radius:14px;padding:10px 14px;border:2px solid var(--line);background:var(--bg);font-size:.88rem}
+.rel b{font-size:.98rem}
+/* element icon tiles */
+.elgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.eltile{border-radius:16px;padding:12px 14px;border:2px solid var(--line);background:var(--bg);display:flex;gap:12px;align-items:flex-start}
+.eltile .gly2{font-size:1.6rem;line-height:1.2;width:34px;text-align:center;flex:none}
+.eltile b{font-size:1.05rem}
+.eltile p{font-size:.86rem;margin:.2em 0}
+/* quadra quadrant */
+.quad-map{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}
+@media(max-width:520px){.quad-map{grid-template-columns:1fr}}
+.func .gly3{font-size:1.3rem;margin-right:8px;vertical-align:-2px}
+/* contrast guard 2: scheme-colored panels take scheme text colors */
+.center-tri .ccell.adapt{color:var(--ink)}
+.center-tri .ccell.adapt .small{color:var(--ink2)}
+.deep .tag{color:var(--bg)}
+@media (prefers-color-scheme: dark){
+.ch-num{color:#2b2118}
+.b8cell .tag2{color:#2b2118}
+}
+/* maslow one-screen figure: pyramid steps and mapping boxes aligned by grid rows,
+   joined by real arrows; the enneagram box spans stages 2-3 via a bracket */
+.pyr3{display:grid;grid-template-columns:36px minmax(0,1.2fr) 46px minmax(0,1fr);gap:6px 2px;max-width:680px;margin:0 auto;align-items:stretch}
+.pyr3 .gr1{grid-row:1}.pyr3 .gr2{grid-row:2}.pyr3 .gr3{grid-row:3}.pyr3 .gr4{grid-row:4}.pyr3 .gr5{grid-row:5}
+.pyr3 .c-step{grid-column:2}.pyr3 .c-arrow{grid-column:3}.pyr3 .c-map{grid-column:4}
+.pyr-up{grid-column:1;grid-row:1/6;display:flex;align-items:stretch;justify-content:center;gap:4px;padding:12px 0 4px}
+.pyr-up .up-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;font-weight:900;letter-spacing:.1em;color:var(--ink2);text-align:center}
+.pyr-up .up-shaft{position:relative;width:3px;background:var(--ink2);opacity:.55;border-radius:999px}
+.pyr-up .up-shaft::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-bottom:10px solid var(--ink2);border-top:none}
+.pyr3-stepcell{display:flex;align-items:center;min-width:0}
+.pyr3-step{margin:0 auto;border-radius:10px;padding:6px 10px;text-align:center;font-weight:800;font-size:.92rem;color:#4a3f35;line-height:1.45}
+.pyr3-step span{display:block;font-weight:500;font-size:.74rem;color:#6b5b49}
+.pyr3-arrow{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;line-height:1}
+.pyr3-bracket{grid-column:3;grid-row:3/5;display:flex;align-items:center;gap:1px;min-width:0}
+.pyr3-bracket .brk{flex:none;width:12px;align-self:stretch;margin:10px 0;border-top:2.5px solid var(--enn);border-bottom:2.5px solid var(--enn);border-right:2.5px solid var(--enn);border-radius:0 5px 5px 0}
+.pyr3-bracket .barr{font-weight:900;font-size:1.4rem;line-height:1;color:var(--enn)}
+.pyr3-map{min-width:0;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:6px 10px;font-size:.8rem;line-height:1.55;display:flex;flex-direction:column;justify-content:center}
+.pyr3-map b{font-size:.88rem}
+.pyr3-map.span{grid-column:4;grid-row:3/5}
+.pyr3-note{min-width:0;font-size:.78rem;line-height:1.55;color:var(--ink2);display:flex;align-items:center;padding:4px 2px}
+@media(max-width:480px){.pyr3{grid-template-columns:30px minmax(0,1.15fr) 38px minmax(0,1fr)}.pyr3-map{font-size:.76rem;padding:6px 8px}.pyr3-step{font-size:.86rem;padding:6px 6px}.pyr3-step span{font-size:.7rem}.pyr3-arrow,.pyr3-bracket .barr{font-size:1.2rem}.pyr3-bracket .brk{width:9px}.pyr-up .up-label{font-size:.68rem}}
+
+/* ===== v10 iPhone composition pass: alignment, wrapping, line breaks ===== */
+/* Japanese line breaking: strict kinsoku + balanced headings / pretty body wrap,
+   so lines no longer end with a single orphan character (e.g. 「る」「い」だけの行) */
+html{-webkit-text-size-adjust:100%}
+body{line-break:strict;word-break:normal;overflow-wrap:break-word}
+h1,h2,h3,h4,.fig .fig-cap,.door .door-t,.tcard .catch,.qax-name,.qm-name,.vcard h4,.gitem h4{text-wrap:balance}
+p,li,.fig .fig-note,.fon-row .bubble,.vcard p,.rel,.cmp p{text-wrap:pretty}
+.ch-head>div{min-width:0}
+.vcard,.tcard,.mcell,.ccell,.tcell,.qcell,.acell,.seat{min-width:0}
+nav.top{scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+@media(max-width:640px){
+  body{font-size:15.5px;line-height:1.9}
+  .wrap{padding:0 14px}
+  /* top nav: the shell already shows the title, so drop the repeated brand on phones
+     and give the chapter links the full width */
+  nav.top .brand{display:none}
+  nav.top a{font-size:.82rem;padding:6px 9px}
+  nav.top .wrap{padding-left:10px;padding-right:10px}
+  .hero{padding:34px 0 22px}
+  .hero .kicker{letter-spacing:.05em;font-size:.8rem;line-height:1.7}
+  .hero p.lead{font-size:1rem}
+  .notice{padding:14px 16px}
+  section.chapter{padding:44px 0 8px}
+  .ch-head{gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .ch-head h2{font-size:1.32rem}
+  .ch-head p{font-size:.88rem}
+  h3.sub{margin:28px 0 8px;padding:6px 12px;font-size:1.08rem}
+  /* nested panels were double-eating the width: trim padding layer by layer */
+  .fig{padding:18px 14px;margin:22px 0}
+  .fig .fig-cap{font-size:.95rem;line-height:1.55;margin-bottom:12px}
+  .fig .fig-note{text-align:left}
+  .box,.deep,.callout{padding:15px 16px;margin:20px 0}
+  .tcard{padding:16px}
+  .lens{padding:16px}
+  details.more{padding:4px 14px 8px}
+  .door{gap:12px;padding:12px 14px}
+  .door img{width:84px;height:68px}
+  .fon-row{padding:14px 16px;gap:12px}
+  .fon-row img{width:132px}
+  /* chip flows: stack vertically full-width, arrows turn downward —
+     no more chips squeezed side-by-side with text breaking mid-word */
+  .flowfig,.roadmap{flex-direction:column;align-items:stretch;gap:6px}
+  .flowfig .fchip,.roadmap .fchip{width:100%}
+  .flowfig .farrow,.roadmap .farrow{transform:rotate(90deg);align-self:center;line-height:1;font-size:1.05rem}
+  /* evidence bands: label + bar on one row, explanation full-width below */
+  .bandrow{gap:8px;margin:12px 0}
+  .bandrow .blab{flex:0 0 76px;font-size:.84rem}
+  .bandtrack{flex:1 1 120px;min-width:100px}
+  .bandrow .small{flex:1 1 100%}
+  /* centre / triad cells: full width, left aligned (centred text made the orphans) */
+  .center-tri .ccell,.triads .tcell{flex:1 1 100%;max-width:none;text-align:left}
+  /* MBTI slim stack: fixed 3-column grid so role / code / name never collide */
+  .sslim{display:grid;grid-template-columns:78px 42px minmax(0,1fr);column-gap:8px;align-items:baseline;padding:6px 10px}
+  .sslim .sr{flex:none;font-size:.68rem;line-height:1.45}
+  .sslim b{font-size:1.08rem}
+  .sslim .sn{font-size:.8rem}
+  /* Model A compact: 4 columns was unreadable at phone width -> 2 columns */
+  .modela-compact{grid-template-columns:repeat(2,1fr);gap:5px}
+  .modela-compact .m3{padding:7px 8px}
+  .modela-compact .m3 .p{white-space:normal;font-size:.66rem}
+  /* enneagram mini diagram: circle on top, legend full width below */
+  .enn-mini{flex-direction:column;align-items:center;gap:6px;padding:12px}
+  .enn-mini svg{width:118px;height:118px}
+  .enn-mini .legend{width:100%;font-size:.82rem;line-height:1.7}
+  /* card grids never force a minimum wider than the screen */
+  .type-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+  .func-grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+  .cmp-grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+  .rel-grid{grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr))}
+  .dual-grid{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+  .elgrid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+  .vgrid{grid-template-columns:1fr}
+  /* filter chips: never break inside a chip; wrap whole chips to the next line */
+  .filters button{white-space:nowrap;flex:none}
+  /* glossary rows + quadra-matrix rows: let the text take the full width under the label */
+  .grow .gsys{flex:0 0 auto}
+  .qm-row{flex-wrap:wrap;row-gap:2px}
+  .stack-step{padding:10px 14px}
+  .stack-step .scode2 b{font-size:1.35rem}
+  .sconn{margin-left:26px}
+}
+/* Maslow figure on phones: the 4-column grid crushed both columns into
+   character-by-character wrapping. Reflow to one column — pyramid step,
+   down arrow, mapping box — so each correspondence reads in order. */
+@media(max-width:640px){
+  .pyr3{display:flex;flex-direction:column;gap:5px;max-width:520px}
+  .pyr-up{flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:0 0 2px}
+  .pyr-up .up-label{writing-mode:horizontal-tb;transform:none;font-size:.74rem}
+  .pyr-up .up-shaft{width:3px;height:22px;flex:none}
+  .pyr3-stepcell{width:100%}
+  .pyr3-step{font-size:.92rem;padding:7px 12px}
+  .pyr3-step span{font-size:.76rem}
+  .pyr3-arrow{transform:rotate(-90deg);font-size:1.15rem;padding:1px 0}
+  .pyr3-bracket{justify-content:center}
+  .pyr3-bracket .brk{display:none}
+  .pyr3-bracket .barr{transform:rotate(-90deg);font-size:1.15rem}
+  .pyr3-map{font-size:.84rem;padding:9px 12px;line-height:1.65}
+  .pyr3-map b{font-size:.92rem}
+  .pyr3-note{font-size:.82rem;padding:2px 4px}
+}
+@media(max-width:380px){
+  .sslim{grid-template-columns:70px 38px minmax(0,1fr);column-gap:6px}
+  .door img{width:72px;height:60px}
+}
+/* dark-mode contrast pass (checked panel by panel):
+   in dark mode the accent colours flip to light pastels, so any element that
+   keeps white text on an accent background goes unreadable. The quadra axis
+   bars (.qp.on) were still white-on-pastel; give them the same dark text the
+   chapter chips and Beebe tags already use in dark mode.
+   Everything else with a fixed light background (centre cards, Maslow steps,
+   white chips) already pairs it with fixed dark text, and every scheme-tinted
+   panel (var(--*-bg)) takes var(--ink), so those stay as they are. */
+@media (prefers-color-scheme: dark){
+  .qp.on{color:#2b2118}
+}
+
+</style>
+<style>.fon-row img{background:transparent;box-shadow:none}.type-grid,.func-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}</style>
 </head>
 <body>
-<a class="skip" href="#main">本文へ</a>
-<header><div class="bar"><a class="brand" href="index.html">類型の教科書</a><label>表示 <select id="theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div></header>
-<main id="main">
-<section class="hero" id="intro">
-<div><p class="eyebrow">MBTI ／ エニアグラム ／ ソシオニクス</p><h1>類型の教科書</h1><p class="lead">心の使い方、行動の動機、人との関わり。<br>自分を知るための、3つの物差し。</p><a class="cta" href="map.html">第0章から読む ↓</a></div>
-<img src="assets/phon.webp" alt="案内役の猫、ふぉん先輩" width="640" height="427">
-</section><section aria-labelledby="toc"><h2 id="toc">目次</h2><ol class="toc"><li id="ch0"><a href="map.html">3つの物差しの地図 →</a></li><li id="mbti"><a href="mbti.html">MBTI →</a></li><li id="ennea"><a href="enneagram.html">エニアグラム →</a></li><li id="socio"><a href="socionics.html">ソシオニクス →</a></li><li id="mix"><a href="compare.html">3つの物差しを重ねる →</a></li><li id="appx"><a href="sources.html">用語と参考資料 →</a></li></ol></section><section id="type-index"><h2>タイプ索引</h2><label class="search">タイプ名・番号で探す<input id="type-search" type="search" placeholder="INFJ、タイプ2、IEI など" autocomplete="off"></label><p id="type-count" role="status"></p><div id="type-results"></div></section></main><footer><a href="index.html">目次へ戻る</a><a href="privacy.html">プライバシー</a></footer></body></html>
+<nav class="top"><div class="wrap">
+<span class="brand">類型の教科書</span>
+<a href="#intro">はじめに</a><a href="#ch0">第0章 地図</a><a href="#mbti">第1章 MBTI</a><a href="#ennea">第2章 エニアグラム</a><a href="#socio">第3章 ソシオニクス</a><a href="#mix">第4章 つなげて読む</a><a href="#appx">付録</a>
+</div></nav>
+
+<header class="hero"><div class="wrap">
+<p class="kicker">MBTI ／ エニアグラム ／ ソシオニクス　初心者のための入門書</p>
+<h1>類型の教科書</h1>
+<p class="lead">「自分って、どんな人なんだろう？」——その問いに答える物差しは、ひとつではありません。この本では、性格を読み解く3つの体系を、まず日常の言葉でやさしくほどいてから、少しずつ専門用語に近づいていきます。あんない役は、ねこの「ふぉん先輩」。むずかしい場所では、いっしょに立ち止まってくれます。</p>
+<div class="notice"><strong>はじめに、ひとつだけ大事なこと。</strong> 3つの体系はどれも「確立した心理測定」とは言えません（MBTIは尺度の信頼性は比較的高い一方で「16の離散タイプ」や職業適性予測の証拠は弱く、エニアグラムは信頼性・妥当性とも「まちまち（mixed）」、ソシオニクスは査読付き実証研究がほぼありません）。だからこの本では、類型を<strong>自己理解のための「レンズ」</strong>として扱います。人の診断・採用・適性判定の道具にはしないでください。これは公式MBTI側自身の注意（「能力を測るものではない」「採用選抜に使うな」）とも一致します。</div>
+<p class="small">出典は各章末と付録にまとめました。調査の限界についての正直な注記も、付録に置いてあります。</p>
+<div class="fon-row"><img src="assets/phon.webp" alt="前足を上げて案内する、ふぉん先輩"><div><p class="who">あんない役 ・ ふぉん先輩</p><p class="bubble">はじめまして、ふぉん先輩だよ。この本はね、「むずかしい言葉」が出てくる前に、ふだんの言葉でゆっくり説明してあるの。わからなくなったら、わたしが顔を出すところまで戻ってみてね。そこが、いちばんやさしい説明の場所だよ。</p></div></div>
+</div></header>
+
+<main class="wrap">
+
+<section class="chapter" id="intro">
+<div class="ch-head"><span class="ch-num" style="background:var(--ink2)">序</span><h2>はじめに — 類型は「ラベル貼り」じゃない</h2></div>
+<p>類型（タイプ論）は、「あなたは○○タイプです」とレッテルを貼るためのものではありません。本来の使い方は逆で、<strong>「自分が世界をどう見て、どう動いているか」に言葉を与える</strong>ことです。同じ出来事でも、人によって受け取り方も、しんどくなるポイントも違います。その違いのパターンに名前がつくと、「自分はダメだから」ではなく「自分の物差しではこう見えるから」と考えられるようになります。</p>
+<div class="fon-row"><img src="assets/phon.webp" alt="本を広げて読んでいる、ふぉん先輩"><div><p class="who">ふぉん先輩と、いっしょに読もう</p><p class="bubble">この本は、地図からはじまるよ。まず次の第0章で「3つの物差しは、どこがちがうの？」をつかんでおくと、そのあとの章がぐっと読みやすくなるの。むずかしい発展のお話は「深掘りBOX」にしまってあるから、最初はとばして大丈夫。気になったら、あとで戻ってきてね。</p></div></div>
+<div class="fig"><p class="fig-cap">この本の歩き方</p>
+<div class="roadmap">
+<span class="fchip" style="background:var(--bg2);border-color:var(--line)">第0章<small>3つの物差しの地図</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">第1章<small>MBTI：心の使い方</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">第2章<small>エニアグラム：動機</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">第3章<small>ソシオニクス：関係</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">第4章<small>全部つなげて読む</small></span>
+</div>
+<p class="fig-note small">意見が分かれる場所には「諸説あり」と書いてあります。流派によって結論がちがうものは、ちがうまま並べてあります。</p></div>
+</section>
+
+<section class="chapter ch-mix" id="ch0">
+<div class="ch-head"><span class="ch-num">第0章</span><div><h2>3つの物差しの地図</h2><p>まず「何が違うのか」だけをつかむ章です。ここが一番大事です。</p></div></div>
+<div class="door"><img src="assets/phon.webp" alt="3つのレンズと棒グラフの図を指さす、ふぉん先輩"><div><p class="door-t">この章は「図で比べる」が主役です</p><p class="door-s">3つの物差しの違いは、下のカードと帯グラフで一目で見られます。文章は短くしてあります。</p></div></div>
+<p>初心者が一番つまずくのは、用語の多さではありません。<strong>3つの体系が「何を見ている物差しなのか」が分からないまま、全部が混ざること</strong>です。先に地図を持ちましょう。</p>
+<div class="grid3">
+<div class="lens lens-m"><h3>MBTI</h3><p class="q">「心をどう使っているか」を見る</p><p>情報をどう取り入れて（知覚）、どう結論を出すか（判断）。その使い方の好み＝<strong>選好</strong>を測ります。能力や優劣を測るものではありません。</p><p class="small">最小単位：8つの心理機能 ／ 型の数：16</p></div>
+<div class="lens lens-e"><h3>エニアグラム</h3><p class="q">「何を怖れて、何に動かされるか」を見る</p><p>行動そのものではなく、その奥にある<strong>動機</strong>——根源的な怖れと欲求——を見ます。同じ行動でも、動機が違えばタイプは違います。</p><p class="small">最小単位：3つのセンター ／ 型の数：9</p></div>
+<div class="lens lens-s"><h3>ソシオニクス</h3><p class="q">「情報が人と人の間でどう流れるか」を見る</p><p>心を「情報を取り入れて処理する仕組み（情報代謝）」と捉え、個人の描写にとどまらず<strong>タイプ同士の関係の構造</strong>までを説明しようとする体系です。</p><p class="small">最小単位：8つの情報要素と Model A ／ 型の数：16</p></div>
+</div>
+<h3 class="sub">1枚で比べる</h3>
+<div class="fig"><p class="fig-cap">図解：同じ人を、3つのレンズで見ると</p>
+<svg viewBox="0 0 640 250" role="img" aria-label="1人の人をMBTI・エニアグラム・ソシオニクスの3つのレンズで見ると、見える面が違うことを示す図">
+<circle cx="95" cy="125" r="52" fill="var(--pink-bg)" stroke="var(--pink)" stroke-width="2.5"></circle>
+<text x="95" y="118" text-anchor="middle" font-size="17" font-weight="800" fill="var(--ink)">わたし</text>
+<text x="95" y="142" text-anchor="middle" font-size="12" fill="var(--ink2)">1人の人</text>
+<line x1="150" y1="80" x2="252" y2="52" stroke="var(--mbti)" stroke-width="2.5" stroke-dasharray="5 5"></line>
+<line x1="152" y1="125" x2="252" y2="125" stroke="var(--enn)" stroke-width="2.5" stroke-dasharray="5 5"></line>
+<line x1="150" y1="170" x2="252" y2="198" stroke="var(--soc)" stroke-width="2.5" stroke-dasharray="5 5"></line>
+<rect x="255" y="22" width="360" height="60" rx="18" fill="var(--mbti-bg)" stroke="var(--mbti)" stroke-width="2"></rect>
+<text x="275" y="48" font-size="15" font-weight="800" fill="var(--ink)">MBTI のレンズ</text>
+<text x="275" y="70" font-size="13" fill="var(--ink)">心をどう使っているかが見える</text>
+<rect x="255" y="95" width="360" height="60" rx="18" fill="var(--enn-bg)" stroke="var(--enn)" stroke-width="2"></rect>
+<text x="275" y="121" font-size="15" font-weight="800" fill="var(--ink)">エニアグラム のレンズ</text>
+<text x="275" y="143" font-size="13" fill="var(--ink)">何を怖れて、何に動かされるかが見える</text>
+<rect x="255" y="168" width="360" height="60" rx="18" fill="var(--soc-bg)" stroke="var(--soc)" stroke-width="2"></rect>
+<text x="275" y="194" font-size="15" font-weight="800" fill="var(--ink)">ソシオニクス のレンズ</text>
+<text x="275" y="216" font-size="13" fill="var(--ink)">人と人の間で、情報がどう流れるかが見える</text>
+</svg>
+<p class="fig-note small">人は1人でも、レンズを替えると見える面が変わります。どれが「正しい姿」なのではなく、見ている場所がちがうだけです。</p></div>
+<div class="fig"><p class="fig-cap">図で比べる：3つの物差し</p>
+<div class="vgrid">
+<div class="vcard" style="border-color:var(--mbti);background:var(--mbti-bg)"><h4>MBTI ・ 心の使い方</h4><p>得意なのは、自分の情報処理のクセに言葉を与えること。</p><span class="vlabel">生まれ</span><p>ユング『心理的タイプ』（1921）を、ブリッグズ＆マイヤーズ母娘が質問紙に翻案（第二次世界大戦期に作成）</p><span class="vlabel">間違えやすい点</span><p>16Personalities（別理論）と同一視されること</p></div>
+<div class="vcard" style="border-color:var(--enn);background:var(--enn-bg)"><h4>エニアグラム ・ 動機</h4><p>得意なのは、「なぜそうしてしまうのか」という動機を掘ること。</p><span class="vlabel">生まれ</span><p>図形はグルジェフ、人格論は1950年代〜のイチーソ、1970年代のナランホが合流</p><span class="vlabel">間違えやすい点</span><p>「古代の叡智」と断定されること（独立した歴史的証拠はない）</p></div>
+<div class="vcard" style="border-color:var(--soc);background:var(--soc-bg)"><h4>ソシオニクス ・ 関係</h4><p>得意なのは、人と人の噛み合い／すれ違いを構造で考えること。</p><span class="vlabel">生まれ</span><p>1970年代、リトアニアのアウグスティナヴィチューテ（アウグスタ）が、ユング＋ケンピンスキの情報代謝で構築</p><span class="vlabel">間違えやすい点</span><p>MBTIの4文字をそのまま変換できると思われること</p></div>
+</div>
+<p style="font-weight:900;text-align:center;margin:18px 0 2px">研究での裏付けの強さ（目安）</p>
+<div class="bandrow"><span class="blab">MBTI</span><div class="bandtrack"><div class="bandfill" style="width:55%;background:var(--mbti)"></div></div><span class="small">尺度の信頼性は比較的高いが、離散タイプ・職業予測の証拠は弱い</span></div>
+<div class="bandrow"><span class="blab">エニアグラム</span><div class="bandtrack"><div class="bandfill" style="width:35%;background:var(--enn)"></div></div><span class="small">信頼性・妥当性とも「まちまち（mixed）」（Hookら2021）</span></div>
+<div class="bandrow"><span class="blab">ソシオニクス</span><div class="bandtrack"><div class="bandfill" style="width:15%;background:var(--soc)"></div></div><span class="small">査読付き実証研究がほぼない</span></div>
+<p class="fig-note small">帯の長さは「裏付けの強さ」の大まかな目安です。3つとも、自己理解のレンズとして読んでください。</p></div>
+
+<div class="box"><strong>システムをまたぐ時の注意。</strong> 3つは別の物差しなので、結果が「矛盾」して見えるのは普通です。たとえばMBTIで ISFJ の人が、エニアグラムではタイプ2にもタイプ6にもなり得ますし、ソシオニクスではまた別の読みになります。第4章で、1人を3つの物差しで読む実例を見ます。</div>
+<div class="fon-row small"><img src="assets/phon.webp" alt="図を指さして案内する、ふぉん先輩"><div><p class="who">ふぉん先輩のひとこと</p><p class="bubble">比べる図は、「ちがい」だけ拾えばじゅうぶんだよ。細かいところは、それぞれの章でゆっくり見ていこうね。</p></div></div>
+</section>
+
+<section class="chapter ch-mbti" id="mbti">
+<div class="ch-head"><span class="ch-num">第1章</span><div><h2>MBTI — 心の使い方の教科書</h2><p>※ ここで扱うのは、SNSで広く知られる「16パーソナリティ」とは別の、本来のMBTIです。</p></div></div>
+<div class="door"><img src="assets/phon.webp" alt="本を読んでいる、ふぉん先輩"><div><p class="door-t">合言葉は「取り入れる × 決める」</p><p class="door-s">8つの機能のカードと、縦に並ぶスタック図がこの章の主役です。</p></div></div>
+
+<div class="callout"><h3 style="margin-top:0">まず切り分ける：MBTI ≠ 16Personalities</h3>
+<p>無料診断サイト「16Personalities」は、MBTIではありません。運営元NERIS自身が公式理論ページで、<strong>「ユング的認知機能やその優先順位は組み込んでいない」「Big Five特性を再構成したもの」「4文字形式は簡便さのために借用した」「第5尺度 Identity（-A／-T）を追加した」</strong>と明言しています。つまり同じ「INFJ」という4文字が出ても、測っているものが違います。「16PersonalitiesでINFJだった＝MBTIでもNi（内向直観）が主機能のタイプ」とは、論理的に言えません。</p>
+<details class="more"><summary>もっと読む：なぜ混同が起きるの？</summary><p class="small">混同が起きる理由：①同じ4文字コードと似た語彙を使う ②無料・即時・キャラクター付きで16Personalitiesが圧倒的に広まった ③SNSで「MBTI診断」と呼ぶ慣行が定着した ④どちらも「16タイプ」と名乗る ⑤しかしNERISは連続的特性の百分位で測り、二分法の選好でも機能の順序でもない。なお、この確認は16Personalities公式ページの検索スニペット経由であり、ページ本文の直接レンダリング確認はできていません（調査時点の限界として明記します）。</p><p class="small">この教科書では、16Personalities側の役職名（「建築家」「提唱者」など）や -A／-T を、MBTIの説明に持ち込みません。それらはNERIS側の命名・尺度だからです。</p></details></div>
+
+<h3 class="sub">1. 土台はユング — 「取り入れる」と「決める」</h3>
+<p>MBTIの土台は、ユングの『心理的タイプ』（1921）。それをブリッグズ＆マイヤーズ母娘が、誰でも使える質問紙に翻案しました。</p><details class="more"><summary>もっと読む：MBTIが生まれるまでの話</summary><p>MBTIの土台は、スイスの精神科医ユングの『心理的タイプ』（1921）です。アメリカのキャサリン・クック・ブリッグズが1917年頃から類型研究を始め、ユングの本（英訳1923）を読んで自分の構想がユングに近いがユングの方がはるかに進んでいると認識し、娘イザベル・ブリッグズ・マイヤーズとともに実用的な質問紙へ翻案しました。質問紙づくりは第二次世界大戦期（1939–45）で、動機は「初めて産業労働に入る女性たちが自分に合う戦時職務を見つける助けにするため」とされます。『Briggs Myers Type Indicator Handbook』は1944年刊、その後ETS（1962）を経て、現在の発行元は The Myers-Briggs Company です。</p></details>
+<p>ユングの枠組みはシンプルです。心には2種類の働きがある——</p>
+<ul class="tight">
+<li><strong>知覚（perception）</strong>：情報を取り入れる働き。五感で確かめる「感覚（S）」と、可能性を読む「直観（N）」。</li>
+<li><strong>判断（judgment）</strong>：取り入れた情報から結論を出す働き。論理で決める「思考（T）」と、価値や気持ちで決める「感情（F）」。</li>
+</ul>
+<p>そして各働きには向き（態度）があります。<strong>外向（e）＝外界の対象・人・事実に合わせ、そこからエネルギーを得る向き。内向（i）＝内面の印象・基準・蓄積に合わせ、熟考してから出す向き。</strong>2種×2態度×…と組み合わさって、8つの「心理機能（機能態度）」が生まれます。マイヤーズ母娘はこれに J/P 指標を加えて4文字コード化しました（J/Pの追加は母娘の独自の拡張です）。</p>
+<p>公式の立場も押さえておきましょう。MBTIが測るのは<strong>「選好（preference）」——好みであって、能力・スキル・適性ではありません</strong>。そして<strong>全タイプは等しく価値があり、優劣はない</strong>、が公式の定義です。4つの選好対は、E/I＝注意とエネルギーの向き、S/N＝情報の取り入れ方、T/F＝決め方、J/P＝外界への関わり方、を表します。</p>
+
+<div class="fig"><p class="fig-cap">図解：心の働きは「取り入れる × 決める」の2軸</p>
+<div class="axis-grid">
+<div class="acell" style="background:var(--mbti-bg);border-color:var(--mbti)"><span class="big">感覚 S</span><br>取り入れる：五感で確かめる</div>
+<div class="acell" style="background:var(--mbti-bg);border-color:var(--mbti)"><span class="big">直観 N</span><br>取り入れる：可能性を読む</div>
+<div class="acell" style="background:var(--enn-bg);border-color:var(--enn)"><span class="big">思考 T</span><br>決める：論理と整合性で</div>
+<div class="acell" style="background:var(--enn-bg);border-color:var(--enn)"><span class="big">感情 F</span><br>決める：価値と気持ちで</div>
+</div>
+<p class="fig-note small">上の2つが「知覚（取り入れ方）」、下の2つが「判断（決め方）」。それぞれに外向（e）と内向（i）の向きがついて、全部で8つの心理機能になります。</p></div>
+<div class="fig"><p class="fig-cap">図解：外向と内向は「根拠の置き場所」のちがい</p>
+<div class="flowfig" role="img" aria-label="外向は外界の対象に根拠を置き、内向は内面の蓄積に根拠を置くことを示す図">
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">外向 e<small>根拠は外：人・事実・場に合わせる</small></span><span class="farrow">⇄</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">内向 i<small>根拠は内：自分の印象・基準・蓄積に合わせる</small></span>
+</div>
+<p class="fig-note small">社交的かどうか、ではありません。どちらの物差しを「正しさの根拠」にするか、の向きです。</p></div>
+<h3 class="sub">2. 8つの心理機能 — 最小単位は4文字ではなく、こちら</h3>
+<p>MBTIを本当に理解する鍵は、4文字ではなく8機能です。同じ機能でも外向／内向で「何を根拠にするか」が逆になります。俗に言われる「Si＝記憶・伝統」「Ni＝予知」「Fi＝感情的」「Fe＝同調圧力」といった説明は矮小化です。下のカードの「根拠の置き場所」で読んでください。</p>
+<div class="func-grid" id="funcGrid"></div>
+<div class="fig"><p class="fig-cap">図解：8つの機能は「4本の軸」の両端どうし</p>
+<p class="small" style="text-align:center;margin-top:0">海外の入門解説でよく使われる見方です。機能はバラバラに働くのではなく、向かい合う相手とペアになって、ひとつの軸の両端を担当します。</p>
+<p style="text-align:center;font-weight:900;margin:16px 0 2px">判断の軸 ①（決め方のペア）</p>
+<div class="flowfig" role="img" aria-label="TeとFiが向かい合う判断の軸">
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">Te 外向思考<small>外の基準・成果で決める</small></span><span class="farrow">⇄</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">Fi 内向感情<small>内の価値・本音で決める</small></span>
+</div>
+<p style="text-align:center;font-weight:900;margin:16px 0 2px">判断の軸 ②（決め方のペア）</p>
+<div class="flowfig" role="img" aria-label="FeとTiが向かい合う判断の軸">
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">Fe 外向感情<small>場の気持ち・調和で決める</small></span><span class="farrow">⇄</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">Ti 内向思考<small>自分の論理・整合性で決める</small></span>
+</div>
+<p style="text-align:center;font-weight:900;margin:16px 0 2px">知覚の軸 ①（取り入れ方のペア）</p>
+<div class="flowfig" role="img" aria-label="NeとSiが向かい合う知覚の軸">
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">Ne 外向直観<small>可能性を外へ広げていく</small></span><span class="farrow">⇄</span>
+<span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">Si 内向感覚<small>蓄えた印象と照らし合わせる</small></span>
+</div>
+<p style="text-align:center;font-weight:900;margin:16px 0 2px">知覚の軸 ②（取り入れ方のペア）</p>
+<div class="flowfig" role="img" aria-label="SeとNiが向かい合う知覚の軸">
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">Se 外向感覚<small>今の現実をそのまま味わう</small></span><span class="farrow">⇄</span>
+<span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">Ni 内向直観<small>奥のパターンに絞り込む</small></span>
+</div>
+<p class="fig-note small">この見方をすると、主機能の「軸の反対端」が劣等機能になることが分かります。たとえば主機能が Ni の人にとって、劣等機能は同じ軸の反対側にある Se です。得意な端を伸ばすほど、反対の端は無意識に残りやすい——それが次の「機能スタック」の話につながります。</p></div>
+
+<h3 class="sub">3. 機能スタック — 4つの機能の「順番」</h3>
+<p>人は8機能すべてを使いますが、信頼の置き方には順序があります。それが<strong>機能スタック</strong>です。位置の名前は、この4つだけ覚えれば大丈夫です。</p>
+<div class="flowfig" role="img" aria-label="スタックの4つの位置。上から主機能、補助機能、第3機能、劣等機能の順に信頼が下がる">
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">1 ・ 主機能<small>いちばん信頼する</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">2 ・ 補助機能<small>主機能を支える</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--bg2);border-color:var(--line)">3 ・ 第3機能<small>未熟で親しみやすい</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--warn-bg);border-color:var(--warn)">4 ・ 劣等機能<small>いちばん苦手</small></span>
+</div>
+<p style="margin-top:22px"><strong>J/PとE/Iからスタックを決める手順</strong>（初心者が一番つまずく所なので、ゆっくり）
+</p><div class="fig"><p class="fig-cap">図解：機能スタックは「信頼の順番」（例：INFJ）</p>
+<div class="stack-list" role="img" aria-label="INFJの機能スタック。上から主機能Ni、補助機能Fe、第3機能Ti、劣等機能Seの順">
+<div class="stack-step lv1"><span class="srole2">1番目 ・ 主機能</span><span class="scode2"><b>Ni</b><span>内向直観</span></span><span class="sdesc">いちばん自然で、信頼しているレンズ</span></div><div class="sconn" aria-hidden="true"></div>
+<div class="stack-step lv2"><span class="srole2">2番目 ・ 補助機能</span><span class="scode2"><b>Fe</b><span>外向感情</span></span><span class="sdesc">主機能を支える相方。外の世界とのやり取りは主にここ</span></div><div class="sconn" aria-hidden="true"></div>
+<div class="stack-step"><span class="srole2">3番目 ・ 第3機能</span><span class="scode2"><b>Ti</b><span>内向思考</span></span><span class="sdesc">未熟だけど親しみやすい</span></div><div class="sconn" aria-hidden="true"></div>
+<div class="stack-step lv4"><span class="srole2">4番目 ・ 劣等機能</span><span class="scode2"><b>Se</b><span>外向感覚</span></span><span class="sdesc">いちばん苦手で、無意識に出やすい</span></div>
+</div>
+<p class="fig-note small">読み方は全タイプ共通です。段の幅はどれも同じで、上から順に「役割（小さな文字）→ 機能（大きな文字）」と読んでください。4文字コードは、この並びを暗号化したものです。</p></div>
+<ol>
+<li>コードの中央2文字（S/NとT/F）が、その人が選好する2つの機能を示します。</li>
+<li>末尾の J/P は性格の描写ではなく、<strong>「外界に見せる（外向させる）機能がどちらか」を示すポインタ</strong>です。Jなら判断機能（T/F）を、Pなら知覚機能（S/N）を外に見せます。</li>
+<li>先頭の E/I で決まります。外向型は「外に見せる機能＝主機能」。内向型は「外に見せる機能＝補助機能」で、主機能はもう一方の内向機能になります。</li>
+</ol>
+<p>例：INFJ は J なので Fe を外に見せますが、内向型なので主機能はもう一方の Ni。スタックは Ni-Fe-Ti-Se です。INFP は P なので Ne を外に見せますが、主機能は Fi。スタックは Fi-Ne-Si-Te。<strong>「Jなのに主機能は知覚機能」「Pなのに主機能は判断機能」という逆転は、バグではなく仕様です。</strong></p>
+<div class="fig"><p class="fig-cap">図解：ストレスで「グリップ」が起きるまで</p>
+<div class="flowfig" role="img" aria-label="ふだんは主機能が働き、疲れが続くと劣等機能が未熟な形で噴出する流れの図">
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">ふだん<small>主機能が自然に働く</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">疲れ・ストレスが続く<small>主機能が過負荷になる</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--warn-bg);border-color:var(--warn)">グリップ<small>いちばん下の劣等機能が、未熟で大げさな形で出る</small></span>
+</div>
+<p class="fig-note small">「らしくない自分」が出るのは、性格が壊れたからではなく、いちばん苦手な機能が無理に表へ出ているだけ、と読みます。休めば戻ります。</p></div>
+<div class="fig"><p class="fig-cap">図解：スタックを「車の席」でたとえると</p>
+<div class="car" role="img" aria-label="機能スタックを車の座席にたとえた図。運転席が主機能、助手席が補助機能、後ろの席が第3機能、いちばん後ろが劣等機能">
+<div class="seat front"><b>運転席 ・ 主機能</b><br>いつもハンドルを握っている席。考えなくても自然に使える</div>
+<div class="seat front"><b>助手席 ・ 補助機能</b><br>地図を見て運転を支える席。外の世界とのやり取りは、主にここが担当する</div>
+<div class="seat back"><b>後ろの席 ・ 第3機能</b><br>元気でよく喋るけれど、運転を任せるとまだあぶなっかしい席</div>
+<div class="seat back"><b>いちばん後ろ ・ 劣等機能</b><br>ふだんは静かに眠っているのに、疲れ切った時に急に大きな声を出す席</div>
+</div>
+<p class="fig-note small">海外の入門解説で広く使われている「車」のたとえを、この本の言葉で描き直しました。さっきのグリップは、「いちばん後ろの席が、疲れで急にハンドルを奪いにくる状態」と読むと分かりやすくなります。</p></div>
+<details class="more deep"><summary>深掘りBOX：グラント式スタックと、その留保</summary><p><strong>グラント式スタックと、その留保。</strong> 現在広く普及している「態度が主→補助→第3→劣等で交互に入れ替わる」並び（例：INFJ＝Ni-Fe-Ti-Se）は、W. Harold Grant らの伝統（Grant, Thompson &amp; Clarke 1983）に由来する第3世代の解釈で、ユング本人ともマイヤーズそのものとも厳密には同一ではありません。第3機能の「態度」については、MBTI Manual 等の権威筋は<strong>未確定（open）</strong>としており、ユングは第3機能も主機能と逆の態度と考えていたとされます。つまり「4機能の順序」は定説に近いものの、「第3機能の態度の交互性」は流派的な約束事です。この教科書のタイプ表はグラント式で統一しますが、この留保つきで読んでください。</p>
+<p><strong>8機能モデルは別レイヤー。</strong> John Beebe の8機能アーキタイプモデルや Lenore Thomson のモデルは、全8機能態度に位置を与える拡張理論です。公式MBTI（Step I/II は4選好対＋Step IIファセットが中心）とは別レイヤーの「タイプダイナミクス／コミュニティ理論」として区別します。</p>
+<p><strong>グリップ（in the grip）。</strong> 持続的なストレスや疲労で主機能が過負荷になると、未熟で誇張された形の劣等機能が噴出する——この現象を体系化したのが Naomi Quenk（『In the Grip』、MBTI Manual 第3版共著者）です。例：Ni主機能の INTJ／INFJ が Se グリップで感覚的な過剰行動や細部への固着を見せる。病理ではなく、一時的で予測可能な反応として扱われます。ただし、グリップやループ（loop）といった概念の実証的検証は乏しい、という批判的指摘もあります。</p></details>
+
+<details class="more deep"><summary>深掘りBOX：8つ全部の機能に「役どころ」をつける見方（ビーブの8機能モデル）</summary><p><strong>8つ全部の機能に「役どころ」をつける見方（ビーブの8機能モデル）。</strong> ここまでの本文は上位4機能で説明しましたが、発展理論のひとつに「残りの4機能にも、それぞれ決まった役どころがある」と考えるモデルがあります（ジョン・ビーブの8機能アーキタイプモデル）。考え方はシンプルで、第5〜第8機能は「第1〜第4機能と<strong>同じ機能の、逆向き版</strong>」として、意識の裏側で働く、というものです。たとえば INFJ（Ni-Fe-Ti-Se）なら、裏側は Ne-Fi-Te-Si になります。この本では元の呼び名は使わず、役どころを自分の言葉で呼び替えて紹介します。</p>
+<div class="b8">
+<div class="b8row">
+<div class="b8cell" style="border-color:var(--mbti);background:var(--mbti-bg)"><span class="tag2" style="background:var(--mbti)">意識の側 ・ 1番目</span><br><b>主機能 ＝ まんなかの力</b><br>いちばん自然に使う、その人らしさの中心にある力</div>
+<div class="b8cell" style="border-color:var(--warn);background:var(--warn-bg)"><span class="tag2" style="background:var(--warn)">無意識の側 ・ 5番目</span><br><b>第5機能 ＝ かべになる力</b><br>主機能と同じ機能の、逆向き版。前に進もうとする自分に「そう簡単にはいかない」と立ちはだかり、ブレーキをかける面</div>
+<div class="b8cell" style="border-color:var(--gold);background:var(--bg2)"><span class="tag2" style="background:var(--gold)">なじませた姿</span><br><b>ペースを整える力</b><br>ブレーキと喧嘩するのではなく、止まる・進むの配分として活かせるようになった姿</div>
+</div>
+<div class="b8row">
+<div class="b8cell" style="border-color:var(--mbti);background:var(--mbti-bg)"><span class="tag2" style="background:var(--mbti)">意識の側 ・ 2番目</span><br><b>補助機能 ＝ ささえる力</b><br>主機能を支え、外の世界とつなぐ道具になる力</div>
+<div class="b8cell" style="border-color:var(--warn);background:var(--warn-bg)"><span class="tag2" style="background:var(--warn)">無意識の側 ・ 6番目</span><br><b>第6機能 ＝ きびしい先生の力</b><br>補助機能と同じ機能の、逆向き版。自分や他人を厳しく裁いたり、冷たく突き放したりする面</div>
+<div class="b8cell" style="border-color:var(--gold);background:var(--bg2)"><span class="tag2" style="background:var(--gold)">なじませた姿</span><br><b>人を育てる力</b><br>厳しさが、相手を伸ばすための助言や導きに変わった姿</div>
+</div>
+<div class="b8row">
+<div class="b8cell" style="border-color:var(--mbti);background:var(--mbti-bg)"><span class="tag2" style="background:var(--mbti)">意識の側 ・ 3番目</span><br><b>第3機能 ＝ こども心の力</b><br>未熟で遊び心があり、安心すると無邪気に出てくる面</div>
+<div class="b8cell" style="border-color:var(--warn);background:var(--warn-bg)"><span class="tag2" style="background:var(--warn)">無意識の側 ・ 7番目</span><br><b>第7機能 ＝ からかう力</b><br>第3機能と同じ機能の、逆向き版。話をすり替えたり、からかったりして、自分や相手を混乱させる面</div>
+<div class="b8cell" style="border-color:var(--gold);background:var(--bg2)"><span class="tag2" style="background:var(--gold)">なじませた姿</span><br><b>素の気持ちに気づく力</b><br>ごまかしに自分で気づけるようになり、同じ失敗のパターンを繰り返さなくなる姿</div>
+</div>
+<div class="b8row">
+<div class="b8cell" style="border-color:var(--mbti);background:var(--mbti-bg)"><span class="tag2" style="background:var(--mbti)">意識の側 ・ 4番目</span><br><b>劣等機能 ＝ いちばん奥の力</b><br>いちばん苦手で傷つきやすく、ふだんは奥に引っ込んでいる面</div>
+<div class="b8cell" style="border-color:var(--warn);background:var(--warn-bg)"><span class="tag2" style="background:var(--warn)">無意識の側 ・ 8番目</span><br><b>第8機能 ＝ 底にある力</b><br>劣等機能と同じ機能の、逆向き版。追い詰められた時に噴き出しやすい、いちばん深いところにある力</div>
+<div class="b8cell" style="border-color:var(--gold);background:var(--bg2)"><span class="tag2" style="background:var(--gold)">なじませた姿</span><br><b>奥の怖さと付き合う力</b><br>いちばん苦手な部分から目をそらさず、少しずつ付き合えるようになった姿</div>
+</div>
+</div>
+<p class="small">注意：これはビーブの8機能モデルという<strong>発展理論であり、公式MBTIの範囲ではありません</strong>。公式MBTIが扱うのは4つの選好と上位の機能が中心で、第5〜第8機能の役どころは実証された事実ではありません。自己理解のための「比喩」として読んでください。「なじませた姿」の列は、裏側の力を敵視せずに付き合えるようになった状態を、この本なりの言葉で表したものです。</p></details>
+
+<details class="more deep"><summary>深掘りBOX：ループ — 主機能と第3機能だけで回り続ける時</summary><p>発展的な見方として、ストレスや停滞が続くと<strong>補助機能（2番目）を飛ばして、主機能と第3機能だけで回り続ける</strong>ことがある、と説明されます（「ループ」と呼ばれる考え方）。たとえば INFJ なら Ni（主機能）と Ti（第3機能）の間で考えが閉じ、Fe（補助機能＝人と関わって確かめる回路）を使わなくなる、という読みです。抜け出し方は「飛ばしていた補助機能を、あえて使うこと」とされます。ただしこれはコミュニティ理論側の整理で、実証的検証は乏しい概念です。比喩として読んでください。</p></details>
+<h3 class="sub">4. 誤診しやすいポイント</h3>
+<ul class="tight">
+<li><strong>内向 ≠ 人見知り。</strong> I は「エネルギーの向き・根拠の置き場所」の話で、社交性の上手下手ではありません。</li>
+<li><strong>F ≠ 感情的、T ≠ 冷たい。</strong> F は「価値と気持ちを判断材料にする」、T は「論理と整合性を判断材料にする」という決め方の違いです。</li>
+<li><strong>J/P は「計画的／行き当たりばったり」の性格描写ではありません。</strong> 上記の通り、機能へのポインタです。</li>
+<li><strong>INFJ と INFP は、文字は1つ違いでも構造は別物です。</strong> 主機能が Ni か Fi かで全く違うタイプ。「最も混同されるペア」なので、文字ではなく機能で区別してください。</li>
+</ul>
+
+<div class="fon-row small"><img src="assets/phon.webp" alt="考え込んでいる、ふぉん先輩"><div><p class="who">ふぉん先輩のひとこと</p><p class="bubble">「内向＝人見知り」じゃないよ。内向はエネルギーの向きの話。INFJ と INFP も、文字は1つちがいでも主機能から別ものだから、文字じゃなくて機能で見分けてね。</p></div></div>
+<h3 class="sub">5. 16タイプ紹介</h3>
+<p>スタックはグラント式（上記の留保つき）。「強み／弱み」の言い回しは解説書ごとに大きく異なるため、ここではスタック（主・補助＝得意な処理、劣等＝ストレスの方向）から導ける最小限の核に絞っています。各カードはスマホ1画面（スクショ1枚）に収まる要約版で、ストレス時の出方と似たタイプとの違いは、カード内の「もっと見る」にしまってあります。</p>
+<div class="type-grid" id="mbtiGrid"></div>
+
+<details class="more deep"><summary>深掘りBOX：科学的評価（中立整理）</summary><p><strong>科学的評価（中立整理）。</strong> 肯定側：尺度（連続得点）の内的一貫性・再検査信頼性は比較的良好とするメタ分析があり（Capraro &amp; Capraro 2002）、4尺度は Big Five の4因子（外向性・開放性・協調性・誠実性）と有意に対応します（McCrae &amp; Costa 1989）——「何か実在の個人差を拾ってはいる」ということです。批判側：①得点分布は二山ではなく中央に集まる連続分布で、「離散タイプ」の証拠がない ②二分法のため中央付近の人は再検査で別タイプになりやすく、米国 National Research Council（1991）レビューでは4文字一致率は標本により24–61%、5週間で47%等の数字が報告され、職業相談への使用を正当化する証拠は不十分とされた ③職業遂行の予測妥当性の証拠が弱く、発行元自身も採用選抜への使用を禁じている ④神経症傾向を測らない ⑤機能スタックの順序そのものが実証的に観測されたことはほぼないとする批判がある（Reynierse ら）。</p>
+<p>落としどころ：<strong>「尺度は実在の傾向をある程度測るが、16タイプという切り分けと機能スタックは理論的解釈の層であり、測定で裏付けられた事実ではない。自己理解・対話の語彙として使い、診断・採用・適性判定には使わない」</strong>。</p></details>
+<p class="small">主な出典：Myers-Briggs Foundation（4選好対の公式定義）／ The Myers-Briggs Company（公式発行元）／ 16Personalities 公式理論ページ（NERIS側の明言）／ Typology Wiki「Function stack」（グラント式と Manual の態度未確定問題）／ MBTI の信頼性・妥当性をめぐるレビュー類。完全な出典リストは付録にあります。</p>
+</section>
+
+<section class="chapter ch-enn" id="ennea">
+<div class="ch-head"><span class="ch-num">第2章</span><div><h2>エニアグラム — 動機の教科書</h2><p>合言葉は「行動ではなく、動機で見る」。</p></div></div>
+<div class="door"><img src="assets/phon.webp" alt="考え込んでいる、ふぉん先輩"><div><p class="door-t">合言葉は「行動ではなく、動機で見る」</p><p class="door-s">円の図と3つのセンターのカードから入ります。タイプカードには円の小図が付いています。</p></div></div>
+
+<h3 class="sub">1. 起源と系譜 — ここは「諸説あり」の領域です</h3>
+
+<p>エニアグラムは、<b>図形の流れ</b>と<b>人格論の流れ</b>が合流してできた体系です。くわしい系譜は、開いて読めます。</p><details class="more"><summary>もっと読む：エニアグラムの成り立ちと系譜</summary><ul class="tight">
+<li><strong>図形そのもの</strong>：9点図形を「エニアグラム」と呼び広めた最初期の人物は G. I. グルジェフ（Gurdjieff, d.1949）で、図形の既知の源泉は彼のみとされます。ただしグルジェフは、この図形を人格9タイプには使っていません。</li>
+<li><strong>人格論</strong>：主要な源泉は<strong>オスカー・イチーソ</strong>（Oscar Ichazo, 1931–2020）。1950年代から自己開発プログラムを指導し、Arica Institute を創設（チリ→1970年代に米国移転）。自我の固着（ego-fixations）、聖なる観念（holy ideas）、パッション、美徳を9点に対応づけ、「Enneagram of Personality」という語を作りました。</li>
+<li><strong>普及の起点</strong>：<strong>クラウディオ・ナランホ</strong>（Claudio Naranjo, 1932–2019）が1970年にイチーソに学び、精神医学・性格論の語彙で再構成して米国（バークレー、エサレン研究所）で教えました。なお、イチーソ自身はナランホらの解釈・使用を誤解・誤用として強く批判しました——「正統」をめぐる対立は、系譜の最初からあります。</li>
+<li>その後、Don Riso &amp; Russ Hudson（Enneagram Institute、RHETI、健全度レベル）、Helen Palmer &amp; David Daniels（Narrative 伝統、パネルインタビュー法）らが1980–90年代に書籍・教育体系化しました。</li>
+</ul><div class="box"><strong>「古代の叡智」という起源説について。</strong> 4世紀のエヴァグリオス（8つの logismoi）等との類似は指摘されますが、類似は系譜の証拠にはなりません。「2500年前／スーフィーの古代の叡智」といった主張には、独立した考古学・歴史学的証拠がありません。この教科書では古代起源を断定しません。</div></details>
+
+<h3 class="sub">2. 最小単位は9タイプではなく「3つのセンター」</h3>
+<p>9タイプはまず、3つのグループ（センター）に分かれます。センター分けは全流派でほぼ共通の、確定度の高い土台です。</p>
+<div class="vgrid">
+<div class="vcard" style="border-color:#e8a04c;background:#fdf3e3;color:#4a3f35"><h4>本能センター ・ 8／9／1</h4><p><b>核の感情：怒り</b>　直感・境界・存在感で処理する</p><div class="chiprow"><span class="nchip">8 ＝ 怒りを外に出す</span><span class="nchip">9 ＝ 怒りを否認する</span><span class="nchip">1 ＝ 怒りを抑え統制する</span></div></div>
+<div class="vcard" style="border-color:#e58aa5;background:#fdeef3;color:#4a3f35"><h4>感情センター ・ 2／3／4</h4><p><b>核の感情：恥</b>　感情・自己イメージ・つながりで処理する</p><div class="chiprow"><span class="nchip">2 ＝ 他者の愛情で</span><span class="nchip">3 ＝ 成果のイメージで</span><span class="nchip">4 ＝ 独自性で</span></div><p class="small" style="color:#7a6a56">恥への対処のしかたが、3タイプで分かれます。</p></div>
+<div class="vcard" style="border-color:#5b9bd5;background:#e8f0fa;color:#4a3f35"><h4>思考センター ・ 5／6／7</h4><p><b>核の感情：恐れ</b>　分析・計画・安全の確保で処理する</p><div class="chiprow"><span class="nchip">5 ＝ 撤退する</span><span class="nchip">6 ＝ 権威・支援を探す</span><span class="nchip">7 ＝ 先回りして多様化する</span></div><p class="small" style="color:#7a6a56">恐れへの対処のしかたが、3タイプで分かれます。</p></div>
+</div>
+<p class="small">注：各センターの「核の感情」の言い方は主に Riso-Hudson 系の整理で、ナランホ系では別の心理力動で語られることがあります。</p>
+
+
+<div class="fig"><p class="fig-cap">図解：3つのセンターは「反応のはじまり場所」</p>
+<div class="center-tri">
+<div class="ccell" style="background:#fdf3e3;border-color:#e8a04c"><b>本能センター 8・9・1</b><br>体の直感から反応する<br><span class="small">扱いにくい感情は「怒り」</span></div>
+<div class="ccell" style="background:#fdeef3;border-color:#e58aa5"><b>感情センター 2・3・4</b><br>気持ちと自己イメージから反応する<br><span class="small">扱いにくい感情は「恥」</span></div>
+<div class="ccell" style="background:#e8f0fa;border-color:#5b9bd5"><b>思考センター 5・6・7</b><br>頭の分析と計画から反応する<br><span class="small">扱いにくい感情は「恐れ」</span></div>
+</div>
+<p class="fig-note small">まず「自分はどのセンターから反応しやすいか」をつかむと、9タイプが3つずつのまとまりに見えてきます。</p></div>
+<div class="fig"><p class="fig-cap">図解：9タイプは、センター以外の物差しでも3つに分かれる</p>
+<p style="text-align:center;font-weight:900;margin:0 0 4px">分け方① 人との距離の取り方</p>
+<div class="triads">
+<div class="tcell" style="background:var(--enn-bg);border-color:var(--enn)"><b>前に出る組 3・7・8</b><br>欲しいものは、自分から取りに行く</div>
+<div class="tcell" style="background:var(--mbti-bg);border-color:var(--mbti)"><b>合わせる組 1・2・6</b><br>決まりや相手に合わせて、手に入れようとする</div>
+<div class="tcell" style="background:var(--soc-bg);border-color:var(--soc)"><b>引く組 4・5・9</b><br>一歩引いて、自分の内側の世界を守る</div>
+</div>
+<p style="text-align:center;font-weight:900;margin:16px 0 4px">分け方② うまくいかない時の反応</p>
+<div class="triads">
+<div class="tcell" style="background:var(--pink-bg);border-color:var(--pink)"><b>明るく切り替える組 2・7・9</b><br>良い面を探して、気持ちを立て直そうとする</div>
+<div class="tcell" style="background:var(--mbti-bg);border-color:var(--mbti)"><b>落ち着いて片づける組 1・3・5</b><br>感情をいったん脇に置いて、問題そのものに対処する</div>
+<div class="tcell" style="background:var(--warn-bg);border-color:var(--warn)"><b>気持ちを表に出す組 4・6・8</b><br>まず感情を出して、受け止めてもらえると落ち着く</div>
+</div>
+<p class="fig-note small">海外の解説でおなじみの2つの分け方（もとは心理学の考え方を取り入れた整理です）を、この本の言葉で描き直しました。センターの分け方と組み合わせると、「同じセンターなのに、この2人は何が違うのか」が見えてきます。</p></div>
+<div class="fig"><p class="fig-cap">図解：ウイングは「隣の色が少し混ざる」だけ</p>
+<div class="flowfig" role="img" aria-label="円の上で隣り合うタイプがウイングとして色づけを加えることを示す図">
+<span class="fchip" style="background:var(--bg2);border-color:var(--line)">隣のタイプ<small>例：タイプ3</small></span><span class="farrow">＋</span>
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">中心のタイプ<small>例：タイプ4 が土台</small></span><span class="farrow">＋</span>
+<span class="fchip" style="background:var(--bg2);border-color:var(--line)">隣のタイプ<small>例：タイプ5</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">4w3 または 4w5<small>土台は4のまま、片方の隣が色づけする</small></span>
+</div>
+<p class="fig-note small">ウイングは「中間のタイプ」になる仕組みではありません。中心は1つのままです。なお、両隣のどちらにもはっきり寄らない人もいる、という見方もあります（くわしくは下の発展概念「ウイング」へ）。</p></div>
+<h3 class="sub">3. 各タイプの読み方 — 「怖れ → 欲求 → 戦略」の3点セット</h3>
+<p>エニアグラムの各タイプは、次の連鎖で統一して読みます。</p>
+<div class="flowfig" role="img" aria-label="根源的な怖れから欲求が生まれ、それが防衛・戦略につながる流れの図解">
+<span class="fchip" style="background:var(--warn-bg);border-color:var(--warn)">根源的な怖れ<small>いちばん避けたいこと</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">根源的な欲求<small>怖れの裏返しに求めること</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">防衛・戦略<small>ふだんのやり方</small></span>
+</div>
+<ul class="tight">
+<li><strong>パッション</strong>：囚われた時の感情の習慣（悪徳とも呼ばれる）</li>
+<li><strong>美徳</strong>：囚われから解けた時のあり方</li>
+</ul>
+<p>だから<strong>「行動が似ているけど動機が違う」</strong>ことが起きます。たとえば人の役に立つ行動は、タイプ2（愛されたい）からも、タイプ6（安全を確保したい）からも出てきます。行動だけではタイプは決まりません。下の9タイプ紹介では、この3点セットに、パッション／美徳と統合・分離の方向を添えて紹介します。各カードはスマホ1画面（スクショ1枚）に収まる要約版で、パッション／美徳と囚われのパターンは、カード内の「もっと見る」にあります。怖れ／欲求は Enneagram Institute（Riso-Hudson）の Basic Fear / Basic Desire、パッション／美徳はイチーソ由来の一覧に基づきます。</p>
+<p class="small">タイプの呼び方について：通称（「改革者」「助ける人」など）は流派ごとに異なります。この教科書では<strong>番号を主、通称を副</strong>とします。Enneagram Institute 自身も「数字は価値中立だから数字で呼ぶ」と説明しています。</p>
+<div class="fon-row small"><img src="assets/phon.webp" alt="本を読んでいる、ふぉん先輩"><div><p class="who">ふぉん先輩のひとこと</p><p class="bubble">エニアグラムで大事なのは「何をしたか」じゃなくて「なぜしたか」。お手伝いする行動ひとつでも、理由がちがえばタイプはちがうんだよ。</p></div></div>
+<div class="filters" id="ennFilters">
+<button class="on" data-f="all">すべて</button><button data-f="gut">本能センター（8・9・1）</button><button data-f="heart">感情センター（2・3・4）</button><button data-f="head">思考センター（5・6・7）</button>
+</div>
+<div class="type-grid" id="ennGrid"></div>
+
+<h3 class="sub">4. ここまで分かってから出す発展概念（定説と流派差を分けて）</h3>
+<div class="vgrid">
+<div class="vcard"><h4>ウイング</h4><p>円で隣り合う2タイプのうち、優勢な一方が基本タイプに色づけを加える（例：4w5、4w3）。</p><p class="small">両ウイングとも働くとするのが Institute 説。研究支援は乏しく、Narrative 系ではあまり重視しないなど、重みには流派差があります。</p><p><strong>「ウイングがない」可能性も、忘れずに。</strong> 両隣のどちらにもはっきり寄らない人もいる、という見方があります。その場合は、隣の色が混ざらない「生粋のタイプ」として、たとえばタイプ1なら <strong>1w1</strong> のように、中心のタイプをそのまま重ねて書く考え方です。これは主流の説明に対する一つの解釈で、定説として決まっているわけではありません。ただ、「ウイングは必ずどちらか」と決めつけてしまうと、どちらにも寄らない人の姿が見えなくなります。この本では、そういう可能性もあるものとして、併記しておきます。</p></div>
+<div class="vcard"><h4>統合・分離（矢印）</h4><p>成長時は「統合先」の健全な特徴を、ストレス時は「分離先」の平均〜不健全な特徴を取り込む、という見方。</p><p class="small">Institute 説。近年の一部教師は「矢印は両方向とも資源／負荷の両面がある」と修正しており、解釈は流動的です。</p></div>
+<div class="vcard"><h4>健全度レベル</h4><p>各タイプの中に9段階（健全1–3／平均4–6／不健全7–9）。同じタイプでも、レベルで全く違って見えることを説明します。</p><p class="small">Riso-Hudson 独自の貢献で、イチーソ／ナランホ原典の概念ではありません。</p></div>
+<div class="vcard"><h4>本能変種（サブタイプ）</h4><p><b>sp</b>＝自己保存（身体・資源・住まい・健康）／<b>sx</b>＝一対一（強度・魅力・融合）／<b>so</b>＝社会（集団・役割・帰属）。優勢な順に並べたものをスタッキングと書きます（例：sp/so）。</p><p class="small">9タイプ×3本能＝27サブタイプはナランホが説き、Chestnut が体系化。各タイプに「らしく見えない」カウンタータイプがあるとされます（例：sx6、sp2、so8）。</p></div>
+<div class="vcard"><h4>トライタイプ</h4><p>各センターから1タイプずつ（例：4-5-1）を取る考え方。27通りあります。</p><p class="small">Fauvre の商標付き後発理論。古典的エニアグラムには含まれず、独立した実証研究はありません。定説と混ぜず「発展的・論争的拡張」として扱います。</p></div>
+</div>
+<div class="fig"><p class="fig-cap">図解：本能変種は「関心の積み重なり順」</p>
+<div class="stack-list" role="img" aria-label="本能変種の積み重なり。上から優勢な本能、第2の本能、盲点の本能の順">
+<div class="stack-step" style="background:var(--enn-bg);border-color:var(--enn)"><span class="srole2">いちばん上 ・ 優勢な本能</span><span class="scode2"><b>例：sp</b></span><span class="sdesc">関心が真っ先に向く場所</span></div><div class="sconn" aria-hidden="true"></div>
+<div class="stack-step"><span class="srole2">まんなか ・ 第2の本能</span><span class="scode2"><b>例：sx</b></span><span class="sdesc">ふだんは支えとして働く</span></div><div class="sconn" aria-hidden="true"></div>
+<div class="stack-step" style="border-style:dashed;border-color:var(--enn)"><span class="srole2">いちばん下 ・ 盲点の本能</span><span class="scode2"><b>例：so</b></span><span class="sdesc">関心が向きにくく、後回しになりやすい</span></div>
+</div>
+<p class="fig-note small"><b>sp</b>＝自分の体・資源・暮らしを守る　／　<b>sx</b>＝特定の相手との強さ・深さ　／　<b>so</b>＝集団の中での役割とつながり。この並び順を「スタッキング（例：sp/sx）」と書きます。</p></div>
+<h3 class="sub">5. 本能変種を、ひとつずつしっかり読む — sp／sx／so</h3>
+<p>本能変種は、タイプとは別の物差しです。9タイプが「何を怖れて動くか」だとすれば、本能変種は<strong>「関心が、まずどこへ向かうか」</strong>。同じタイプでも、本能が違えば、ふだん気にしていることがまるで違って見えます。3つとも、誰の中にもあります。違うのは<strong>順番</strong>だけです。</p>
+<div class="vgrid">
+<div class="vcard" style="border-color:var(--enn);background:var(--enn-bg)"><h4>sp ・ 自己保存</h4>
+<span class="vlabel">何を見ているか</span><p>自分の体と暮らしの土台。「ちゃんと食べたか、眠れたか」「お金と時間に余裕があるか」「この場所は安全か」。まず土台の安心を確かめる本能です。</p>
+<span class="vlabel">日常の場面</span><p>予定を詰めすぎない、貯金や備蓄を欠かさない、体調の変化に早めに気づく、家の中を居心地よく整える——といった形で出ます。</p>
+<span class="vlabel">得意なところ</span><p>暮らしを安定させる力。リスクを早めに見つけて、先に手を打てます。</p>
+<span class="vlabel">盲点になりやすいところ</span><p>安心を優先するあまり、新しい誘いや変化を「危ないから」と遠ざけすぎることがあります。</p></div>
+<div class="vcard" style="border-color:var(--pink);background:var(--pink-bg)"><h4>sx ・ 一対一</h4>
+<span class="vlabel">何を見ているか</span><p>特定の相手との「強さと深さ」。「この人と、ちゃんと深くつながれているか」「この関わりは本気か」。広さより、ひとつの関わりの熱量を見る本能です。</p>
+<span class="vlabel">日常の場面</span><p>好きな人とは長く深く話したい、興味のあることにはのめり込む、逆に「薄い」と感じる集まりでは急に静かになる——といった形で出ます。</p>
+<span class="vlabel">得意なところ</span><p>人や物事と深く結びつく力。本気の関わりの中で、相手の本音に届きます。</p>
+<span class="vlabel">盲点になりやすいところ</span><p>「特別な相手・特別な体験」に引っ張られて、日常の土台や周りの人への配慮が後回しになることがあります。</p></div>
+<div class="vcard" style="border-color:var(--soc);background:var(--soc-bg)"><h4>so ・ 社会</h4>
+<span class="vlabel">何を見ているか</span><p>集団の中での「自分の居場所と役割」。「この場で自分は役に立てているか」「みんなとうまくやれているか」。場全体の空気とつながりを見る本能です。</p>
+<span class="vlabel">日常の場面</span><p>場の輪に入れていない人を自然に気にかける、集まりの段取りを買って出る、評判や「みんなの目」を意識する——といった形で出ます。</p>
+<span class="vlabel">得意なところ</span><p>場をつなぐ力。人の輪を作り、集団を回していく感覚に長けています。</p>
+<span class="vlabel">盲点になりやすいところ</span><p>「みんな」の方を向きすぎて、自分の本音や、一対一の深い関わりが薄くなることがあります。</p></div>
+</div>
+<div class="box"><strong>スタッキングの読み方。</strong> 3つの本能を、関心の強い順に並べたものを<strong>スタッキング</strong>と呼び、優勢な2つを「sp/sx」のように書きます。たとえば <strong>sp/sx</strong> は「いちばん上が sp（暮らしの土台が最優先）、支えが sx（深い関わり）、いちばん下＝盲点が so（集団の輪や役割は後回しになりやすい）」という読みです。書き方はいつも同じで、<strong>左（前）が優勢、右（後）が盲点に近い方</strong>です。</div>
+<div class="box"><strong>優勢と盲点で、何が変わるの？</strong> 優勢な本能は「放っておいても目が向く場所」なので、得意にもなれば、気にしすぎて疲れる場所にもなります。逆に盲点の本能は「大事だと頭では分かっていても、つい後回しになる場所」。たとえば sp 優勢・so 盲点の人は、暮らしは堅実でも「集まりに参加する・近況を共有する」が億劫になりやすく、so 優勢・sp 盲点の人は、場では頼られても自分の休息や体調管理が崩れがちです。タイプの説明が「何かしっくりこない」時は、タイプではなく本能の順番がずれていることがよくあります。</div>
+
+<details class="more deep"><summary>深掘りBOX：情報源ごとの食い違い</summary><p><strong>情報源ごとの食い違い。</strong> Enneagram Institute（Riso &amp; Hudson）は Basic Fear/Desire・健全度レベル・RHETI の流派で、最も普及した英語圏の整理ですが、レベル概念と怖れ／欲求の定式化はこの流派の編集です。Narrative Enneagram（Palmer &amp; Daniels 系）は本人の語り（パネル法）でタイプを同定する伝統で、テストより物語を重視し、ウイング／レベルの扱いは軽めです。IEA（International Enneagram Association）は流派横断の学会・認定団体で「公式の単一解釈」を持ちません——その存在自体が「正統は一つではない」ことの証拠です。ナランホ／Chestnut 系は心理力動・サブタイプ・カウンタータイプを重視するため、同じタイプでも Institute 系の単一プロフィールと記述が衝突しやすい点に注意。</p>
+<p><strong>科学的評価。</strong> Hook ら（2021、Journal of Clinical Psychology、104独立標本）の結論は「信頼性・妥当性の証拠はまちまち（mixed）。因子分析では通常9因子未満しか得られず、9タイプをクラスタリングで導いた研究はない。ウイングやタイプ間移動など二次的側面の研究支援は乏しい」。主要テスト同士（RHETI と WEPSS）でも同一タイプ一致率が低い（42%と報告）とする二次紹介もあります。落としどころは「成長の語彙としての有用性報告はあるが、測定理論としては未確立」です。また、テスト結果だけでタイプを確定せず、本人の内省・語りで検証する伝統（Narrative）があることも覚えておいてください。</p></details>
+<details class="more deep"><summary>深掘りBOX：健全度レベルを、もう少しだけ</summary><p>Riso-Hudson の健全度レベルは、同じタイプでも「調子の良い時と悪い時で別人のように見える」理由を説明するための物差しです。健全（1–3）ではタイプの強みがそのまま出て、平均（4–6）では防衛のクセが少しずつ強まり、不健全（7–9）では怖れに囚われた行動が目立ちます。大事なのは、レベルは<strong>固定された格付けではなく、時期によって上下する状態</strong>として読むことです。誰かを「レベルが低い」と判定するための道具ではありません。</p></details>
+<details class="more deep"><summary>深掘りBOX：27サブタイプとカウンタータイプ</summary><p>9タイプ×3本能＝<strong>27サブタイプ</strong>は、ナランホが説き、Beatrice Chestnut が体系化した発展理論です。各タイプには、そのタイプらしく見えにくい<strong>カウンタータイプ</strong>が1つずつあるとされます（例：sx6 は恐れを隠して強く振る舞うため8に見えやすい、sp2 は「かわいらしさ」で近づくため2に見えにくい、so8 は集団を守る側に回るため柔らかく見える）。「タイプの説明が自分に当てはまらない」と感じる時、本能側から読み直すと合うことがある——そのための考え方です。古典の中核ではなく発展理論として、本文とは分けて扱います。</p></details>
+<p class="small">主な出典：Enneagram of Personality（系譜・起源論争）／ The Enneagram Institute「How the Enneagram System Works」／ Hook et al. 2021 系統的レビュー／ Chestnut 系の27サブタイプ整理。完全な出典リストは付録にあります。</p>
+</section>
+
+<section class="chapter ch-soc" id="socio">
+<div class="ch-head"><span class="ch-num">第3章</span><div><h2>ソシオニクス — 関係の教科書</h2><p>MBTIと文字が似ているのに別物。まず、その混乱を潰してから入ります。</p></div></div>
+<div class="door"><img src="assets/phon.webp" alt="図を指さす、ふぉん先輩"><div><p class="door-t">合言葉は「8つの席と、4つの組」</p><p class="door-s">要素のアイコン、席マップ、クアドラの地図がこの章の主役です。</p></div></div>
+
+<h3 class="sub">1. 基本思想 — 心は「情報を代謝する」</h3>
+<p>ソシオニクスは1970年代、リトアニアのアウグスタが作った体系です。大事なのは生まれよりも発想で、<b>心は「情報を食べ物のように取り入れて処理する（情報代謝）」</b>と考え、<b>人と人の間で情報がどう流れるか</b>までを説明しようとします。ここがMBTIとの決定的な違いです。</p><details class="more"><summary>もっと読む：アウグスタと情報代謝の話</summary><p>ソシオニクスは、1970年代にリトアニアの経済学者・社会学者<strong>アウシュラ・アウグスティナヴィチューテ</strong>（Aušra Augustinavičiūtė, 1927–2005、通称アウグスタ／Augusta）がヴィリニュスで構築した体系です。土台はユングの心理的タイプに、ポーランドの精神科医 Antoni Kępiński の<strong>情報代謝（information metabolism）</strong>——心は、身体が食物を代謝するように、環境からの情報を取り入れ処理する——という考えを接合したもの。</p><p>タイプとは「情報代謝の型（TIM）」であり、この体系は個人の性格描写よりも、<strong>人と人の間で情報がどう交換され、どこで噛み合い／すれ違うか（タイプ間関係）</strong>を説明するために作られました。だから「socio（社会）」ニクスと名乗ります。ここがMBTIとの決定的な違いです。</p></details>
+
+<h3 class="sub">2. 情報要素（8つ） — MBTIと同じ記号でも、定義がずれる</h3>
+<div><div class="elgrid">
+<div class="eltile"><span class="gly2">■</span><div><b>Te 外向論理</b><p>事実・効率・「何が機能するか」。外の手続きと成果</p></div></div>
+<div class="eltile"><span class="gly2">□</span><div><b>Ti 内向論理</b><p>構造・分類・定義。内の整合性と法則</p></div></div>
+<div class="eltile"><span class="gly2">▮</span><div><b>Fe 外向倫理</b><p>場の感情の雰囲気、感情表現、集団の気分</p></div></div>
+<div class="eltile"><span class="gly2">▯</span><div><b>Fi 内向倫理</b><p>人と人の心理的距離、好き嫌い・信頼・道徳的評価</p></div></div>
+<div class="eltile"><span class="gly2">●</span><div><b>Se 外向感覚</b><p>力・意志・存在感。空間と対象への直接のはたらきかけ</p></div></div>
+<div class="eltile"><span class="gly2">○</span><div><b>Si 内向感覚</b><p>快適さ・健康・身体感覚。感覚的な調和</p></div></div>
+<div class="eltile"><span class="gly2">▲</span><div><b>Ne 外向直観</b><p>可能性・潜在能力。本質と新しい選択肢</p></div></div>
+<div class="eltile"><span class="gly2">△</span><div><b>Ni 内向直観</b><p>時間・タイミング。過程の成り行きと予兆</p></div></div>
+</div></div>
+<p class="small">注意：特に Se（＝力／意志）、Si（＝快適さ）、Ni（＝時間）、Fi（＝心理的距離）は、MBTIの機能定義とずれます。ソシオニクスでは社会的交換の側面が強く出ます。「記号が同じ＝意味も同じ」ではありません。</p>
+<div class="fig"><p class="fig-cap">図解：8要素の「住所」は、3つの物差しで決まる</p>
+<p class="small" style="text-align:center;margin-top:0">8つの要素は、3つの物差しの組み合わせ（2×2×2＝8通り）で整理できます。もとは立体図で描かれることが多い考え方を、平面で読みやすく描き直しました。</p>
+<div class="cube">
+<div class="ccell2" style="border-color:var(--mbti)"><span class="ch">抽象（頭の中で扱う）× 非合理（まず取り入れる）</span>
+<div class="elchip"><span class="gly">▲</span><span><b>Ne</b> 外向直観</span></div>
+<div class="elchip"><span class="gly">△</span><span><b>Ni</b> 内向直観</span></div></div>
+<div class="ccell2" style="border-color:var(--mbti)"><span class="ch">抽象（頭の中で扱う）× 合理（まず決める）</span>
+<div class="elchip"><span class="gly">■</span><span><b>Te</b> 外向論理</span></div>
+<div class="elchip"><span class="gly">□</span><span><b>Ti</b> 内向論理</span></div></div>
+<div class="ccell2" style="border-color:var(--enn)"><span class="ch">関与（体と場で扱う）× 非合理（まず取り入れる）</span>
+<div class="elchip"><span class="gly">●</span><span><b>Se</b> 外向感覚</span></div>
+<div class="elchip"><span class="gly">○</span><span><b>Si</b> 内向感覚</span></div></div>
+<div class="ccell2" style="border-color:var(--enn)"><span class="ch">関与（体と場で扱う）× 合理（まず決める）</span>
+<div class="elchip"><span class="gly"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16h14v-6h-8V2z" fill="currentColor"></path></svg></span><span><b>Fe</b> 外向倫理</span></div>
+<div class="elchip"><span class="gly"><svg width="20" height="20" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 2v16h14v-6h-8V2z" fill="none" stroke="currentColor" stroke-width="2"></path></svg></span><span><b>Fi</b> 内向倫理</span></div></div>
+</div>
+<p class="fig-note small">読み方：<strong>形</strong>は機能の種類（●○＝感覚、▲△＝直観、■□＝論理、L字＝倫理）、<strong>塗りつぶし＝外向、輪郭だけ＝内向</strong>です。物差しの意味は、抽象／関与＝「頭の中の概念として扱うか、体と場に根ざして扱うか」、合理／非合理＝「決める働き（論理・倫理）か、取り入れる働き（感覚・直観）か」、外向／内向＝「外に広げる向きか、内に深める向きか」。<br>なお要素には、グレンコ式の1文字表記もあります。外向は P（外向論理）・E（外向倫理）・F（外向感覚）・I（外向直観）、内向は L（内向論理）・R（内向倫理）・S（内向感覚）・T（内向直観）で、Model A の表などで使われます。</p></div>
+<div class="fig"><p class="fig-cap">図解：同じ記号でも、意味がずれる8要素</p>
+<p class="small" style="text-align:center;margin-top:0">上のタイルを、もう一歩だけ噛み砕きます。ざっくり言うと、MBTIの機能は「ひとりの内側での働き」として、ソシオニクスの要素は「人との間での働き」として描かれることが多い、という違いです。要素ごとに並べてみます。</p>
+<div class="cmp-grid">
+<div class="cmp"><h4>Se <span class="small">外向感覚</span></h4>
+<div class="side m"><span class="sl">MBTIでは ・ ひとりの内側での働き</span>今この瞬間の五感と現実を、そのまま味わって反応する</div>
+<div class="side s"><span class="sl">ソシオニクスでは ・ 人との間での働き</span>力・意志・存在感として表れ、人や物に直接働きかける</div></div>
+<div class="cmp"><h4>Si <span class="small">内向感覚</span></h4>
+<div class="side m"><span class="sl">MBTIでは ・ ひとりの内側での働き</span>現在の体験を、蓄えた過去の印象・手順・身体感覚と照らし合わせる</div>
+<div class="side s"><span class="sl">ソシオニクスでは ・ 人との間での働き</span>快適さ・健康・居心地を敏感に読み取り、場の感覚的な調和を整える</div></div>
+<div class="cmp"><h4>Ne <span class="small">外向直観</span></h4>
+<div class="side m"><span class="sl">MBTIでは ・ ひとりの内側での働き</span>可能性や関連を次々に思い浮かべ、アイデアを広げていく</div>
+<div class="side s"><span class="sl">ソシオニクスでは ・ 人との間での働き</span>人や物事の潜在能力や本質を見抜き、新しい選択肢を人に示す</div></div>
+<div class="cmp"><h4>Ni <span class="small">内向直観</span></h4>
+<div class="side m"><span class="sl">MBTIでは ・ ひとりの内側での働き</span>断片の奥にあるパターンに収束し、成り行きや意味を読む</div>
+<div class="side s"><span class="sl">ソシオニクスでは ・ 人との間での働き</span>時間の流れとタイミングを読み、物事の成り行きや予兆として現れる</div></div>
+</div><p class="fig-note small">知覚の4要素はここまで。判断の4要素は、次のパネルで見ます。</p></div><div class="fig"><p class="fig-cap">図解：同じ記号でも、意味がずれる8要素（判断の4つ）</p><div class="cmp-grid"><div class="cmp"><h4>Te <span class="small">外向思考</span></h4>
+<div class="side m"><span class="sl">MBTIでは ・ ひとりの内側での働き</span>測れる基準や効率に照らして、課題を外側で組織し、決める</div>
+<div class="side s"><span class="sl">ソシオニクスでは ・ 人との間での働き</span>「何が実際に機能するか」という事実の情報。成果や効率をめぐるやり取りの中心になる</div></div>
+<div class="cmp"><h4>Fe <span class="small">外向感情</span></h4>
+<div class="side m"><span class="sl">MBTIでは ・ ひとりの内側での働き</span>集団の感情や調和を読み、関係を整える材料にして決める</div>
+<div class="side s"><span class="sl">ソシオニクスでは ・ 人との間での働き</span>場の感情的な雰囲気そのものを作り出し、人々の気分を動かす</div></div>
+<div class="cmp"><h4>Ti <span class="small">内向思考</span></h4>
+<div class="side m"><span class="sl">MBTIでは ・ ひとりの内側での働き</span>内面で矛盾のない論理の骨組み（定義・原理）を作って決める</div>
+<div class="side s"><span class="sl">ソシオニクスでは ・ 人との間での働き</span>構造・分類・定義を整理し、人と共有できる共通のルールとして使う</div></div>
+<div class="cmp"><h4>Fi <span class="small">内向感情</span></h4>
+<div class="side m"><span class="sl">MBTIでは ・ ひとりの内側での働き</span>内面の価値観・誠実さに照らして「自分にとって本当か」で決める</div>
+<div class="side s"><span class="sl">ソシオニクスでは ・ 人との間での働き</span>人と人の心理的距離を測り、近づく・離れる、信頼する・しないを決める</div></div>
+</div>
+<p class="fig-note small">だから「MBTIで Se が主機能の人」と「ソシオニクスで Se が主導の人」は、同じ記号でも指している姿がずれます。記号ではなく、定義で比べるのが安全です。これが、第3章の最後で扱う「機械変換してはいけない」理由のひとつです。</p></div>
+
+<h3 class="sub">3. Model A — 8つの要素を置く「8つの席」</h3>
+<p>人は8要素をすべて持ちます。違いは、どの要素がどの<strong>機能位置</strong>に座っているか。その配置パターンが16タイプです。この配置図を <strong>Model A</strong>（Augusta の頭文字 A）と呼びます。</p>
+<div><div class="fig"><p class="fig-cap">図で見る：4つのブロックの「強さと意識」</p>
+<div class="bandrow"><span class="blab">Ego（1・2）</span><div class="bandtrack"><div class="bandfill" style="width:95%;background:var(--soc)"></div></div><span class="small">強くて、意識できて、大事にしている席</span></div>
+<div class="bandrow"><span class="blab">Super-Ego（3・4）</span><div class="bandtrack"><div class="bandfill" style="width:30%;background:var(--warn)"></div></div><span class="small">弱いのに意識してしまう席。「〜すべき」で疲れる</span></div>
+<div class="bandrow"><span class="blab">Super-Id（5・6）</span><div class="bandtrack"><div class="bandfill" style="width:30%;background:var(--pink)"></div></div><span class="small">弱くて無意識。自分では作れないけれど、人に求める席</span></div>
+<div class="bandrow"><span class="blab">Id（7・8）</span><div class="bandtrack"><div class="bandfill" style="width:95%;background:var(--ink2)"></div></div><span class="small">強いのに無意識で、大事にしていない席</span></div>
+<p class="fig-note small">位置1–4を Mental 環、5–8を Vital 環とも呼びます。席ごとの名前と意味は、次の席マップで見てください。</p></div></div>
+<div class="fig"><p class="fig-cap">図解：Model A の8つの席</p>
+<div class="modela">
+<div class="mcell" style="background:var(--soc-bg)"><span class="pos">位置1 ・ Ego ・ 強／意識</span><br><b>主導</b>　最も強く信頼する中核。「私は知っている」</div>
+<div class="mcell" style="background:var(--soc-bg)"><span class="pos">位置2 ・ Ego ・ 強／意識</span><br><b>創造</b>　主導を実現する、柔軟な道具</div>
+<div class="mcell" style="background:var(--bg2)"><span class="pos">位置3 ・ Super-Ego ・ 弱／意識</span><br><b>役割</b>　社会的に演じようとするが疲れる。「〜すべき」の席</div>
+<div class="mcell" style="background:var(--warn-bg)"><span class="pos">位置4 ・ Super-Ego ・ 最弱／意識</span><br><b>脆弱</b>　最も傷つきやすい点。ここへの批判がいちばん堪える</div>
+</div><p class="fig-note small">上の4つが「意識できる席」。表の顔（Ego）と、意識してしまう弱点（Super-Ego）です。</p></div><div class="fig"><p class="fig-cap">図解：Model A の8つの席（つづき：無意識の席）</p><div class="modela"><div class="mcell" style="background:var(--pink-bg)"><span class="pos">位置5 ・ Super-Id ・ 最弱／無意識</span><br><b>示唆</b>　自分では作れないが、人から強く求める。双対がここを満たす</div>
+<div class="mcell" style="background:var(--pink-bg)"><span class="pos">位置6 ・ Super-Id ・ 弱／無意識</span><br><b>動員</b>　人に励まされると伸びる、成長のレバー</div>
+<div class="mcell" style="background:var(--bg2)"><span class="pos">位置7 ・ Id ・ 強／無意識</span><br><b>無視</b>　できるが重視せず、主導の邪魔になると抑える</div>
+<div class="mcell" style="background:var(--bg2)"><span class="pos">位置8 ・ Id ・ 強／無意識</span><br><b>実演</b>　無意識に強く発揮するが、自慢もしない背景の力</div>
+</div>
+<p class="fig-note small">上の2段（Ego）が「表の顔」、Super-Id は「人に助けてほしい場所」。タイプの違いは、8つの要素の「座る席」の違いです。</p></div>
+<details class="more deep"><summary>深掘りBOX：深掘り</summary><p>位置の「次元性（dimensionality：1D〜4D）」は Bukalov／Ermak らが発展させた拡張概念です。また後述の通り、Model A の代わりに Model G（エネルギー代謝を加えた別モデル）を採る流派（Gulenko の School of Humanitarian Socionics）もあり、古典派からは論争的と見なされています。</p></details>
+
+<h3 class="sub">4. 16タイプ紹介</h3>
+<p>3文字表記の読み方：1文字目＝主導要素の種類（L＝論理／E＝倫理／S＝感覚／I＝直観）、2文字目＝創造要素、3文字目＝E（外向）／I（内向）。例：ILE＝直観(I)-論理(L)-外向(E)。4文字表記はソシオニクス式で、末尾は小文字の j/p にします（MBTIとの視覚的な区別のため）。タイプを読む原則は、主導-創造（Egoブロック）から読むことです。通称は英語圏の慣用で、流派・翻訳により異なります。各カードはスマホ1画面（スクショ1枚）に収まる要約版で、Model A は8つの席を4×2の小型グリッドで示しています。</p>
+<div class="filters" id="socFilters">
+<button class="on" data-f="all">すべて</button><button data-f="alpha">アルファ</button><button data-f="beta">ベータ</button><button data-f="gamma">ガンマ</button><button data-f="delta">デルタ</button>
+</div>
+<div class="type-grid" id="socGrid"></div>
+
+<h3 class="sub">5. クアドラ — 価値観を共有する4人の組</h3>
+<p><strong>クアドラ</strong>とは、価値要素（valued elements：Model A の位置1・2・5・6にある4要素）を共有する4タイプの組です。同じクアドラ内での関係は、同一・双対・活性・鏡のみになります。対向クアドラ（α↔γ、β↔δ）は価値要素が正反対になるため、最も摩擦が大きい配置とされます。</p>
+<div><div class="fig"><p class="fig-cap">図で見る：4クアドラの地図</p>
+<div class="quad-map">
+<div class="qcell" style="background:var(--soc-bg)"><b>アルファ α</b><br><span class="small">価値要素：Ne・Ti・Fe・Si</span><br><div class="chiprow"><span class="nchip">ILE</span><span class="nchip">SEI</span><span class="nchip">ESE</span><span class="nchip">LII</span></div>可能性・論理の整合・温かい感情共有・快適さ。好奇心と、平等で開かれた議論と、楽しさ</div>
+<div class="qcell" style="background:var(--enn-bg)"><b>ベータ β</b><br><span class="small">価値要素：Se・Ti・Fe・Ni</span><br><div class="chiprow"><span class="nchip">SLE</span><span class="nchip">IEI</span><span class="nchip">EIE</span><span class="nchip">LSI</span></div>意志・構造・感情の強さ・歴史の物語と方向。情熱、集団のドラマ、変革への意志</div>
+<div class="qcell" style="background:var(--warn-bg)"><b>ガンマ γ</b><br><span class="small">価値要素：Se・Fi・Te・Ni</span><br><div class="chiprow"><span class="nchip">SEE</span><span class="nchip">ILI</span><span class="nchip">LIE</span><span class="nchip">ESI</span></div>現実の影響力・個人的な忠誠・成果と効率・長期的な成り行き。実利と競争のある現実主義</div>
+<div class="qcell" style="background:var(--mbti-bg)"><b>デルタ δ</b><br><span class="small">価値要素：Ne・Fi・Te・Si</span><br><div class="chiprow"><span class="nchip">IEE</span><span class="nchip">SLI</span><span class="nchip">LSE</span><span class="nchip">EII</span></div>潜在的な可能性・誠実な関係・実務の品質・快適さと安定。穏やかさ、職人性、成熟と持続</div>
+</div>
+<p class="fig-note small">斜め向かいのクアドラどうし（α↔γ、β↔δ）は、価値要素が正反対です。</p></div>
+<div class="fig"><p class="fig-cap">図解：4つのクアドラと、共有する価値要素</p>
+<div class="quadra-grid">
+<div class="qcell" style="background:var(--soc-bg)"><b>アルファ α</b>　Ne・Ti・Fe・Si<br>可能性と、温かい議論と、快適さ</div>
+<div class="qcell" style="background:var(--enn-bg)"><b>ベータ β</b>　Se・Ti・Fe・Ni<br>意志と、物語と、感情の強さ</div>
+<div class="qcell" style="background:var(--warn-bg)"><b>ガンマ γ</b>　Se・Fi・Te・Ni<br>影響力と、忠誠と、成果と、成り行き</div>
+<div class="qcell" style="background:var(--mbti-bg)"><b>デルタ δ</b>　Ne・Fi・Te・Si<br>潜在力と、誠実さと、実務と、安定</div>
+</div>
+<p class="fig-note small">向かい合うクアドラ（α↔γ、β↔δ）は価値要素が正反対。だから同じ場にいると、摩擦も刺激も大きくなります。</p></div>
+<div class="fig"><p class="fig-cap">図解：4つのクアドラを分ける「3つの物差し」</p>
+<p class="small" style="text-align:center;margin-top:0">クアドラどうしの違いは、3つの物差しの組み合わせでも説明できます（レイニン二分法と呼ばれる物差し群のうち、クアドラごとに固まって現れる3つです）。各クアドラがどちらの側に寄っているかを、色つきの帯で示しました。色のついていない側は、そのクアドラが「寄っていない」側です。</p>
+<div class="qaxes">
+<div class="qax-card"><p class="qax-name">アルファ α</p>
+<div class="qax-row"><span class="qax-label">物差し① なかまの作り方</span><div class="qax-bar"><span class="qp on" style="background:var(--soc)">価値観が合う人と、深くつながる</span><span class="qp off">役割で割り切って付き合う</span></div></div>
+<div class="qax-row"><span class="qax-label">物差し② ものの進め方</span><div class="qax-bar"><span class="qp on" style="background:var(--soc)">可能性を広げて、納得してから決める</span><span class="qp off">欲しいものを、今すぐ取りに行く</span></div></div>
+<div class="qax-row"><span class="qax-label">物差し③ 人の見方</span><div class="qax-bar"><span class="qp on" style="background:var(--soc)">一人ひとりを「個人」として見る</span><span class="qp off">所属や立場で人を見る</span></div></div>
+</div>
+<div class="qax-card"><p class="qax-name">ベータ β</p>
+<div class="qax-row"><span class="qax-label">物差し① なかまの作り方</span><div class="qax-bar"><span class="qp on" style="background:var(--enn)">価値観が合う人と、深くつながる</span><span class="qp off">役割で割り切って付き合う</span></div></div>
+<div class="qax-row"><span class="qax-label">物差し② ものの進め方</span><div class="qax-bar"><span class="qp off">可能性を広げて、納得してから決める</span><span class="qp on" style="background:var(--enn)">欲しいものを、今すぐ取りに行く</span></div></div>
+<div class="qax-row"><span class="qax-label">物差し③ 人の見方</span><div class="qax-bar"><span class="qp off">一人ひとりを「個人」として見る</span><span class="qp on" style="background:var(--enn)">所属や立場で人を見る</span></div></div>
+</div>
+</div></div><div class="fig"><p class="fig-cap">図解：4つのクアドラを分ける「3つの物差し」（つづき）</p><div class="qaxes"><div class="qax-card"><p class="qax-name">ガンマ γ</p>
+<div class="qax-row"><span class="qax-label">物差し① なかまの作り方</span><div class="qax-bar"><span class="qp off">価値観が合う人と、深くつながる</span><span class="qp on" style="background:var(--warn)">役割で割り切って付き合う</span></div></div>
+<div class="qax-row"><span class="qax-label">物差し② ものの進め方</span><div class="qax-bar"><span class="qp off">可能性を広げて、納得してから決める</span><span class="qp on" style="background:var(--warn)">欲しいものを、今すぐ取りに行く</span></div></div>
+<div class="qax-row"><span class="qax-label">物差し③ 人の見方</span><div class="qax-bar"><span class="qp on" style="background:var(--warn)">一人ひとりを「個人」として見る</span><span class="qp off">所属や立場で人を見る</span></div></div>
+</div>
+<div class="qax-card"><p class="qax-name">デルタ δ</p>
+<div class="qax-row"><span class="qax-label">物差し① なかまの作り方</span><div class="qax-bar"><span class="qp off">価値観が合う人と、深くつながる</span><span class="qp on" style="background:var(--mbti)">役割で割り切って付き合う</span></div></div>
+<div class="qax-row"><span class="qax-label">物差し② ものの進め方</span><div class="qax-bar"><span class="qp on" style="background:var(--mbti)">可能性を広げて、納得してから決める</span><span class="qp off">欲しいものを、今すぐ取りに行く</span></div></div>
+<div class="qax-row"><span class="qax-label">物差し③ 人の見方</span><div class="qax-bar"><span class="qp off">一人ひとりを「個人」として見る</span><span class="qp on" style="background:var(--mbti)">所属や立場で人を見る</span></div></div>
+</div>
+</div>
+<ul class="tight" style="margin-top:16px">
+<li><strong>物差し① なかまの作り方</strong>：「価値観が合うかどうか」を軸にして、合う人とは気持ちの距離をぐっと縮める寄り方と、関係を「役割」で区切って、役割の外側には踏み込まない寄り方の、どちらに寄っているか。</li>
+<li><strong>物差し② ものの進め方</strong>：先の可能性をあれこれ広げて、じっくり温めてから決める寄り方と、欲しいものが見えたら迷わず今つかみに行く寄り方の、どちらに寄っているか。</li>
+<li><strong>物差し③ 人の見方</strong>：相手を「その人自身」として扱う寄り方と、「どのグループの、どんな立場の人か」で扱う寄り方の、どちらに寄っているか。</li>
+</ul>
+<p class="fig-note small">たとえばアルファとベータは、物差し①は同じ側でも、②と③が正反対です。だから「なかま意識の作り方は似ているのに、場の空気は全然違う」ということが起きます。なお、この3つの物差し（レイニン二分法）の採用自体にも流派差があり、採らない流派もあります。</p></div>
+<div class="fig"><p class="fig-cap">図解：双対のペアは、クアドラの中に2組ずつ</p>
+<div class="dual-grid">
+<div class="dpair" style="border-color:var(--soc)"><b>ILE × SEI</b><br><span class="small">アルファ・クアドラ</span></div>
+<div class="dpair" style="border-color:var(--soc)"><b>LII × ESE</b><br><span class="small">アルファ・クアドラ</span></div>
+<div class="dpair" style="border-color:var(--enn)"><b>EIE × LSI</b><br><span class="small">ベータ・クアドラ</span></div>
+<div class="dpair" style="border-color:var(--enn)"><b>SLE × IEI</b><br><span class="small">ベータ・クアドラ</span></div>
+<div class="dpair" style="border-color:var(--warn)"><b>SEE × ILI</b><br><span class="small">ガンマ・クアドラ</span></div>
+<div class="dpair" style="border-color:var(--warn)"><b>LIE × ESI</b><br><span class="small">ガンマ・クアドラ</span></div>
+<div class="dpair" style="border-color:var(--mbti)"><b>EII × LSE</b><br><span class="small">デルタ・クアドラ</span></div>
+<div class="dpair" style="border-color:var(--mbti)"><b>IEE × SLI</b><br><span class="small">デルタ・クアドラ</span></div>
+</div>
+<p class="fig-note small">双対は、必ず同じクアドラの中にいます。16タイプは「8組の双対ペア」として数えることもできます。自分のタイプが分かれば、双対はこの図から機械的に探せます。</p></div>
+<div class="fig"><p class="fig-cap">図解：クアドラ × 気質で見る「チームでの役どころ」</p>
+<p class="small" style="text-align:center;margin-top:0">16タイプは、主導機能の組み合わせで4つの「気質」にも分けられます。クアドラ（価値観の組）と気質（動き方の型）を掛け合わせると、チームの中でどんな役どころを担いやすいか、という応用の読みができます。</p>
+<div class="quadra-grid">
+<div class="qcell" style="background:var(--bg2)"><b>Ep 型（外向・知覚が主導）</b><br>まず動いて、場から情報を集める。変化のきっかけ作り役</div>
+<div class="qcell" style="background:var(--bg2)"><b>Ip 型（内向・知覚が主導）</b><br>流れを受け止め、タイミングを見て形にする。場を整える役</div>
+<div class="qcell" style="background:var(--bg2)"><b>Ej 型（外向・判断が主導）</b><br>目標を掲げ、人を巻き込んで進める。場を動かす役</div>
+<div class="qcell" style="background:var(--bg2)"><b>Ij 型（内向・判断が主導）</b><br>基準と秩序を守り、場を安定させる。番人役</div>
+</div>
+<div class="qm-block" style="border-color:var(--soc)">
+<p class="qm-name"><b>アルファ α ・ アイデア広場型</b> <span class="small">可能性を広げ、温かい議論で形にする組</span></p>
+<div class="qm-row"><span class="qm-t">Ep</span><span><span class="qm-type">ILE</span> ― 企画・研究開発（新しい案を次々に出す）</span></div>
+<div class="qm-row"><span class="qm-t">Ip</span><span><span class="qm-type">SEI</span> ― 接客・サービス（場の居心地を整える）</span></div>
+<div class="qm-row"><span class="qm-t">Ej</span><span><span class="qm-type">ESE</span> ― イベント運営・広報（人を巻き込んで盛り上げる）</span></div>
+<div class="qm-row"><span class="qm-t">Ij</span><span><span class="qm-type">LII</span> ― データ分析・編集（仕組みを整えて正確に伝える）</span></div>
+</div>
+<div class="qm-block" style="border-color:var(--enn)">
+<p class="qm-name"><b>ベータ β ・ 情熱ドラマ型</b> <span class="small">目標と物語で、人を一気に動かす組</span></p>
+<div class="qm-row"><span class="qm-t">Ep</span><span><span class="qm-type">SLE</span> ― 営業リーダー（先頭に立って交渉を進める）</span></div>
+<div class="qm-row"><span class="qm-t">Ip</span><span><span class="qm-type">IEI</span> ― ライター（場の空気と気持ちを言葉にする）</span></div>
+<div class="qm-row"><span class="qm-t">Ej</span><span><span class="qm-type">EIE</span> ― 講師・司会（場を方向づけて人を動かす）</span></div>
+<div class="qm-row"><span class="qm-t">Ij</span><span><span class="qm-type">LSI</span> ― 品質管理・監査（基準を守ってチェックする）</span></div>
+</div>
+</div><div class="fig"><p class="fig-cap">図解：クアドラ × 気質で見る「チームでの役どころ」（つづき）</p><div class="qm-block" style="border-color:var(--warn)">
+<p class="qm-name"><b>ガンマ γ ・ 現実勝負型</b> <span class="small">成果と忠誠で、現実を動かす組</span></p>
+<div class="qm-row"><span class="qm-t">Ep</span><span><span class="qm-type">SEE</span> ― 営業・交渉担当（人との関係を読み、話をまとめる）</span></div>
+<div class="qm-row"><span class="qm-t">Ip</span><span><span class="qm-type">ILI</span> ― アナリスト（成り行きとリスクを読む）</span></div>
+<div class="qm-row"><span class="qm-t">Ej</span><span><span class="qm-type">LIE</span> ― 事業マネージャー（効率と見通しで事業を回す）</span></div>
+<div class="qm-row"><span class="qm-t">Ij</span><span><span class="qm-type">ESI</span> ― 人事・労務（近しい人を守り、基準を伝える）</span></div>
+</div>
+<div class="qm-block" style="border-color:var(--mbti)">
+<p class="qm-name"><b>デルタ δ ・ 穏やか職人型</b> <span class="small">誠実さと実務で、安定を作る組</span></p>
+<div class="qm-row"><span class="qm-t">Ep</span><span><span class="qm-type">IEE</span> ― 相談員・コーチ（人の才能を見つけてつなぐ）</span></div>
+<div class="qm-row"><span class="qm-t">Ip</span><span><span class="qm-type">SLI</span> ― エンジニア・職人（手を動かして実用品を作る）</span></div>
+<div class="qm-row"><span class="qm-t">Ej</span><span><span class="qm-type">LSE</span> ― 現場監督・運営管理（実務を着実に回す）</span></div>
+<div class="qm-row"><span class="qm-t">Ij</span><span><span class="qm-type">EII</span> ― 教師・支援員（人に寄り添って育てる）</span></div>
+</div>
+<p class="fig-note small">クアドラの短い呼び方は、この本で付けた愛称です。仕事の例は「そのタイプが担いやすい役どころ」のイメージとして、この本が一般的な職種から割り当てたもので、古典理論そのものではなく、仕事の場面で見た応用例です。タイプで職業が決まる、という意味ではありません。</p></div>
+<div class="fig"><p class="fig-cap">図解：双対は「自分の苦手な席を、相手の得意な席が埋める」関係</p>
+<div class="flowfig" role="img" aria-label="自分の示唆・動員の席を、相手の主導・創造の席が満たす双対関係の図">
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">わたしの Super-Id<small>示唆・動員：自分では作れないけれど欲しい場所</small></span><span class="farrow">← 満たす</span>
+<span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">相手の Ego<small>主導・創造：相手がいちばん得意な場所</small></span>
+</div>
+<p class="fig-note small">逆向きも同時に成り立つので、双対どうしは「お互いの欲しいものを、お互いが自然に持っている」形になります。</p></div>
+<h3 class="sub">6. タイプ間関係 — 「相性」の構造カタログ</h3>
+<p>ソシオニクスが他の2体系と一番違うのは、関係まで理論の内側にあることです。ただし最初に注意：<strong>これらは Model A の構造から機械的に導かれる「理論上の関係名」であり、実証された相性予測ではありません。</strong>実際の関係は、タイプ以外の要因（成熟度、文脈、利害）で大きく変わります。数え方にも注意：Wikisocion は「14パターン（対称12＋非対称2）」とし、非対称関係の向きを別に数える流儀では「16関係」と数えます。両表記が流通しています。</p>
+<div class="fig"><p class="fig-cap">この節の1枚要約：関係は「3つのまとまり」で見る</p><div class="center-tri"><div class="ccell adapt" style="background:var(--soc-bg);border-color:var(--soc)"><b>同じ組の中</b><br>同一・双対・活性・鏡。価値観を共有する</div><div class="ccell adapt" style="background:var(--bg2);border-color:var(--line)"><b>似ててずれる</b><br>準同一・幻影・半双対など。半分合って、半分ずれる</div><div class="ccell adapt" style="background:var(--warn-bg);border-color:var(--warn)"><b>難しい／一方向</b><br>対立・監督・利益。距離の取り方が鍵になる</div></div><p class="fig-note small">詳しい関係の名前と意味は、この下にまとまりごとに並べてあります。</p></div><div><div class="rel-group"><h4>同じクアドラの中の関係（価値観を共有する組）</h4><div class="rel-grid">
+<div class="rel" style="border-color:var(--soc)"><b>同一</b><br>同タイプ同士。理解は速いが、補い合いはない</div>
+<div class="rel" style="border-color:var(--soc)"><b>双対</b><br>相手の得意な席が、自分の「人に求める席」を満たす。理論上いちばん補い合う関係（例：ILE–SEI）</div>
+<div class="rel" style="border-color:var(--soc)"><b>活性</b><br>刺激し合って勢いが出る。ただし疲れやすい</div>
+<div class="rel" style="border-color:var(--soc)"><b>鏡</b><br>主導と創造が入れ替わる相手。やり方を検証し合う知的な刺激</div>
+</div></div>
+<div class="rel-group"><h4>似ているのに、どこかずれる関係</h4><div class="rel-grid">
+<div class="rel"><b>準同一</b><br>主導が同種でも態度と価値がずれる。話は合うのに価値観が噛み合わない</div>
+<div class="rel"><b>消滅／対照</b><br>互いの関心を「消して」しまう。距離を置くと安定する</div>
+<div class="rel"><b>スーパーエゴ</b><br>遠くでは魅力的に見え、近くでは傷つきやすい点を刺激し合う</div>
+<div class="rel"><b>同族／比較</b><br>主導が同じで創造が違う。半分分かり合えるが、弱点は助けられない</div>
+<div class="rel"><b>仕事仲間</b><br>創造が同じで主導が違う。実務では協力しやすい表面的な同盟</div>
+<div class="rel"><b>幻影</b><br>リラックスできるが、互いを大きく見たり小さく見たりしやすい</div>
+<div class="rel"><b>半双対</b><br>双対の片側だけが成り立つ。補完が半分で、期待外れが生じやすい</div>
+</div></div>
+<div class="rel-group"><h4>難しい関係と、一方向の関係</h4><div class="rel-grid">
+<div class="rel" style="border-color:var(--warn);background:var(--warn-bg)"><b>対立</b><br>相手の主導が、自分のいちばん傷つきやすい席を直撃する。理論上いちばん難しい関係</div>
+<div class="rel" style="border-color:var(--warn)"><b>監督（非対称）</b><br>一方向に批判や監視が向きやすい関係。向きによって立場が入れ替わる</div>
+<div class="rel" style="border-color:var(--warn)"><b>利益（非対称）</b><br>恩恵を与える側と受ける側が分かれる、一方向の関係</div>
+</div></div></div>
+
+<div class="fon-row small"><img src="assets/phon.webp" alt="考え込んでいる、ふぉん先輩"><div><p class="who">ふぉん先輩のひとこと</p><p class="bubble">ここ、いちばん大事なところ。MBTI の4文字をそのまま写しちゃダメだよ。内向タイプは、J と P がひっくり返るんだ。下の説明をゆっくり読んでね。</p></div></div>
+<div class="callout" style="background:var(--soc-bg);border-color:var(--soc)"><h3 style="margin-top:0">最重要：MBTIから機械変換してはいけない</h3>
+<p><strong>内向タイプの J/P 反転問題。</strong> MBTIの J/P は「外向させる機能」の種別で決まりますが、ソシオニクスの j/p は<strong>主導機能そのもの</strong>の種別（判断要素が主導なら j、知覚要素が主導なら p）で決まります。外向タイプでは両者は一致しますが、<strong>内向タイプでは必ずずれます</strong>。</p>
+<ul class="tight">
+<li>機能で見た対応：MBTI <strong>INFJ（Ni-Fe）＝ ソシオニクス IEI（INFp）</strong></li>
+<li>機能で見た対応：MBTI <strong>INFP（Fi-Ne）＝ ソシオニクス EII（INFj）</strong></li>
+<li>文字をそのまま写す（INFJ → INFj）と、機能が全く違う別タイプになってしまいます。</li>
+</ul>
+<p>しかも、J/P反転で機械変換しても一致しない理由は他にもあります。①情報要素の定義自体がMBTIの機能定義とずれる ②MBTIは上位4機能中心だが Model A は8位置すべてに意味を与え、PoLR や示唆など MBTI に対応概念がない位置がある ③MBTIは個人の選好の理論、ソシオニクスは情報交換と関係の理論で目的が違う ④タイプ判定方法（質問紙 vs インタビュー／観察）も流派で異なる。結論：<strong>変換表は「仮説の出発点」止まり。ソシオニクスのタイプは、ソシオニクス側で独立に判定すべきです。</strong></p>
+<div class="flowfig" role="img" aria-label="MBTIのINFJは機能ではIEIに、INFPはEIIに対応し、文字のまま写すとずれることを示す図">
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">MBTI INFJ<small>Ni-Fe が中核</small></span><span class="farrow">→ 機能で見ると</span>
+<span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">IEI（INFp）<small>主導 Ni・創造 Fe</small></span>
+</div>
+<div class="flowfig" role="img" aria-label="MBTIのINFPは機能ではEIIに対応することを示す図">
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">MBTI INFP<small>Fi-Ne が中核</small></span><span class="farrow">→ 機能で見ると</span>
+<span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">EII（INFj）<small>主導 Fi・創造 Ne</small></span>
+</div>
+<p class="fig-note small" style="text-align:center">文字をそのまま写すと（INFJ→INFj）、主導機能から別の人を指してしまいます。</p>
+<p class="small">食い違いの実例：英語圏の変換解説記事（sociotype.com）には、この対応を取り違えた記述（INFJ→EII 等）が実際に含まれており、別の解説（Socionics Insight の IEI 解説）と矛盾します。本教科書は「機能（Ni-Fe＝IEI）」に基づく後者を採用しました。この種の取り違えが実際に起きていること自体が、安易な変換表の危険性の証拠です。</p></div>
+
+<details class="more deep"><summary>深掘りBOX：流派差</summary><p><strong>流派差。</strong> ソシオニクスには統一的な governing body（統括機関）が存在せず、同じ人物でも流派によってタイプ判定が割れることがあります。これは明記すべき構造的事実です。主な流れ：古典ソシオニクス（Augusta 起源。Model A＋タイプ間関係が共通核）／ International Institute of Socionics（Kyiv、Bukalov。1991/92年設立、機能の次元性）／ School of System Socionics（Kyiv、Ermak。最も厳密な Model A 派、構造化インタビュー、Reinin 二分法を否定）／ School of Humanitarian Socionics（Kyiv、Gulenko。Model G、DCNH サブタイプ。古典派からは論争的）／ Western Socionics（Rick DeLong 系の英語圏。要素・機能・クアドラ中心の実践的アプローチ）。<strong>Reinin 二分法</strong>（15二分法による細分化）の採用／否定は、流派を分ける代表的論点です。</p>
+<p><strong>情報源の注意。</strong> Wikisocion は英語圏の古典ソシオニクスの大規模 Wiki で標準的参照元ですが、未完成ページや旧説も混在します。Sociotype.com は入門に使えますが、上記の通り変換記事に取り違えがあり、単独で鵜呑みにしないでください。</p></details>
+<details class="more deep"><summary>深掘りBOX：レイニン二分法・DCNH・Model G — 流派で分かれる発展理論</summary><p><strong>レイニン二分法</strong>は、16タイプを分ける物差しを15組まで増やす考え方で、クアドラを分ける3つの物差し（第3章の図解）もその一部です。採る流派と採らない流派があり、古典派の一部は強く否定します。<strong>DCNH</strong> は Gulenko のサブタイプ論で、同じタイプの中の「役割の出方」の違いを4種に分けるものです。<strong>Model G</strong> は Model A にエネルギー代謝の考えを加えた別モデルで、席の配置自体が Model A と異なります。どれも「ソシオニクスの定説」ではなく、流派ごとの発展理論として、本文の Model A とは分けて読んでください。</p></details>
+<p class="small">主な出典：Sociotype.com（起源・Model A）／ Socionics Association of Japan（Model A・体系間比較）／ Wikisocion（クアドラ・タイプ間関係）／ Socionics Insight（16タイプ・流派・J/P反転）。完全な出典リストは付録にあります。</p>
+</div></section>
+
+<section class="chapter ch-mix" id="mix">
+<div class="ch-head"><span class="ch-num">第4章</span><div><h2>全部つなげて1人を読む</h2><p>3つの物差しを重ねると、何が見えるのか。</p></div></div>
+<p>ここまでの3章は、それぞれ別の物差しでした。最後に、架空の組み合わせ例を2つ使って「重ねて読む」練習をします。ポイントは、<strong>結果同士が矛盾して見えても、それは失敗ではない</strong>ということです。物差しが違うのだから、見える面が違うのは当然です。</p>
+<div class="fig"><p class="fig-cap">図解：1人を3つの物差しで読むと、層が重なる</p>
+<div class="flowfig" role="img" aria-label="心の使い方、動機、関係の中の位置という3つの層が重なって1人の読みになる図">
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">心の使い方<small>MBTI：どう取り入れて、どう決めるか</small></span><span class="farrow">＋</span>
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">動機<small>エニアグラム：何を怖れて動くか</small></span><span class="farrow">＋</span>
+<span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">関係の中の位置<small>ソシオニクス：人と何を交換するか</small></span>
+</div>
+<p class="fig-note small">3つは競い合う答えではなく、重ねて読むための別々の層です。下の2つの例で、重ね方を見てみましょう。</p></div>
+<div class="case">
+<div class="box"><h3 style="margin-top:0">組み合わせ例 A</h3>
+<p><span class="pill">MBTI：ISFJ（Si-Fe-Ti-Ne）</span><span class="pill">エニアグラム：タイプ2</span><span class="pill">ソシオニクス：ESI（ISFj、Fi-Se）</span></p>
+<ul class="tight">
+<li><strong>心の使い方（MBTI）</strong>：蓄えた経験を物差しに、人の具体的な必要に応える。判断の軸は Fe＝人の調和。</li>
+<li><strong>動機（エニアグラム）</strong>：怖れは「愛されない・望まれないこと」、欲求は「愛され、必要とされること」。他者の必要を先回りして満たすことで愛情を得ようとし、自分の必要は後回しにしがち。</li>
+<li><strong>関係の中の位置（ソシオニクス）</strong>：主導 Fi＝人との心理的距離と倫理的評価、創造 Se＝力と直接的作用。近しい人への倫理的忠誠を、力で守るタイプ。ガンマ・クアドラ（価値要素は Se, Fi, Te, Ni）。</li>
+</ul>
+<p class="small">重ねて見えること：3つとも「近しい人への配慮と忠誠」という方向を別の角度から照らしています。MBTIの Fe とソシオニクスの Fi は記号が似ていても定義が違う（場の調和 vs 心理的距離）ので、「同じFだから同じ」とは読まないのが、この章の練習です。</p></div>
+<div class="box"><h3 style="margin-top:0">組み合わせ例 B</h3>
+<p><span class="pill">MBTI：INFJ（Ni-Fe-Ti-Se）</span><span class="pill">エニアグラム：タイプ4</span><span class="pill">ソシオニクス：IEI（INFp、Ni-Fe）</span></p>
+<ul class="tight">
+<li><strong>心の使い方（MBTI）</strong>：断片の奥のパターンに収束して方向性・意味を読み、人の成長に結ぶ。ストレス時は Se グリップ（感覚過剰・細部固着）が出やすい。</li>
+<li><strong>動機（エニアグラム）</strong>：怖れは「アイデンティティや個人的意味がないこと」、欲求は「独自で本物の自分であること」。感情と想像の中で「欠けているもの」を探し、独自性を守る。</li>
+<li><strong>関係の中の位置（ソシオニクス）</strong>：主導 Ni＝時間と成り行き、創造 Fe＝場の感情。時間の流れと感情を読み、来るものを予感するタイプ。ベータ・クアドラ（価値要素は Se, Ti, Fe, Ni）。</li>
+</ul>
+<p class="small">重ねて見えること：MBTI の INFJ は、機能で対応させるとソシオニクスでは IEI（INFp）です。第3章の J/P 反転が、実例で効いてくる場所です。文字のまま INFj（EII）に写していたら、主導機能から別の人を指すことになっていました。</p></div>
+</div>
+<div class="fon-row small"><img src="assets/phon.webp" alt="案内する、ふぉん先輩"><div><p class="who">ふぉん先輩のひとこと</p><p class="bubble">2つの例を見比べてみて。3つの物差しの答えが食い違って見えても、それは失敗じゃないよ。見ている面がちがうだけなんだ。</p></div></div>
+<p>最後に、読み替えの遊びをひとつ。心理学で知られる「欲求の階段（マズローの5段階）」に3つの物差しを重ねると、こんなふうにも並べられます。</p>
+<div class="fig"><p class="fig-cap">図解：欲求の階段で、3つの物差しを並べ替えてみる</p>
+<div class="pyr3" role="img" aria-label="欲求の階段5段と、3つの物差しの対応を矢印でつないだ図。左脇の上向き矢印は、下の段が満たされるほど関心が上へ向かうことを示す。MBTIの箱からは5段目の自己実現へ、ソシオニクスの箱からは4段目の承認へ矢印が伸びる。エニアグラムの箱はブラケットで3段目の所属と愛と2段目の安全にまたがってつながる。1段目の生理は土台で、どの物差しもこの上にある">
+<div class="pyr-up" aria-hidden="true"><span class="up-label">満たされるほど、関心は上へ</span><span class="up-shaft"></span></div>
+<div class="pyr3-stepcell c-step gr1"><div class="pyr3-step" style="background:#cfe3f5;width:48%">5 ・ 自己実現<span>自分らしく生きたい</span></div></div>
+<div class="pyr3-arrow c-arrow gr1" style="color:var(--mbti)" aria-hidden="true">←</div>
+<div class="pyr3-map c-map gr1" style="border-color:var(--mbti);background:var(--mbti-bg)"><b>MBTI が照らす段</b>自分らしい心の使い方を見つけて、伸ばしていく層</div>
+<div class="pyr3-stepcell c-step gr2"><div class="pyr3-step" style="background:#d9ecc4;width:64%">4 ・ 承認<span>認められたい、役割を果たしたい</span></div></div>
+<div class="pyr3-arrow c-arrow gr2" style="color:var(--soc)" aria-hidden="true">←</div>
+<div class="pyr3-map c-map gr2" style="border-color:var(--soc);background:var(--soc-bg)"><b>ソシオニクス が照らす段</b>社会の中でどんな役割を担い、どう認められたいか、という層</div>
+<div class="pyr3-stepcell c-step gr3"><div class="pyr3-step" style="background:#fdeec0;width:80%">3 ・ 所属と愛<span>人とつながりたい</span></div></div>
+<div class="pyr3-stepcell c-step gr4"><div class="pyr3-step" style="background:#fbd9a8;width:92%">2 ・ 安全<span>安心したい、安定していたい</span></div></div>
+<div class="pyr3-bracket" aria-hidden="true"><span class="brk"></span><span class="barr">←</span></div>
+<div class="pyr3-map span" style="border-color:var(--enn);background:var(--enn-bg)"><b>エニアグラム が照らす段（2〜3段）</b>「何を怖れ、何を強く求めるか」という原動力の層。左のブラケットのとおり、安全（2段）から所属（3段）にまたがります</div>
+<div class="pyr3-stepcell c-step gr5"><div class="pyr3-step" style="background:#f7cdd8;width:100%">1 ・ 生理<span>食べる・眠る — 生きる土台</span></div></div>
+<div class="pyr3-arrow c-arrow gr5" style="color:var(--ink2);font-size:1.1rem" aria-hidden="true">←</div>
+<div class="pyr3-note c-map gr5">土台の段。どの物差しも、まずこの土台の上にあります</div>
+</div>
+<p class="fig-note small">下の段が満たされるほど、人の関心は上の段へ向かいます。右の対応は「欲求の深さ」で3体系を並べ替えた、この本なりの解釈です。各体系が扱う範囲が、この段に限られるわけではありません。段階のくわしい話は、下の深掘りBOXにあります。</p></div><div class="fig"><p class="fig-cap">図解：クアドラごとに違う「社会への向かい方」</p><p style="text-align:center;font-weight:900;margin:14px 0 4px">ソシオニクスの段では、クアドラごとに「社会への向かい方」が違う</p>
+<div class="quadra-grid">
+<div class="qcell" style="background:var(--soc-bg)"><b>アルファ α</b><br>可能性を広げ、場を温め、試しながら学ぶ方向</div>
+<div class="qcell" style="background:var(--enn-bg)"><b>ベータ β</b><br>人を動かし、物語を作り、集団を率いる方向</div>
+<div class="qcell" style="background:var(--warn-bg)"><b>ガンマ γ</b><br>成果を出し、価値を交換し、現実を切り開く方向</div>
+<div class="qcell" style="background:var(--mbti-bg)"><b>デルタ δ</b><br>暮らしを整え、人の成長を支え、長く続けられる形にする方向</div>
+</div>
+<p class="fig-note small">下の段が満たされるほど、人の関心は上の段へ向かう、というのが欲求の階段の考え方です。ただし、これは古典理論の対応表ではなく、「欲求の深さ」という別の物差しで3体系を並べ替えた、この本なりの解釈図です。各体系が本来扱う範囲が、この図の段に限定されるわけではありません。</p></div>
+<details class="more deep"><summary>深掘りBOX：マズロー図の対応を、もう少し正確に</summary><p>上の階段図は「欲求の深さ」で3体系を並べ替えた、この本なりの解釈図です。対応は大まかな目安で、エニアグラムの動機は安全・所属だけでなく承認や自己実現にも関わりますし、MBTI の選好も暮らしの土台と無関係ではありません。「どの体系が、どの段だけを見る」という限定ではありません。読み方のコツは、段そのものより<strong>「下の段（安心・つながり）が欠けていると、上の段（自分らしさ）の話が響きにくい」</strong>という順序の感覚をつかむことです。</p><p><strong>段階ごとの補足。</strong> 1・生理（食べる・眠る・呼吸する）は生きるための土台で、どの物差しもこの上に成り立ちます。2・安全（安心・安定）は、エニアグラムの怖れが最も強く響く段です。3・所属と愛（つながり・受け入れられたい）もエニアグラムの欲求と重なります。4・承認（社会の中での役割と評価）は、ソシオニクスの「関係の中の位置」が照らす段です。5・自己実現（自分らしく、可能性を伸ばす）は、MBTI の「自分らしい心の使い方」が照らす段です。</p></details>
+<h3 class="sub">矛盾して見える結果の解き方</h3>
+<ul class="tight">
+<li><strong>「内向なのに社交的に見える」</strong>→ MBTIの内向はエネルギーの向きの話。エニアグラムの動機（例：タイプ2やタイプ7）や本能変種 so が表に出れば、社交的に見えることは普通にあります。矛盾ではありません。</li>
+<li><strong>「MBTIとソシオニクスで文字が合わない」</strong>→ 内向タイプでは J/P が反転するのが仕様です。まず機能（主導が何か）で比べ直してください。</li>
+<li><strong>「エニアグラムの結果が診断のたびに変わる」</strong>→ 主要テスト同士の一致率自体が高くありません（42%という報告も）。行動ではなく動機で、時間をかけて自己観察で確かめるのが Narrative 伝統のやり方です。</li>
+</ul>
+<h3 class="sub">自分でタイプを考えるための順番（ワークシート）</h3>
+<ol>
+<li><strong>機能から</strong>（MBTI）：「情報を取り入れる時、自分は五感の確かさ（S）と可能性（N）のどちらを根拠にしやすいか」「決める時、論理（T）と価値・気持ち（F）のどちらを先に置くか」を、具体的な場面で思い出す。</li>
+<li><strong>動機から</strong>（エニアグラム）：「うまくいかなかった時、自分が一番怖かったのは何か」を掘る。行動ではなく怖れ／欲求で9タイプと照らす。</li>
+<li><strong>関係から</strong>（ソシオニクス）：「人と組んだ時、自分が自然に差し出すもの／相手に求めてしまうものは何か」を観察する。示唆機能（位置5）の手がかりになります。</li>
+<li>3つを並べて、「同じ方向を向いている読み」と「食い違って見える読み」を分けて書き出す。食い違いは、物差しの違いで説明できるかを先に検討する。</li>
+</ol>
+<p class="small">※ これは自己理解のための観察ガイドであり、確定診断の手順ではありません。3体系とも、タイプ判定の方法や結果には流派差・不確実さが伴います。</p>
+</section>
+
+<section class="chapter ch-app" id="appx">
+<div class="ch-head"><span class="ch-num">付録</span><div><h2>用語辞典・チェックリスト・出典</h2></div></div>
+<h3 class="sub">統一用語辞典（同じ言葉でも、体系で意味が違うもの）</h3>
+<div><div class="gloss">
+<div class="gitem"><h4>機能 ／ 要素</h4>
+<div class="grow"><span class="gsys" style="background:var(--mbti-bg)">MBTI</span><span>心理機能（機能態度）。知覚と判断の8つの働き</span></div>
+<div class="grow"><span class="gsys" style="background:var(--enn-bg)">エニア</span><span>―（この言葉は使わない）</span></div>
+<div class="grow"><span class="gsys" style="background:var(--soc-bg)">ソシオ</span><span>情報要素。情報の種類ごとの8つの処理。記号は同じでも定義がずれる</span></div></div>
+<div class="gitem"><h4>タイプ</h4>
+<div class="grow"><span class="gsys" style="background:var(--mbti-bg)">MBTI</span><span>4つの選好とスタックで決まる16分類</span></div>
+<div class="grow"><span class="gsys" style="background:var(--enn-bg)">エニア</span><span>動機の核で決まる9分類</span></div>
+<div class="grow"><span class="gsys" style="background:var(--soc-bg)">ソシオ</span><span>Model A の配置で決まる16分類（TIM）</span></div></div>
+<div class="gitem"><h4>J/P ・ j/p</h4>
+<div class="grow"><span class="gsys" style="background:var(--mbti-bg)">MBTI</span><span>外に見せる機能がどちらかを示す目印</span></div>
+<div class="grow"><span class="gsys" style="background:var(--soc-bg)">ソシオ</span><span>主導機能そのものの種別（判断が主導なら j、知覚が主導なら p）</span></div></div>
+<div class="gitem"><h4>センター ／ ブロック</h4>
+<div class="grow"><span class="gsys" style="background:var(--enn-bg)">エニア</span><span>センター＝本能・感情・思考の3グループ</span></div>
+<div class="grow"><span class="gsys" style="background:var(--soc-bg)">ソシオ</span><span>ブロック＝Ego など、Model A の席の組</span></div>
+<div class="grow"><span class="gsys" style="background:var(--mbti-bg)">MBTI</span><span>―（スタックの位置で語る）</span></div></div>
+<div class="gitem"><h4>相性</h4>
+<div class="grow"><span class="gsys" style="background:var(--soc-bg)">ソシオ</span><span>タイプ間関係として構造から導かれる（実証された予測ではない）</span></div>
+<div class="grow"><span class="gsys" style="background:var(--mbti-bg)">MBTI</span><span>理論の中心ではない</span></div>
+<div class="grow"><span class="gsys" style="background:var(--enn-bg)">エニア</span><span>理論の中心ではない</span></div></div>
+</div></div>
+<h3 class="sub">誤診チェックリスト</h3>
+<ul class="tight">
+<li>16Personalities の結果を、そのまま MBTI の機能の話として読んでいないか（-A／-T や役職名が混ざっていたら要注意）</li>
+<li>J/P を「計画的かどうか」の性格描写として読んでいないか</li>
+<li>INFJ と INFP を、文字の近さだけで同一視していないか（主機能 Ni vs Fi）</li>
+<li>エニアグラムを「行動」だけで判定していないか（動機＝怖れ／欲求で見直す）</li>
+<li>エニアグラムの通称だけで話していないか（番号で呼ぶ。通称は流派差がある）</li>
+<li>トライタイプを古典的エニアグラムの定説として扱っていないか（後発の商標理論）</li>
+<li>MBTI の4文字をソシオニクスに機械変換していないか（特に内向タイプ。INFJ→IEI、INFP→EII が機能ベースの対応）</li>
+<li>ソシオニクスの「相性」を、実証された予測として扱っていないか（構造上の仮説）</li>
+<li>どの体系でも、結果を採用・選抜・人の評価に使っていないか</li>
+</ul>
+<h3 class="sub">未検証・限界（調査時点の正直な注記）</h3>
+<div class="fon-row small"><img src="assets/phon.webp" alt="あくびをして眠そうな、ふぉん先輩"><div><p class="who">ふぉん先輩のひとこと</p><p class="bubble">たくさん読んだね、おつかれさま。頭がいっぱいになったら、今日はここまででも大丈夫。続きはまた明日、元気なときにね。</p></div></div>
+<ul class="tight">
+<li>公式サイト群（The Myers-Briggs Company、Enneagram Institute 現行サイト、16Personalities 理論ページ本文）は、調査時にライブブラウザでの直接レンダリング確認ができておらず、確認は検索索引経由です。16Personalities 公式ページは取得時に本文が読み取れず、スニペット依存です。</li>
+<li>MBTI Manual、Riso &amp; Hudson『Personality Types』、Augusta 原典など書籍一次資料そのものは未読で、数値・対応表は二次資料経由です。</li>
+<li>MBTI 各タイプの「強み／弱み」の具体的文言は解説書間の差が大きく、本サイトの表はスタックから導ける核に絞った編集上の synthesis（特定書籍の転載ではありません）。</li>
+<li>ソシオニクスのロシア語圏一次資料（学会誌等）は未調査で、流派情報は英語圏の整理記事に依存します。</li>
+<li>エニアグラムのタイプ名・矢印解釈は流派で更新が続いており、本サイトは2026年12月5日時点の索引スナップショットに基づきます。</li>
+</ul>
+<h3 class="sub">出典一覧</h3>
+<details class="more"><summary>出典：MBTI</summary><ul class="src">
+<li>Myers–Briggs Type Indicator - Wikipedia：<a href="http://en.wikipedia.org/wiki/Myers-Briggs_Type_Indicator">http://en.wikipedia.org/wiki/Myers-Briggs_Type_Indicator</a></li>
+<li>Myers-Briggs Foundation, Myers-Briggs Overview：<a href="https://www.myersbriggs.org/my-mbti-personality-type/myers-briggs-overview/">https://www.myersbriggs.org/my-mbti-personality-type/myers-briggs-overview/</a></li>
+<li>The Myers-Briggs Company, MBTI Step I/II：<a href="https://dev.ap.themyersbriggs.com/themyersbriggs-type-indicator.aspx">https://dev.ap.themyersbriggs.com/themyersbriggs-type-indicator.aspx</a></li>
+<li>16Personalities, Our Framework：<a href="https://www.16personalities.com/articles/our-theory?page=6">https://www.16personalities.com/articles/our-theory?page=6</a></li>
+<li>Function stack - Typology Wiki：<a href="https://www.typologycentral.com/wiki/index.php/Function_stack">https://www.typologycentral.com/wiki/index.php/Function_stack</a></li>
+<li>Cognitive Function Stacks Explained：<a href="https://www.cosmicdossier.com/articles/cognitive-function-stacks">https://www.cosmicdossier.com/articles/cognitive-function-stacks</a></li>
+<li>The Personality Car Model - Personality Hacker（車の席のたとえの参照元）：<a href="https://personalityhacker.com/blogs/articles/personality-development-tools-the-car-model">https://personalityhacker.com/blogs/articles/personality-development-tools-the-car-model</a></li>
+<li>Is MBTI Accurate?：<a href="https://personalitytestanalysis.com/is-mbti-accurate/">https://personalitytestanalysis.com/is-mbti-accurate/</a></li>
+<li>MBTI Review - Personality Metrics：<a href="https://www.personalitymetrics.com/assessments/mbti">https://www.personalitymetrics.com/assessments/mbti</a></li>
+<li>Naomi Quenk's Work on the Inferior Function：<a href="https://gettherapybirmingham.com/blog/19649-2/">https://gettherapybirmingham.com/blog/19649-2/</a></li>
+</ul>
+</details><details class="more"><summary>出典：エニアグラム</summary><ul class="src">
+<li>Enneagram of Personality - Wikipedia：<a href="https://en.wikipedia.org/wiki/Enneagram_of_Personality">https://en.wikipedia.org/wiki/Enneagram_of_Personality</a></li>
+<li>Enneagram of Personality - Simple Wikipedia：<a href="https://simple.wikipedia.org/wiki/Enneagram_of_Personality">https://simple.wikipedia.org/wiki/Enneagram_of_Personality</a></li>
+<li>The Enneagram Institute, How the Enneagram System Works：<a href="https://enneagram-institute.squarespace.com/how-the-enneagram-system-works">https://enneagram-institute.squarespace.com/how-the-enneagram-system-works</a></li>
+<li>Hook et al. 2021, The Enneagram: A systematic review（PubMed）：<a href="https://pubmed.ncbi.nlm.nih.gov/33332604/">https://pubmed.ncbi.nlm.nih.gov/33332604/</a></li>
+<li>Enneagram Tritype Explained：<a href="https://enneatlas.com/blog/enneagram-tritype-explained">https://enneatlas.com/blog/enneagram-tritype-explained</a></li>
+<li>Enneagram Instinctual Subtypes：<a href="https://www.hellophillipngo.com/human-os/enneagram-instinctual-subtypes">https://www.hellophillipngo.com/human-os/enneagram-instinctual-subtypes</a></li>
+<li>Enneagram Atlas：<a href="https://healingatlas.org/guides/XIV-209.html">https://healingatlas.org/guides/XIV-209.html</a></li>
+<li>Enneagram Triads - Psychology.com（センター以外の3つ分けの参照元）：<a href="https://psychology.com/types/enneagram-triads">https://psychology.com/types/enneagram-triads</a></li>
+</ul>
+</details><details class="more"><summary>出典：ソシオニクス（Wikipedia日本語版を含む）</summary><ul class="src">
+<li>Socionics - Sociotype.com：<a href="https://sociotype.com/socionics">https://sociotype.com/socionics</a></li>
+<li>Model A - Socionics Association of Japan：<a href="https://www.socionics.or.jp/en/model_a">https://www.socionics.or.jp/en/model_a</a></li>
+<li>What is Socionics? - Socionics Insight：<a href="https://www.socionicsinsight.com/videos/what-is-socionics/">https://www.socionicsinsight.com/videos/what-is-socionics/</a></li>
+<li>Socionics 16 Types Quick Reference（PDF）：<a href="https://www.socionicsinsight.com/downloads/socionics-16-types-reference.pdf">https://www.socionicsinsight.com/downloads/socionics-16-types-reference.pdf</a></li>
+<li>The 16 Socionics Types - Socionics Insight：<a href="https://www.socionicsinsight.com/types/">https://www.socionicsinsight.com/types/</a></li>
+<li>Quadra - Wikisocion：<a href="https://vikisosyon.github.io/index.php/Quadras.html">https://vikisosyon.github.io/index.php/Quadras.html</a></li>
+<li>Intertype relations - Wikisocion：<a href="https://wikisocion.github.io/en/index.php@title=Relations.html">https://wikisocion.github.io/en/index.php@title=Relations.html</a></li>
+<li>Socionics IEI in MBTI - Socionics Insight：<a href="https://www.socionicsinsight.com/mbti/iei/">https://www.socionicsinsight.com/mbti/iei/</a></li>
+<li>Schools of Socionics - Socionics Insight：<a href="https://www.socionicsinsight.com/articles/schools-of-socionics/">https://www.socionicsinsight.com/articles/schools-of-socionics/</a></li>
+<li>Your MBTI Type Is Not Your Socionics Type - Sociotype.com（取り違えの実例として引用）：<a href="https://sociotype.com/topics/systems/mbti-socionics-types">https://sociotype.com/topics/systems/mbti-socionics-types</a></li>
+<li>Socionics, MBTI, 16Personalities and the Big Five compared - Socionics Association of Japan：<a href="https://www.socionics.or.jp/en/mbti">https://www.socionics.or.jp/en/mbti</a></li>
+<li>Socionics: The Semantic Content of Its Basic Concepts - Quantitative Socionics（クアドラを分ける二分法の参照元）：<a href="https://quantitativesocionics.org/basics/socionics-the-semantic-content-of-its-basic-concepts">https://quantitativesocionics.org/basics/socionics-the-semantic-content-of-its-basic-concepts</a></li>
+<li>ソシオニクス - Wikipedia（日本語版。第3章の情報要素・グレンコ式表記・Model A・タイプ間関係の照合に使用）：<a href="https://ja.wikipedia.org/wiki/ソシオニクス">https://ja.wikipedia.org/wiki/ソシオニクス</a></li>
+</ul></details>
+</section>
+</main>
+
+<footer><div class="wrap">
+<p>類型の教科書 — MBTI（本来の意味）・エニアグラム・ソシオニクスの初心者向け入門。内容は2026年12月5日時点の調査資料に基づきます。類型は自己理解のレンズであり、診断・採用・適性判定の道具ではありません。</p>
+</div></footer>
+
+<script>
+/* (v6: every table was replaced with a visual panel) */
+document.querySelectorAll("table").forEach(function(table){
+ var rows=table.querySelectorAll("tr");
+ if(rows.length<2) return;
+ var heads=[];
+ rows[0].querySelectorAll("th,td").forEach(function(c){heads.push(c.textContent.trim());});
+ rows[0].classList.add("thead-row");
+ for(var i=1;i<rows.length;i++){
+  rows[i].querySelectorAll("th,td").forEach(function(c,j){
+   c.setAttribute("data-th",heads[j]||"");
+   if(j===0&&c.tagName==="TH") c.classList.add("rh");
+  });
+ }
+});
+var FUNCS=[
+{code:"Se",name:"外向感覚",kind:"知覚（取り入れる）",def:"今この瞬間の五感・現実をそのまま味わい、場に反応する",pt:"根拠は「対象そのもの」。場に没入する"},
+{code:"Si",name:"内向感覚",kind:"知覚（取り入れる）",def:"現在の体験を、蓄えた過去の印象・手順・身体感覚と照合する",pt:"根拠は「自分の蓄積」。照合が物差しになる"},
+{code:"Ne",name:"外向直観",kind:"知覚（取り入れる）",def:"可能性・関連・代替案を外へ広げていく",pt:"アイデアを増殖させる方向に働く"},
+{code:"Ni",name:"内向直観",kind:"知覚（取り入れる）",def:"断片の奥にあるパターンに収束し、成り行き・方向を読む",pt:"一点に絞り込む方向に働く"},
+{code:"Te",name:"外向思考",kind:"判断（決める）",def:"人・課題・情報を、測れる成果に向けて外側で組織する",pt:"根拠は「共有できる基準・効率」"},
+{code:"Ti",name:"内向思考",kind:"判断（決める）",def:"内面で矛盾のない論理の骨組み（定義・原理）を作る",pt:"根拠は「自分の体系の整合性」"},
+{code:"Fe",name:"外向感情",kind:"判断（決める）",def:"集団の感情・調和・場の空気を読み、関係を整える",pt:"根拠は「みんなの気持ち」"},
+{code:"Fi",name:"内向感情",kind:"判断（決める）",def:"内面の価値観・誠実さに照らして「自分にとって本当か」で決める",pt:"外に表すより、内に保持する"}
+];
+var MBTI=[
+{c:"ISTJ",s:"Si-Te-Fi-Ne",core:"蓄えた事実と手順で着実に遂行する",str:"責任感、正確さ、継続力",weak:"変化への硬さ。ストレス時は劣等 Ne が噴出し、最悪の可能性を次々想像して悲観的になる（Neグリップ）",diff:"ISFJ との違いは判断軸。こちらは Te＝効率・基準が外向き"},
+{c:"ISFJ",s:"Si-Fe-Ti-Ne",core:"蓄えた経験で、人の具体的な必要に応える",str:"献身、細やかな配慮、安定感",weak:"自己主張の弱さ。ストレス時は Ne グリップで破局的な未来像に囚われる",diff:"ISTJ との違いは判断軸。こちらは Fe＝人の調和が判断軸"},
+{c:"INFJ",s:"Ni-Fe-Ti-Se",core:"方向性・意味を読み、人の成長に結ぶ",str:"洞察、献身、一貫したビジョン",weak:"完璧主義・燃え尽き。ストレス時は Se グリップで感覚過剰・細部への固着が出る",diff:"INTJ とは補助機能が Fe（人の感情が判断軸）。INFP とは主機能から別物（Ni vs Fi）"},
+{c:"INTJ",s:"Ni-Te-Fi-Se",core:"長期構想を、体系と計画に落とす",str:"戦略性、独立性、改善志向",weak:"感情・即応の軽視。ストレス時は Se グリップで衝動的な感覚行動に出ることがある",diff:"INFJ との違いは判断軸。こちらは Te＝成果・体系が判断軸"},
+{c:"ISTP",s:"Ti-Se-Ni-Fe",core:"仕組みを理解し、その場で道具・身体で解く",str:"冷静な分析、即応力、器用さ",weak:"退屈・長期計画の弱さ。ストレス時は Fe グリップで感情の爆発・過敏さが出る",diff:"INTP との違いは Se。抽象より現実・現場で検証する"},
+{c:"ISFP",s:"Fi-Se-Ni-Te",core:"自分の価値に忠実に、今の感覚を生きる",str:"感受性、柔軟さ、誠実さ",weak:"対立回避・計画の弱さ。ストレス時は Te グリップで攻撃的な効率・批判モードになる",diff:"INFP との違いは Se。抽象より体験を重んじる"},
+{c:"INFP",s:"Fi-Ne-Si-Te",core:"内面の価値と可能性で、意味を探る",str:"共感、想像力、価値への忠誠",weak:"現実処理・決断の遅れ。ストレス時は Te グリップで冷酷な断罪モードになる",diff:"INFJ とは主機能 Fi で全く別の構造。文字ではなく機能で区別する（最混同ペア）"},
+{c:"INTP",s:"Ti-Ne-Si-Fe",core:"概念の整合性を徹底的に検証する",str:"論理性、独創性、客観性",weak:"実行・締切の弱さ。ストレス時は Fe グリップで承認欲求・感情過敏が出る",diff:"ISTP との違いは Ne。現場より概念空間で考える"},
+{c:"ESTP",s:"Se-Ti-Fe-Ni",core:"現場を読み、即断即行で動かす",str:"行動力、交渉力、危機対応",weak:"退屈・先読みの弱さ。ストレス時は Ni グリップで不吉な確信・疑心に囚われる",diff:"ESFP との違いは Ti。感情より仕組みで判断する"},
+{c:"ESFP",s:"Se-Fi-Te-Ni",core:"場を楽しみ、人を巻き込む表現者",str:"明るさ、適応力、実践感覚",weak:"計画性・批判への弱さ。ストレス時は Ni グリップで暗い未来への確信に囚われる",diff:"ESTP との違いは Fi。価値・好き嫌いが判断軸"},
+{c:"ENFP",s:"Ne-Fi-Te-Si",core:"可能性と人の潜在力を結び、広げる",str:"発想、熱意、人への共感",weak:"拡散・飽き。ストレス時は Si グリップで身体不調・細部への固着が出る",diff:"ENTP との違いは Fi（論理より価値で判断）。INFP とは主／補助が逆"},
+{c:"ENTP",s:"Ne-Ti-Fe-Si",core:"既存の枠をずらし、議論で発想を鍛える",str:"独創性、機転、概念操作",weak:"飽き・詰めの甘さ。ストレス時は Si グリップで細部・体調への執着が出る",diff:"ENFP との違いは Ti。ESTP との違いは Ne（現場より可能性）"},
+{c:"ESTJ",s:"Te-Si-Ne-Fi",core:"基準と手順で組織を回す実行者",str:"組織力、決断、責任感",weak:"柔軟性・感情配慮の弱さ。ストレス時は Fi グリップで感情の噴出・被害感が出る",diff:"ENTJ との違いは Si。前例・蓄積が土台になる"},
+{c:"ESFJ",s:"Fe-Si-Ne-Ti",core:"人の必要を察し、共同体を温かく保つ",str:"協調、世話、実務性",weak:"批判・対立への弱さ。ストレス時は Ti グリップで冷たい論理での断罪が出る",diff:"ENFJ との違いは Si。抽象的ビジョンより具体的な配慮"},
+{c:"ENFJ",s:"Fe-Ni-Si-Ti",core:"人の可能性を見て、集団を方向づける",str:"指導力、共感、言語化",weak:"他者優先での消耗。ストレス時は Ti グリップで過剰分析・自己批判が出る",diff:"ESFJ との違いは Ni。今の配慮より将来像で動く"},
+{c:"ENTJ",s:"Te-Ni-Se-Fi",core:"目標を設定し、資源を動員して達成する",str:"統率、戦略、決断力",weak:"感情・弱さの軽視。ストレス時は Fi グリップで感情的爆発・価値の揺らぎが出る",diff:"ESTJ との違いは Ni。前例より長期ビジョン"}
+];
+var ENN=[
+{n:1,alias:"改革者／完全主義者",ctr:"gut",ctrName:"本能センター",fear:"堕落している・欠陥がある・悪いこと",desire:"善く、正しく、均衡していること",strat:"正しさで自分と環境を改善し続ける",pv:"怒り（憤り）／平静（Serenity）",str:"原則的、目的意識、自己統制",trap:"批判的・完璧主義になり、怒りを抑圧しては漏出させる",arrow:"統合 →7 ／ 分離 →4"},
+{n:2,alias:"助ける人／援助者",ctr:"heart",ctrName:"感情センター",fear:"愛されない・望まれないこと",desire:"愛され、必要とされること",strat:"他者の必要を先回りして満たし愛情を得る（自己の必要は否認する）",pv:"プライド（傲慢）／謙虚さ",str:"寛大、共感、献身",trap:"人を喜ばせ依存させ、見返りがないと憤慨する",arrow:"統合 →4 ／ 分離 →8"},
+{n:3,alias:"達成者／遂行者",ctr:"heart",ctrName:"感情センター",fear:"（成果を離れた）無価値であること",desire:"価値があり、成功し、称賛されること",strat:"目標とイメージに適応し、成果で価値を証明する",pv:"欺瞞（自己欺瞞）／真実・誠実さ",str:"適応力、実行力、効率",trap:"役割と同一化して本心を見失い、イメージ管理に追われる",arrow:"統合 →6 ／ 分離 →9"},
+{n:4,alias:"個人主義者／芸術家",ctr:"heart",ctrName:"感情センター",fear:"アイデンティティや個人的意味がないこと",desire:"独自で本物の自分であること",strat:"感情と想像で「欠けているもの」を探し、独自性を守る",pv:"羨望／平静・等しさ（Equanimity）",str:"表現力、感受性、深さ",trap:"自己没入、メランコリー、普通さへの恐れ",arrow:"統合 →1 ／ 分離 →2"},
+{n:5,alias:"調査者／観察者",ctr:"head",ctrName:"思考センター",fear:"無力・無能で、世界に侵され消耗すること",desire:"有能で、理解し、自足していること",strat:"撤退して観察・蓄積し、要求から資源を守る",pv:"貪欲（Avarice：知識・エネルギーを手放さない）／無執着",str:"知覚力、客観性、専門性",trap:"直接体験を概念で置き換え、孤立する",arrow:"統合 →8 ／ 分離 →7"},
+{n:6,alias:"忠実な人／懐疑者",ctr:"head",ctrName:"思考センター",fear:"支援や導きなしに置かれること",desire:"安全・支援・確かさがあること",strat:"最悪を想定し、権威・仲間・規則で安全を確保する（恐怖に順応する型と、反恐怖的に強く出る型がいる）",pv:"恐れ／勇気",str:"協力的、責任感、危機察知",trap:"疑い・優柔不断・安心探しの反復",arrow:"統合 →9 ／ 分離 →3"},
+{n:7,alias:"熱中者／楽観主義者",ctr:"head",ctrName:"思考センター",fear:"満たされず、苦痛に閉じ込められ、奪われること",desire:"満たされ、満足し、自由であること",strat:"次の刺激・計画へ進み、苦痛を回避する",pv:"暴食（Gluttony：経験の貪り）／節度・落ち着き（Sobriety）",str:"自発性、楽観、多才",trap:"充足は「どこか他にある」と追い続ける",arrow:"統合 →5 ／ 分離 →1"},
+{n:8,alias:"挑戦者／統率者",ctr:"gut",ctrName:"本能センター",fear:"他者に支配・侵害・危害されること",desire:"自分を守り、自分の道を自分で決めること",strat:"強さと統制で弱さを見せず、先手を取る",pv:"欲望（Lust：強さ・過剰の追求）／無垢",str:"自信、決断力、庇護",trap:"完全な自足を装い、脆弱さを否認する",arrow:"統合 →2 ／ 分離 →5"},
+{n:9,alias:"平和をもたらす人／調停者",ctr:"gut",ctrName:"本能センター",fear:"喪失・分断・分離、平和を失うこと",desire:"全体性・心の平和・調和",strat:"対立と自己主張を避け、麻痺（numbing）で平和を保つ",pv:"怠惰（Sloth：自己忘却・不関与）／行動",str:"受容的、安定、包容力",trap:"対立回避・自己主張の放棄、惰性",arrow:"統合 →3 ／ 分離 →6"}
+];
+var SOC=[
+{q:"alpha",qn:"アルファ",c:"ILE",f:"ENTp",lead:"Ne-Ti",core:"発明家型。可能性を発散させ論理で遊ぶ、好奇心の中核"},
+{q:"alpha",qn:"アルファ",c:"SEI",f:"ISFp",lead:"Si-Fe",core:"仲介者型。快適さと和やかな雰囲気を作り、緊張をほぐす"},
+{q:"alpha",qn:"アルファ",c:"ESE",f:"ESFj",lead:"Fe-Si",core:"熱狂者型。場を盛り上げ人を世話するホスト"},
+{q:"alpha",qn:"アルファ",c:"LII",f:"INTj",lead:"Ti-Ne",core:"分析者型。一貫した体系・原則を構築する"},
+{q:"beta",qn:"ベータ",c:"EIE",f:"ENFj",lead:"Fe-Ni",core:"演者／メンター型。感情と物語で人を方向へ動かす"},
+{q:"beta",qn:"ベータ",c:"LSI",f:"ISTj",lead:"Ti-Se",core:"検査官型。秩序と基準を力で維持する、厳格で粘り強い"},
+{q:"beta",qn:"ベータ",c:"SLE",f:"ESTp",lead:"Se-Ti",core:"元帥型。意志と存在感で空間を制し、即断で動く"},
+{q:"beta",qn:"ベータ",c:"IEI",f:"INFp",lead:"Ni-Fe",core:"抒情型。時間の流れと感情を読み、来るものを予感する"},
+{q:"gamma",qn:"ガンマ",c:"SEE",f:"ESFp",lead:"Se-Fi",core:"大使／政治家型。人間関係の力関係を読み、影響力を行使する"},
+{q:"gamma",qn:"ガンマ",c:"ILI",f:"INTp",lead:"Ni-Te",core:"批評家型。成り行きと欠陥を見抜き、無駄を切り捨てる"},
+{q:"gamma",qn:"ガンマ",c:"LIE",f:"ENTj",lead:"Te-Ni",core:"先駆者／起業家型。効率と長期見通しで成果を最大化する"},
+{q:"gamma",qn:"ガンマ",c:"ESI",f:"ISFj",lead:"Fi-Se",core:"守護者型。近しい人への倫理的忠誠を力で守る"},
+{q:"delta",qn:"デルタ",c:"EII",f:"INFj",lead:"Fi-Ne",core:"人道主義者型。人の可能性と道徳的誠実さを育てる"},
+{q:"delta",qn:"デルタ",c:"LSE",f:"ESTj",lead:"Te-Si",core:"管理者型。実務と品質を着実に回す運営者"},
+{q:"delta",qn:"デルタ",c:"IEE",f:"ENFp",lead:"Ne-Fi",core:"助言者型。人の才能を見抜き、熱意でつなぐ"},
+{q:"delta",qn:"デルタ",c:"SLI",f:"ISTp",lead:"Si-Te",core:"職人型。快適さと実用を黙々と作り出す"}
+];
+function esc(s){return s;}
+var GLYPH={Se:"●",Si:"○",Ne:"▲",Ni:"△",Te:"■",Ti:"□",Fe:"▮",Fi:"▯"};
+var FNAME={Se:"外向感覚",Si:"内向感覚",Ne:"外向直観",Ni:"内向直観",Te:"外向思考",Ti:"内向思考",Fe:"外向感情",Fi:"内向感情"};
+document.getElementById("funcGrid").innerHTML=FUNCS.map(function(f){
+ return '<div class="func"><span class="gly3" aria-hidden="true">'+GLYPH[f.code]+'</span><b class="code">'+f.code+'</b> <span style="font-weight:700">'+f.name+'</span><br><span class="kind">'+f.kind+'</span><p>'+f.def+'</p><p class="small">'+f.pt+'</p></div>';
+}).join("");
+var STACK_ROLES=["主機能","補助機能","第3機能","劣等機能"];
+document.getElementById("mbtiGrid").innerHTML=MBTI.map(function(t){
+ var parts=t.s.split("-");
+ var steps=parts.map(function(p,i){
+  var cls=i===0?" lv1":(i===1?" lv2":(i===3?" lv4":""));
+  return '<div class="sslim'+cls+'"><span class="sr">'+(i+1)+'番目 ・ '+STACK_ROLES[i]+'</span><b>'+p+'</b><span class="sn">'+(FNAME[p]||"")+'</span></div>';
+ }).join("");
+ return '<article class="tcard"><div><span class="code">'+t.c+'</span></div><p class="catch">'+t.core+'</p><p class="diag-label">機能スタック（上から信頼の順番）</p><div class="stack-slim" role="img" aria-label="'+t.c+'の機能スタック。上から'+t.s+'の順">'+steps+'</div><ul class="tbullets"><li><b>得意なこと</b>'+t.str+'</li></ul><details class="more"><summary>もっと見る：しんどい時と、似たタイプとの違い</summary><ul class="tbullets"><li><b>しんどい時・ストレス時</b>'+t.weak+'</li><li><b>似たタイプとの違い</b>'+t.diff+'</li></ul></details></article>';
+}).join("");
+var ENN_ORDER=[9,1,2,3,4,5,6,7,8];
+function ennPos(num){
+ var idx=ENN_ORDER.indexOf(num); var a=(-90+idx*40)*Math.PI/180;
+ return {x:(66+46*Math.cos(a)).toFixed(1), y:(66+46*Math.sin(a)).toFixed(1)};
+}
+function ennColor(num){
+ if(num===8||num===9||num===1) return "#e8a04c";
+ if(num===2||num===3||num===4) return "#e58aa5";
+ return "#5b9bd5";
+}
+function ennMini(t){
+ var m=t.arrow.match(/統合 →(\d).*分離 →(\d)/); var intN=+m[1], disN=+m[2];
+ var c=ennPos(t.n), pi=ennPos(intN), pd=ennPos(disN);
+ var dots=ENN_ORDER.map(function(num){
+  var p=ennPos(num); var cur=num===t.n;
+  return '<circle cx="'+p.x+'" cy="'+p.y+'" r="'+(cur?11:7)+'" fill="'+ennColor(num)+'" '+(cur?'stroke="var(--ink)" stroke-width="2"':'opacity=".55"')+'/><text x="'+p.x+'" y="'+(+p.y+3.5)+'" text-anchor="middle" font-size="'+(cur?11:8)+'" font-weight="800" fill="#fff" stroke="rgba(74,63,53,.5)" stroke-width=".9" paint-order="stroke">'+num+'</text>';
+ }).join("");
+ var w1=t.n===1?9:t.n-1, w2=t.n===9?1:t.n+1;
+ return '<div class="enn-mini"><svg width="104" height="104" viewBox="0 0 132 132" role="img" aria-label="タイプ'+t.n+'の円図。円の上に位置し、統合はタイプ'+intN+'、分離はタイプ'+disN+'へ向かう">'
+ +'<defs><marker id="ahI'+t.n+'" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--mbti)"/></marker>'
+ +'<marker id="ahD'+t.n+'" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto"><path d="M0,0 L7,3.5 L0,7 z" style="fill:var(--warn)"/></marker></defs>'
+ +'<circle cx="66" cy="66" r="46" fill="none" stroke="var(--line)" stroke-width="2"/>'
+ +'<line x1="'+c.x+'" y1="'+c.y+'" x2="'+pi.x+'" y2="'+pi.y+'" style="stroke:var(--mbti)" stroke-width="2.5" marker-end="url(#ahI'+t.n+')"/>'
+ +'<line x1="'+c.x+'" y1="'+c.y+'" x2="'+pd.x+'" y2="'+pd.y+'" style="stroke:var(--warn)" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#ahD'+t.n+')"/>'
+ +dots+'</svg>'
+ +'<p class="legend"><b>タイプ '+t.n+' の位置</b><br><span style="color:var(--mbti);font-weight:800">― 統合 →'+intN+'</span> 余裕があると出る面<br><span style="color:var(--warn);font-weight:800">- - 分離 →'+disN+'</span> 追い込まれると出る面<br>両隣の '+w1+' と '+w2+' がウイング（どちらにも寄らない「生粋」の '+t.n+'w'+t.n+' という読みもある）</p></div>';
+}
+function renderEnn(f){
+ var list=ENN.filter(function(t){return f==="all"||t.ctr===f;});
+ document.getElementById("ennGrid").innerHTML=list.map(function(t){
+  return '<article class="tcard"><div><span class="code">タイプ '+t.n+'</span><br><span class="stack">'+t.ctrName+' ／ 通称：'+t.alias+'（流派で異なる）</span></div>'+ennMini(t)+'<div class="enn-flow"><span class="ef">怖れ：'+t.fear+'</span><span aria-hidden="true">→</span><span class="ef">欲求：'+t.desire+'</span></div><ul class="tbullets"><li><b>ふだんの戦略</b>'+t.strat+'</li><li><b>強み</b>'+t.str+'</li></ul><details class="more"><summary>もっと見る：パッション／美徳と、囚われのパターン</summary><ul class="tbullets"><li><b>パッション ／ 美徳</b>'+t.pv+'</li><li><b>囚われのパターン</b>'+t.trap+'</li><li><b>統合・分離</b>'+t.arrow+'</li></ul></details></article>';
+ }).join("");
+}
+renderEnn("all");
+document.querySelectorAll("#ennFilters button").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll("#ennFilters button").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on"); renderEnn(b.getAttribute("data-f"));
+ });
+});
+function oppV(v){return v==="e"?"i":"e";}
+function isRat(el){return el==="T"||el==="F";}
+function modelA(lead){
+ var p=lead.split("-");
+ var f1={el:p[0].charAt(0),v:p[0].charAt(1)}, f2={el:p[1].charAt(0),v:p[1].charAt(1)};
+ var rem=["N","S","T","F"].filter(function(e){return e!==f1.el&&e!==f2.el;});
+ var e3=rem.filter(function(e){return isRat(e)===isRat(f1.el);})[0];
+ var e4=rem.filter(function(e){return isRat(e)===isRat(f2.el);})[0];
+ var pos=[f1.el+f1.v, f2.el+f2.v, e3+f1.v, e4+f2.v, e3+oppV(f1.v), e4+oppV(f2.v), f1.el+oppV(f1.v), f2.el+oppV(f2.v)];
+ return pos;
+}
+var POS_NAMES=["主導","創造","役割","脆弱","示唆","動員","無視","実演"];
+var BLOCK_NAMES=["Ego（得意で意識できる）","Super-Ego（苦手で意識してしまう）","Super-Id（苦手だけど人に求める）","Id（得意だけど重視しない）"];
+function socMini(t){
+ var pos=modelA(t.lead); var html='<div class="modela-compact" role="img" aria-label="'+t.c+'のModel A配置図。位置1主導は'+pos[0]+'、位置2創造は'+pos[1]+'、位置4脆弱は'+pos[3]+'、位置5示唆は'+pos[4]+'">';
+ for(var i=0;i<8;i++){
+  var cls=i<2?"ego":(i===3?"polr":(i===4?"sugg":""));
+  html+='<span class="m3 '+cls+'"><span class="p">'+(i+1)+' ・ '+POS_NAMES[i]+'</span><b>'+pos[i]+'</b></span>';
+ }
+ return html+'</div>';
+}
+function renderSoc(f){
+ var list=SOC.filter(function(t){return f==="all"||t.q===f;});
+ document.getElementById("socGrid").innerHTML=list.map(function(t){
+  return '<article class="tcard"><div><span class="code">'+t.c+'</span> <span class="small">（'+t.f+'）</span><br><span class="stack">主導-創造：'+t.lead+' ／ '+t.qn+'・クアドラ</span></div><p class="catch">'+t.core+'</p><p class="diag-label">図解：Model A の8つの席（4×2）</p>'+socMini(t)+'<ul class="tbullets"><li><b>読み方</b>主導 '+t.lead.split("-")[0]+' が中核、創造 '+t.lead.split("-")[1]+' がそれを実現する道具</li></ul><p class="small">緑＝Ego（得意な席）／赤＝脆弱（傷つきやすい席）／ピンク＝示唆（人に満たしてほしい席）。席の並びは上段が位置1〜4（意識の側）、下段が位置5〜8（無意識の側）</p></article>';
+ }).join("");
+}
+renderSoc("all");
+document.querySelectorAll("#socFilters button").forEach(function(b){
+ b.addEventListener("click",function(){
+  document.querySelectorAll("#socFilters button").forEach(function(x){x.classList.remove("on");});
+  b.classList.add("on"); renderSoc(b.getAttribute("data-f"));
+ });
+});
+</script>
+
+
+</body></html>
