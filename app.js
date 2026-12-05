@@ -18,8 +18,8 @@ const stacks = {
   ESTJ:'Te Si Ne Fi', ESFJ:'Fe Si Ne Ti', ENFJ:'Fe Ni Se Ti', ENTJ:'Te Ni Se Fi'
 };
 const stackRoles = ['主機能', '補助機能', '第三機能', '劣等機能'];
-document.querySelector('#mbti-cards').innerHTML = Object.entries(stacks).map(([type, stack]) =>
-  `<article class="card"><h4>${type}</h4><ol class="stack">${stack.split(' ').map((item, index) =>
+if (document.querySelector('#mbti-cards')) document.querySelector('#mbti-cards').innerHTML = Object.entries(stacks).map(([type, stack]) =>
+  `<article class="card" id="type-${type.toLowerCase()}"><h4><a href="#type-${type.toLowerCase()}">${type}</a></h4><ol class="stack">${stack.split(' ').map((item, index) =>
     `<li><small>${stackRoles[index]}</small><b>${item}</b></li>`).join('')}</ol></article>`).join('');
 
 const enneagram = [
@@ -39,13 +39,13 @@ const socionics = {
   ガンマ:'SEE:Se-Fi ILI:Ni-Te LIE:Te-Ni ESI:Fi-Se',
   デルタ:'EII:Fi-Ne LSE:Te-Si IEE:Ne-Fi SLI:Si-Te'
 };
-document.querySelector('#ennea-cards').innerHTML = enneagram.map(([group, fear, desire], index) =>
-  `<article class="card" data-group="${group}"><small>${group}センター</small><h4>タイプ ${index + 1}</h4><p><b>怖れ</b>　${fear}</p><p><b>欲求</b>　${desire}</p></article>`).join('');
-document.querySelector('#socio-cards').innerHTML = Object.entries(socionics).flatMap(([group, entries]) =>
+if (document.querySelector('#ennea-cards')) document.querySelector('#ennea-cards').innerHTML = enneagram.map(([group, fear, desire], index) =>
+  `<article class="card" id="type-${index + 1}" data-group="${group}"><small>${group}センター</small><h4><a href="#type-${index + 1}">タイプ ${index + 1}</a></h4><p><b>怖れ</b>　${fear}</p><p><b>欲求</b>　${desire}</p></article>`).join('');
+if (document.querySelector('#socio-cards')) document.querySelector('#socio-cards').innerHTML = Object.entries(socionics).flatMap(([group, entries]) =>
   entries.split(' ').map(entry => {
     const [type, elements] = entry.split(':');
     const [leading, creative] = elements.split('-');
-    return `<article class="card" data-group="${group}"><small>${group}・クアドラ</small><h4>${type}</h4><ul class="stack"><li><small>主導</small><b>${leading}</b></li><li><small>創造</small><b>${creative}</b></li></ul></article>`;
+    return `<article class="card" id="type-${type.toLowerCase()}" data-group="${group}"><small>${group}・クアドラ</small><h4><a href="#type-${type.toLowerCase()}">${type}</a></h4><ul class="stack"><li><small>主導</small><b>${leading}</b></li><li><small>創造</small><b>${creative}</b></li></ul></article>`;
   })).join('');
 
 for (const [section, groups] of [
@@ -53,6 +53,7 @@ for (const [section, groups] of [
   ['socio', Object.keys(socionics)]
 ]) {
   const controls = document.querySelector(`#${section}-filter`);
+  if (!controls) continue;
   const cards = document.querySelectorAll(`#${section}-cards > article`);
   for (const group of ['すべて', ...groups]) {
     const button = document.createElement('button');
@@ -69,6 +70,13 @@ for (const [section, groups] of [
     });
     controls.append(button);
   }
+  window.addEventListener('hashchange', () => {
+    const target = Array.from(cards).find(card => '#' + card.id === location.hash);
+    if (target?.hidden) {
+      controls.firstElementChild.click();
+      target.scrollIntoView();
+    }
+  });
 }
 
 const adSpace = document.querySelector('#ads[data-publisher][data-slot]');
@@ -91,3 +99,35 @@ if (adSpace && /^ca-pub-\d+$/.test(adSpace.dataset.publisher) && /^\d+$/.test(ad
   });
   document.head.append(script);
 }
+
+const search = document.querySelector('#type-search');
+if (search) {
+  const categories = [
+    ['MBTI', 'mbti.html', Object.keys(stacks).map(type => [type, type.toLowerCase()])],
+    ['エニアグラム', 'enneagram.html', enneagram.map((_, i) => ['タイプ ' + (i + 1), i + 1])],
+    ['ソシオニクス', 'socionics.html', Object.values(socionics).flatMap(group =>
+      group.split(' ').map(entry => {
+        const type = entry.split(':')[0];
+        return [type, type.toLowerCase()];
+      }))]
+  ];
+  const results = document.querySelector('#type-results');
+  const count = document.querySelector('#type-count');
+  function renderIndex() {
+    const query = search.value.normalize('NFKC').toLowerCase().replace(/\s+/g, '');
+    let total = 0;
+    results.innerHTML = categories.map(([title, page, types]) => {
+      const matching = types.filter(([label]) => label.toLowerCase().replace(/\s+/g, '').includes(query));
+      total += matching.length;
+      if (!matching.length) return '';
+      return `<h3>${title}</h3><ul class="type-links">${matching.map(([label, id]) =>
+        `<li><a href="${page}#type-${id}">${label}</a></li>`).join('')}</ul>`;
+    }).join('');
+    count.textContent = total ? total + 'タイプ' : '該当するタイプがありません';
+  }
+  search.addEventListener('input', renderIndex);
+  renderIndex();
+}
+
+const initialCard = location.hash.startsWith('#type-') && document.getElementById(location.hash.slice(1));
+if (initialCard) initialCard.scrollIntoView();
