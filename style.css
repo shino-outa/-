@@ -1,0 +1,67 @@
+:root {
+  color-scheme: light;
+  --bg:#faf7f2; --surface:#fffdfa; --ink:#262218; --muted:#5f574d;
+  --line:#dfd7ca; --accent:#225847; --on-accent:#fff; --mint:#e6f2e9;
+  --peach:#f9e9da; --lilac:#ede8f7;
+}
+@media(prefers-color-scheme:dark) {
+  :root:not([data-theme=light]) {
+    color-scheme:dark;
+    --bg:#171917; --surface:#212522; --ink:#f6efe5; --muted:#cdc3b4;
+    --line:#414941; --accent:#b2ddc0; --on-accent:#18271c; --mint:#21382d;
+    --peach:#392c25; --lilac:#312b40;
+  }
+}
+:root[data-theme=dark] {
+  color-scheme:dark;
+  --bg:#171917; --surface:#212522; --ink:#f6efe5; --muted:#cdc3b4;
+  --line:#414941; --accent:#b2ddc0; --on-accent:#18271c; --mint:#21382d;
+  --peach:#392c25; --lilac:#312b40;
+}
+* { box-sizing:border-box; }
+body { margin:0; background:var(--bg); color:var(--ink); font: 1rem/1.8 system-ui,-apple-system,sans-serif; overflow-wrap:anywhere; }
+a { color:var(--accent); text-underline-offset:.25em; }
+button, select { font:inherit; color:inherit; background:var(--surface); border:1px solid var(--line); min-height:44px; padding:0 .6rem; border-radius:8px; }
+:focus-visible { outline:3px solid var(--accent); outline-offset:3px; }
+.skip { position:absolute; transform:translateY(-150%); z-index:5; background:var(--surface); padding:.6rem; }
+.skip:focus { transform:none; }
+header { border-bottom:1px solid var(--line); background:var(--surface); }
+.bar,main,footer { width:min(1080px,calc(100% - 2rem)); margin:auto; }
+.bar,footer { display:flex; align-items:center; justify-content:space-between; min-height:68px; gap:.5rem; }
+.brand { text-decoration:none; font-weight:800; color:var(--ink); }
+label { font-size:.875rem; }
+.hero { display:grid; grid-template-columns:1.3fr 1fr; align-items:center; min-height:360px; gap:1.25rem; padding:2rem clamp(1rem,5vw,4rem); margin:1.5rem 0 1rem; background:var(--mint); border:1px solid var(--line); border-radius:24px; }
+.hero img { display:block; width:100%; max-width:320px; height:auto; justify-self:center; object-fit:contain; }
+h1,h2,h3,h4,p { margin-block:0 .7rem; }
+h1,h2 { font-family:"Hiragino Mincho ProN","Yu Mincho",serif; line-height:1.28; }
+h1 { font-size:clamp(2.1rem,7vw,4.5rem); }
+h2 { font-size:clamp(1.85rem,5vw,3.1rem); }
+h3 { margin-top:1rem; }
+.lead { font-size:clamp(1rem,2.4vw,1.2rem); }
+.eyebrow,small { color:var(--muted); font-size:.85rem; font-weight:600; }
+.cta { display:inline-block; padding:.65rem 1rem; background:var(--accent); color:var(--on-accent); text-decoration:none; border-radius:10px; margin-top:.5rem; }
+nav,.filters { display:flex; flex-wrap:wrap; gap:.5rem; margin:.8rem 0 1rem; }
+nav a { display:flex; align-items:center; min-height:44px; padding:.2rem .75rem; background:var(--surface); border:1px solid var(--line); border-radius:99px; text-decoration:none; }
+section:not(.hero) { padding:2.6rem 0; border-bottom:1px solid var(--line); scroll-margin-top:1rem; }
+.grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:.75rem; }
+.pairs { grid-template-columns:repeat(2,minmax(0,1fr)); }
+.card,details,aside,.model li { background:var(--surface); border:1px solid var(--line); border-radius:14px; padding:1rem; }
+.card h3 { margin-top:0; }
+.mint { background:var(--mint); } .peach { background:var(--peach); } .lilac { background:var(--lilac); }
+details,aside { margin-top:1rem; }
+summary { cursor:pointer; min-height:44px; display:list-item; padding:.35rem 0; font-weight:700; }
+.filters button { cursor:pointer; }
+.filters [aria-pressed=true] { background:var(--accent); color:var(--on-accent); }
+.model { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; padding-left:1.5rem; }
+.model span { display:block; color:var(--muted); }
+.stack { display:grid; gap:.3rem; list-style:none; padding:0; margin:0; }
+.stack li { background:var(--mint); border-radius:7px; padding:.3rem .6rem; }
+.stack small { margin-right:.5rem; }
+[hidden] { display:none !important; }
+#ads { margin:1.5rem auto; width:100%; text-align:center; }
+@media(max-width:650px) {
+  .hero { grid-template-columns:1fr; gap:.4rem; padding:1.3rem; min-height:0; }
+  .hero img { max-width:172px; }
+  .grid,.pairs,.model { grid-template-columns:1fr; }
+  section:not(.hero) { padding:2rem 0; }
+}

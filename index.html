@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="MBTI・エニアグラム・ソシオニクスを図解とタイプカードで学ぶ、日本語の入門書。">
+<title>類型の教科書</title>
+<link rel="stylesheet" href="style.css">
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">本文へ</a>
+<header><div class="bar"><a class="brand" href="#">類型の教科書</a><label>表示 <select id="theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div></header>
+<main id="main">
+<section class="hero" id="intro">
+<div><p class="eyebrow">MBTI ／ エニアグラム ／ ソシオニクス</p><h1>類型の教科書</h1><p class="lead">心の使い方、行動の動機、人との関わり。<br>自分を知るための、3つの物差し。</p><a class="cta" href="#ch0">第0章から読む ↓</a></div>
+<img src="assets/phon.webp" alt="案内役の猫、ふぉん先輩" width="640" height="427">
+</section>
+<nav aria-label="目次"><a href="#ch0">地図</a><a href="#mbti">MBTI</a><a href="#ennea">エニアグラム</a><a href="#socio">ソシオニクス</a><a href="#mix">つなげて読む</a><a href="#appx">付録</a></nav>
+<section id="ch0"><p class="eyebrow">第0章</p><h2>3つの物差しの地図</h2><p>同じ「友人を手伝う」という行動も、どこに注目するかで違う説明ができます。</p>
+<div class="grid">
+<article class="card mint"><h3>MBTI</h3><p>どんな情報を拾い、何を手がかりに決めるか。たとえば、前に役立ったやり方を思い出し、相手の事情に合わせる。</p><a href="#mbti">心の使い方へ →</a></article>
+<article class="card peach"><h3>エニアグラム</h3><p>何を求め、何を避けたいか。手伝う背景には、必要とされたい気持ちや、仲間の安心を守りたい気持ちがあり得る。</p><a href="#ennea">動機へ →</a></article>
+<article class="card lilac"><h3>ソシオニクス</h3><p>どの情報を自然に扱い、人との間で何を渡し合うか。相手が見落とした手順や、場の雰囲気を共有することに注目する。</p><a href="#socio">人との関わりへ →</a></article>
+</div><aside>この教科書では、3体系を自己観察の手がかりとして扱います。診断や採用、適性の判定には使わないでください。</aside></section>
+<section id="mbti"><p class="eyebrow">第1章</p><h2>MBTI</h2><p>4つの選好対は、注意の向き（E / I）、情報の取り入れ方（S / N）、判断のしかた（T / F）、外界への関わり方（J / P）を表します。</p>
+<h3>8つの心理機能</h3><div class="grid pairs">
+<article class="card"><h4>感覚 <small>取り入れる</small></h4><p><b>Se</b> いま見聞きできることに注意を向ける。</p><p><b>Si</b> いまの体験を蓄えてきた印象と照らす。</p></article>
+<article class="card"><h4>直観 <small>取り入れる</small></h4><p><b>Ne</b> 関連や別の可能性を広げる。</p><p><b>Ni</b> 断片から一つの方向や意味を読む。</p></article>
+<article class="card"><h4>思考 <small>決める</small></h4><p><b>Te</b> 共有できる基準や結果を重視する。</p><p><b>Ti</b> 定義や説明の筋が通るか確かめる。</p></article>
+<article class="card"><h4>感情 <small>決める</small></h4><p><b>Fe</b> 場の気持ちや調和に目を向ける。</p><p><b>Fi</b> 自分の価値観や誠実さに照らす。</p></article>
+</div><details><summary>深掘り：機能スタックとJ/P</summary><p>タイプダイナミクスでは、Jなら判断機能、Pなら知覚機能が外向きに出ます。Eではその機能を主機能、Iでは補助機能として読みます。下のカードは第三機能の向きも固定するグラント式の一例です。</p></details><h3>16タイプと機能スタック</h3><div class="grid types" id="mbti-cards"></div></section>
+<div id="ads" hidden aria-label="広告"><small>広告</small></div>
+<section id="ennea"><p class="eyebrow">第2章</p><h2>エニアグラム</h2><p>同じように見える行動でも、背景にある怖れや欲求は人によって違います。9タイプは、3つのセンターに分けて読み始められます。</p><div class="grid">
+<div class="card peach"><h3>本能</h3><p>8・9・1 ｜ 境界、怒り</p></div><div class="card lilac"><h3>感情</h3><p>2・3・4 ｜ つながり、自己像</p></div><div class="card mint"><h3>思考</h3><p>5・6・7 ｜ 安全、恐れ</p></div></div>
+<details><summary>深掘り：ウイング・矢印・本能変種</summary><p>ウイングは円の隣のタイプの影響を指します。矢印は円の内側でつながるタイプを指し、その方向の読み方は流派で異なります。自己保存（sp）、一対一（sx）、社会（so）は、関心が向きやすい領域を説明する枠組みです。</p></details><h3>9タイプの怖れと欲求</h3><div id="ennea-filter" class="filters" role="group" aria-label="センターで絞り込む"></div><div class="grid types" id="ennea-cards"></div></section>
+<section id="socio"><p class="eyebrow">第3章</p><h2>ソシオニクス</h2><p>情報をどのように扱い、人とのやり取りにどう表れるかを説明しようとする体系です。Model Aでは、8つの情報要素を8つの位置に置いてタイプを表します。</p>
+<h3>Model Aの8つの位置</h3><ol class="model">
+<li>主導 <span>自然に使う中核</span></li><li>創造 <span>主導を支える道具</span></li><li>役割 <span>必要に応じて使う</span></li><li>脆弱 <span>負荷を感じやすい</span></li><li>示唆 <span>相手から得たい</span></li><li>動員 <span>励ましがあると伸びる</span></li><li>無視 <span>使えるが重視しにくい</span></li><li>実演 <span>背景で自然に働く</span></li>
+</ol><details><summary>深掘り：クアドラと双対</summary><p>クアドラは、重視する情報要素を共有する4タイプの組です。双対は、主導と創造の位置が相手の示唆と動員を補うとされる理論上の関係です。実際の相性には個人差や環境も関わります。</p></details>
+<h3>16タイプとクアドラ</h3><div id="socio-filter" class="filters" role="group" aria-label="クアドラで絞り込む"></div><div class="grid types" id="socio-cards"></div></section>
+<section id="mix"><p class="eyebrow">第4章</p><h2>3つの物差しを重ねる</h2><p>たとえば、仕事で困っている友人に声をかけた場面を、3つの問いで振り返ります。</p><ol class="model"><li>MBTI <span>自分が以前使った手順を思い出して提案した？</span></li><li>エニアグラム <span>助けたい気持ちの奥に、何を守りたい気持ちがあった？</span></li><li>ソシオニクス <span>相手とどんな情報を交換すると、会話が進んだ？</span></li></ol><aside>一つの場面からタイプを確定せず、別の場面でも繰り返す傾向を確かめてみましょう。</aside></section>
+<section id="appx"><p class="eyebrow">付録</p><h2>用語と参考資料</h2><dl><dt>機能と情報要素</dt><dd>MBTIの心理機能とソシオニクスの情報要素には共通する記号があります。定義は各体系で確認してください。</dd><dt>J/Pとj/p</dt><dd>MBTIは外向きに現れる機能、ソシオニクスは主導要素を基準にします。表記の見た目だけで相互変換はできません。</dd></dl><ul><li><a href="https://www.myersbriggs.org/">Myers &amp; Briggs Foundation</a></li><li><a href="https://www.enneagraminstitute.com/">The Enneagram Institute</a></li><li><a href="https://wikisocion.github.io/">Wikisocion</a></li></ul></section>
+</main><footer><a href="#">目次の上へ ↑</a><a href="privacy.html">プライバシー</a></footer></body></html>
