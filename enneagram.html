@@ -1,20 +1,587 @@
 <!doctype html>
-<html lang="ja">
-<head>
-<meta charset="utf-8">
+<html lang="ja"><head>
+<meta charset="utf-8"><meta name="description" content="エニアグラムを図解と具体例で学ぶ、類型の教科書。">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="light dark">
-<meta name="description" content="エニアグラムを図解と具体例で学ぶ、類型の教科書。">
+<link rel="icon" href="data:,">
 <title>エニアグラム | 類型の教科書</title>
-<link rel="stylesheet" href="style.css">
-<script src="app.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&amp;family=Noto+Sans+JP:wght@400;500;700&amp;display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#fffaf1; --bg2:#fdf0dd; --card:#ffffff; --ink:#4a3f35; --ink2:#8a7a68; --line:#f0dcc0;
+  --mbti:#2e8b8b; --mbti-bg:#e2f3f1; --enn:#d97b3f; --enn-bg:#fdeeda; --soc:#6f9e4a; --soc-bg:#ecf3df;
+  --warn:#b3543f; --warn-bg:#fdeae3; --gold:#bd942a;
+  --pink:#e58aa5; --pink-bg:#fdeef3; --pink-ink:#c05b7e;
+  --radius:20px;
+}
+@media (prefers-color-scheme: dark){
+  :root{ --bg:#262019; --bg2:#2f2820; --card:#332b23; --ink:#f3e9dc; --ink2:#c6b198; --line:#504335;
+  --mbti:#6fd1c8; --mbti-bg:#1d3331; --enn:#f0a868; --enn-bg:#3a2a18; --soc:#a8d184; --soc-bg:#2c3a1e;
+  --warn:#f0988a; --warn-bg:#3d2320; --gold:#e3c56a;
+  --pink:#f0a8c0; --pink-bg:#382630; --pink-ink:#f0a8c0; }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"M PLUS Rounded 1c","Noto Sans JP",system-ui,sans-serif;line-height:1.85;font-size:16px}
+button,[role="button"],select,summary,input:not([type="checkbox"],[type="radio"]){min-height:2rem}
+h1,h2,h3,h4{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;line-height:1.4;color:var(--ink)}
+a{color:var(--mbti)}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+nav.top{position:sticky;top:0;z-index:50;background:var(--bg);border-bottom:1px solid var(--line);overflow-x:auto;white-space:nowrap}
+nav.top .wrap{display:flex;gap:4px;padding-top:8px;padding-bottom:8px;align-items:center}
+nav.top a{color:var(--ink);text-decoration:none;font-size:.86rem;font-weight:700;padding:6px 10px;border-radius:999px}
+nav.top a:hover{background:var(--bg2)}
+nav.top .brand{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:900;margin-right:8px}
+.hero{padding:52px 0 36px;border-bottom:3px dotted var(--line)}
+.hero .kicker{font-size:.85rem;font-weight:700;letter-spacing:.12em;color:var(--enn)}
+.hero h1{font-size:clamp(2rem,6vw,3.2rem);margin:.2em 0 .3em;font-weight:900}
+.hero p.lead{font-size:1.08rem;max-width:44em;color:var(--ink)}
+.notice{background:var(--warn-bg);border:1px solid var(--warn);border-radius:var(--radius);padding:16px 20px;margin:24px 0}
+.notice strong{color:var(--warn)}
+section.chapter{padding:52px 0 8px}
+.ch-head{display:flex;gap:16px;align-items:center;border-bottom:3px dotted var(--line);padding-bottom:12px;margin-bottom:22px}
+.ch-num{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:800;font-size:1rem;padding:6px 14px;border-radius:999px;color:#fff;flex:none}
+.ch-mbti .ch-num{background:var(--mbti)} .ch-enn .ch-num{background:var(--enn)} .ch-soc .ch-num{background:var(--soc)} .ch-mix .ch-num{background:var(--gold)} .ch-app .ch-num{background:var(--ink2)}
+.ch-head h2{margin:0;font-size:clamp(1.5rem,4vw,2rem)}
+.ch-head p{margin:0;color:var(--ink2);font-size:.92rem}
+h3.sub{font-size:1.2rem;margin:36px 0 10px;padding:6px 14px;border-left:none;border-radius:12px;background:var(--bg2)}
+.ch-mbti h3.sub{background:var(--mbti-bg)} .ch-enn h3.sub{background:var(--enn-bg)} .ch-soc h3.sub{background:var(--soc-bg)}
+p{margin:.6em 0}
+.small{font-size:.86rem;color:var(--ink2)}
+table{width:100%;border-collapse:collapse;margin:16px 0;font-size:.92rem;background:var(--card)}
+th,td{border:1px solid var(--line);padding:9px 11px;text-align:left;vertical-align:top}
+th{background:var(--bg2);font-weight:700}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin:20px 0}
+@media(max-width:760px){.grid3{grid-template-columns:1fr}}
+.lens{border-radius:var(--radius);padding:20px;border:1.5px solid}
+.lens h3{margin:0 0 6px;font-size:1.15rem}
+.lens p{font-size:.93rem}
+.lens .q{font-weight:900;font-size:1.02rem}
+.lens-m{background:var(--mbti-bg);border-color:var(--mbti)} .lens-e{background:var(--enn-bg);border-color:var(--enn)} .lens-s{background:var(--soc-bg);border-color:var(--soc)}
+.box{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px 20px;margin:18px 0}
+.deep{background:var(--bg2);border:2px dashed var(--line);border-radius:var(--radius);padding:16px 20px;margin:18px 0}
+.deep .tag{display:inline-block;font-size:.75rem;font-weight:900;letter-spacing:.08em;background:var(--ink);color:var(--bg);padding:2px 10px;border-radius:999px;margin-bottom:6px}
+.callout{border-radius:var(--radius);padding:18px 20px;margin:18px 0;background:var(--mbti-bg);border:1.5px solid var(--mbti)}
+.func-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:12px;margin:16px 0}
+.func{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
+.func b.code{font-size:1.25rem;font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif}
+.func .kind{font-size:.75rem;font-weight:700;color:var(--ink2)}
+.func p{font-size:.88rem;margin:.3em 0}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0}
+.filters button{border:1.5px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:6px 16px;font-weight:700;cursor:pointer;font-size:.88rem}
+.filters button.on{border-color:var(--ink);background:var(--ink);color:var(--bg)}
+.type-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin:14px 0 8px}
+.tcard{background:var(--card);border:1px solid var(--line);border-radius:var(--radius);padding:18px;display:flex;flex-direction:column;gap:6px}
+.tcard .code{font-family:"M PLUS Rounded 1c","Noto Sans JP",sans-serif;font-weight:900;font-size:1.45rem}
+.tcard .stack{font-size:.8rem;font-weight:700;letter-spacing:.04em}
+.ch-mbti .tcard .stack{color:var(--mbti)} .ch-enn .tcard .stack{color:var(--enn)} .ch-soc .tcard .stack{color:var(--soc)}
+.tcard .catch{font-weight:700;font-size:.98rem}
+.tcard dl{margin:6px 0 0;font-size:.88rem}
+.tcard dt{font-weight:900;font-size:.78rem;letter-spacing:.06em;color:var(--ink2);margin-top:8px}
+.tcard dd{margin:0}
+.pill{display:inline-block;font-size:.72rem;font-weight:700;border:1px solid var(--line);border-radius:999px;padding:1px 9px;margin-right:4px;background:var(--bg2);color:var(--ink)}
+ul.tight{margin:.4em 0;padding-left:1.3em} ul.tight li{margin:.25em 0}
+.case{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0}
+@media(max-width:760px){.case{grid-template-columns:1fr}}
+.case .box{margin:0}
+footer{border-top:1px solid var(--line);margin-top:56px;padding:28px 0 48px;color:var(--ink2);font-size:.85rem}
+.src{font-size:.85rem} .src li{margin:.35em 0;word-break:break-all}
+.hedge{font-size:.82rem;background:var(--bg2);border-radius:8px;padding:2px 8px;display:inline-block}
+/* fon-senpai & diagrams */
+.fon-row{display:flex;gap:18px;align-items:center;background:var(--pink-bg);border:2px dashed var(--pink);border-radius:24px;padding:16px 20px;margin:24px 0}
+.fon-row img{width:160px;max-width:44vw;height:auto;flex:none;border-radius:18px;background:#fff;box-shadow:0 2px 10px rgba(120,80,40,.12)}
+.fon-row .who{font-weight:800;color:var(--pink-ink);font-size:.85rem;letter-spacing:.05em;margin:0 0 2px}
+.fon-row .bubble{margin:0;font-size:.98rem}
+.fon-row.small img{width:120px}
+@media(max-width:640px){.fon-row{flex-direction:column;text-align:left}.fon-row img{width:150px}}
+.fig{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px 20px;margin:24px 0}
+.fig .fig-cap{font-weight:800;text-align:center;margin:0 0 14px;font-size:1.02rem}
+.fig .fig-note{text-align:center;margin:12px 0 0}
+.fig svg{display:block;margin:0 auto;max-width:100%;height:auto}
+.flowfig{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;margin:6px 0}
+.fchip{border-radius:999px;padding:10px 20px;font-weight:800;text-align:center;border:2px solid}
+.fchip small{display:block;font-weight:500;font-size:.78rem}
+.farrow{font-weight:800;color:var(--ink2);font-size:1.2rem}
+.stackfig{max-width:540px;margin:0 auto}
+.sbar{display:flex;align-items:center;gap:12px;margin:9px auto}
+.sbar .bar{border-radius:14px;padding:10px 16px;font-weight:800;color:var(--bg);min-width:0}
+.sbar .lbl{font-size:.85rem;color:var(--ink2);flex:1;min-width:0}
+@media(max-width:640px){
+.sbar{flex-direction:column;align-items:stretch;gap:5px}
+.sbar .bar{width:100%!important;text-align:center}
+}
+.modela{display:grid;grid-template-columns:1fr 1fr;gap:9px;max-width:580px;margin:0 auto}
+.mcell{border-radius:16px;padding:11px 14px;font-size:.9rem;border:2px solid var(--line)}
+.mcell b{font-size:1rem}
+.mcell .pos{font-size:.75rem;font-weight:800;color:var(--ink2)}
+.roadmap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+/* per-type diagrams (redrawn in this site's own style) */
+.diag-label{font-size:.75rem;font-weight:900;letter-spacing:.07em;color:var(--ink2);margin:10px 0 6px}
+.stack-mini{display:flex;flex-direction:column;gap:5px;margin:4px 0 2px}
+.stack-mini .srow{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.stack-mini .sbar2{border-radius:10px;padding:5px 10px;font-weight:900;font-size:.88rem;color:#fff;white-space:nowrap}
+.stack-mini .srole{font-size:.76rem;color:var(--ink2);font-weight:700}
+.stack-mini .srow.inf .sbar2{background:var(--card)!important;color:var(--warn);border:2px dashed var(--warn)}
+.enn-mini{display:flex;gap:12px;align-items:center;background:var(--bg);border:1.5px dashed var(--line);border-radius:16px;padding:10px 12px;margin:4px 0 2px}
+.enn-mini svg{flex:none}
+.enn-mini .legend{font-size:.78rem;line-height:1.6}
+.enn-mini .legend b{font-size:.82rem}
+.modela-mini{display:grid;grid-template-columns:1fr 1fr;gap:5px;margin:4px 0 2px}
+.modela-mini .m2{border-radius:10px;padding:6px 9px;font-size:.84rem;border:1.5px solid var(--line);background:var(--bg)}
+.modela-mini .m2 b{font-size:.95rem}
+.modela-mini .m2 .p{font-size:.68rem;font-weight:900;color:var(--ink2);display:block;letter-spacing:.04em}
+.modela-mini .m2.ego{background:var(--soc-bg);border-color:var(--soc)}
+.modela-mini .m2.polr{background:var(--warn-bg);border-color:var(--warn)}
+.modela-mini .m2.sugg{background:var(--pink-bg);border-color:var(--pink)}
+.modela-mini .blockname{grid-column:1/-1;font-size:.7rem;font-weight:900;letter-spacing:.06em;color:var(--ink2);margin-top:3px}
+.quadra-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:620px;margin:0 auto}
+@media(max-width:520px){.quadra-grid{grid-template-columns:1fr}}
+.qcell{border-radius:16px;padding:12px 14px;border:2px solid var(--line);font-size:.9rem}
+.qcell b{font-size:1rem}
+.axis-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}
+@media(max-width:520px){.axis-grid{grid-template-columns:1fr}}
+.acell{border-radius:16px;padding:14px;border:2px solid var(--line);text-align:center}
+.acell .big{font-size:1.5rem;font-weight:900}
+.center-tri{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.center-tri .ccell{flex:1 1 180px;max-width:300px;border-radius:16px;padding:14px;border:2px solid;text-align:center;font-size:.9rem;color:#4a3f35}
+.center-tri .ccell .small{color:#7a6a56}
+/* quadra axes figure */
+.qaxes{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media(max-width:640px){.qaxes{grid-template-columns:1fr}}
+.qax-card{border:2px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.qax-name{font-weight:900;font-size:1.05rem;margin:0 0 6px}
+.qax-row{margin:10px 0 2px}
+.qax-label{display:block;font-size:.74rem;font-weight:900;letter-spacing:.06em;color:var(--ink2);margin-bottom:3px}
+.qax-bar{display:flex;gap:4px}
+.qp{flex:1 1 0;border-radius:10px;padding:6px 8px;font-size:.8rem;font-weight:700;text-align:center;line-height:1.5;min-width:0}
+.qp.off{background:var(--bg2);color:var(--ink2)}
+.qp.on{color:var(--bg)}
+/* car model figure */
+.car{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:580px;margin:0 auto;border:3px solid var(--line);border-radius:30px;padding:14px;background:var(--bg)}
+.seat{border-radius:16px;padding:12px 14px;font-size:.88rem;border:2px solid var(--line)}
+.seat b{font-size:.98rem}
+.seat.front{background:var(--mbti-bg);border-color:var(--mbti)}
+.seat.back{background:var(--bg2)}
+@media(max-width:480px){.car{grid-template-columns:1fr}}
+/* triads figure */
+.triads{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:8px 0}
+.triads .tcell{flex:1 1 180px;max-width:300px;border-radius:16px;padding:14px;border:2px solid;text-align:center;font-size:.9rem}
+.triads .tcell b{font-size:1rem}
+/* dual pairs figure */
+.dual-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.dpair{border-radius:14px;padding:10px 14px;border:2px solid var(--line);font-size:.9rem;text-align:center;background:var(--bg)}
+.dpair b{font-size:1.05rem;letter-spacing:.03em}
+/* beebe 8-function figure */
+.b8{display:flex;flex-direction:column;gap:10px;margin:12px 0}
+.b8row{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+@media(max-width:640px){.b8row{grid-template-columns:1fr}}
+.b8cell{border-radius:14px;padding:12px 14px;font-size:.88rem;border:2px solid var(--line)}
+.b8cell .tag2{display:inline-block;font-size:.68rem;font-weight:900;letter-spacing:.06em;padding:1px 8px;border-radius:999px;margin-bottom:5px;color:#ffffff}
+.b8cell b{font-size:1rem}
+/* element comparison cards */
+.cmp-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(290px,1fr));gap:12px}
+.cmp{border:1.5px solid var(--line);border-radius:16px;padding:14px 16px;background:var(--bg)}
+.cmp h4{margin:0 0 4px;font-size:1.15rem}
+.cmp .side{border-radius:12px;padding:9px 12px;font-size:.87rem;margin:8px 0 0}
+.cmp .side .sl{display:block;font-size:.72rem;font-weight:900;letter-spacing:.05em;margin-bottom:2px;color:var(--ink2)}
+.cmp .side.m{background:var(--mbti-bg)}
+.cmp .side.s{background:var(--soc-bg)}
+/* element cube (flat) figure */
+.cube{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:660px;margin:0 auto}
+@media(max-width:520px){.cube{grid-template-columns:1fr}}
+.ccell2{border-radius:16px;padding:12px 14px;border:2px solid var(--line);background:var(--bg)}
+.ccell2 .ch{font-size:.78rem;font-weight:900;color:var(--ink2);letter-spacing:.05em;display:block;margin-bottom:4px}
+.elchip{display:flex;align-items:center;gap:10px;padding:5px 0}
+.elchip .gly{font-size:1.45rem;line-height:1;width:30px;text-align:center;flex:none}
+.elchip .gly svg{vertical-align:middle}
+.elchip b{font-size:1.05rem}
+.elchip span{font-size:.85rem}
+/* maslow pyramid figure */
+.pyr{display:flex;flex-direction:column;align-items:center;gap:6px;margin:6px 0}
+.pyr .lv{border-radius:14px;padding:10px 16px;text-align:center;font-weight:700;font-size:.92rem;color:#4a3f35;width:100%}
+.pyr .lv b{font-size:1rem}
+.pyr .lv small{display:block;font-weight:500;font-size:.8rem;color:#6b5b49}
+/* quadra x temperament matrix */
+.qm-block{border:2px solid var(--line);border-radius:16px;padding:14px 16px;margin:12px 0;background:var(--bg)}
+.qm-name{margin:0 0 6px;font-size:1.02rem}
+.qm-row{display:flex;gap:10px;align-items:baseline;padding:7px 0;border-top:1.5px dashed var(--line);font-size:.92rem}
+.qm-t{flex:none;font-weight:900;font-size:.78rem;border-radius:8px;padding:2px 9px;background:var(--bg2);border:1.5px solid var(--line)}
+.qm-type{font-weight:900;letter-spacing:.03em}
+/* tables become stacked cards on narrow screens */
+@media(max-width:640px){
+table{border:none;background:transparent}
+table .thead-row{display:none}
+table tr{display:block;background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:12px 16px;margin:0 0 12px}
+table td,table th{display:block;border:none;padding:4px 0;text-align:left}
+table td::before,table th::before{content:attr(data-th);display:block;font-size:.72rem;font-weight:900;letter-spacing:.07em;color:var(--ink2)}
+table th.rh{font-size:1.08rem;padding-bottom:7px;border-bottom:2px dotted var(--line);margin-bottom:7px}
+table th.rh::before{display:none}
+}
+
+
+/* contrast guard: light text on any dark chip/badge */
+.qp.on,.stack-mini .sbar2{color:#ffffff}
+.deep .tag{color:#fffaf1}
+/* ===== v6 visual-first overhaul ===== */
+body{line-height:1.95}
+p{margin:.9em 0}
+section.chapter{padding:64px 0 12px}
+.fig{padding:26px 22px;margin:30px 0}
+.box,.deep,.callout{margin:24px 0}
+.tcard{padding:20px;gap:8px}
+/* foldable long reads */
+details.more{background:var(--card);border:1.5px dashed var(--line);border-radius:16px;padding:6px 18px 10px;margin:18px 0}
+details.more>summary{cursor:pointer;font-weight:800;font-size:.92rem;padding:10px 0;min-height:2.6rem;display:flex;align-items:center;gap:8px;color:var(--ink)}
+details.more>summary::before{content:"＋";display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:50%;background:var(--bg2);border:1.5px solid var(--line);font-weight:900;flex:none}
+details.more[open ]>summary::before{content:"－"}
+details.more .small,details.more p{font-size:.9rem}
+details.more.deep{background:var(--bg2);border:2px dashed var(--line)}
+details.more.deep>summary{color:var(--ink)}
+/* chapter door strip */
+.door{display:flex;gap:16px;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:24px;padding:14px 18px;margin:6px 0 26px}
+.door img{width:118px;height:88px;object-fit:cover;object-position:top center;flex:none;border-radius:16px;background:#fff}
+.door .door-t{font-weight:900;font-size:1.02rem;margin:0}
+.door .door-s{margin:2px 0 0;font-size:.9rem;color:var(--ink2)}
+@media(max-width:560px){.door img{width:92px;height:76px}}
+@media(max-width:640px){.fig{padding:20px 16px;margin:22px 0}.fig .fig-cap{font-size:.98rem}.b8row{gap:6px}.qm-block{padding:12px 14px}}
+/* generic visual panels replacing tables */
+.vgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px;margin:8px 0}
+.vcard{border-radius:18px;padding:16px 18px;border:2px solid var(--line);background:var(--bg);min-width:0}
+.vcard h4{margin:0 0 6px;font-size:1.05rem}
+.vcard p{font-size:.9rem;margin:.35em 0}
+.vcard .vlabel{font-size:.72rem;font-weight:900;letter-spacing:.07em;color:var(--ink2);display:block;margin-top:10px}
+.bandrow{display:flex;align-items:center;gap:10px;margin:10px 0;flex-wrap:wrap}
+.bandrow .blab{flex:0 0 92px;font-weight:900;font-size:.85rem}
+.bandtrack{flex:1 1 160px;height:26px;background:var(--bg2);border-radius:999px;overflow:hidden;min-width:120px}
+.bandfill{height:100%;border-radius:999px}
+.bandrow .bnum{font-weight:900;font-size:1.05rem}
+.dots{display:flex;gap:4px;flex-wrap:wrap;margin:6px 0}
+.dots i{width:13px;height:13px;border-radius:50%;display:block}
+.chiprow{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0}
+.nchip{border-radius:999px;padding:3px 12px;font-size:.82rem;font-weight:800;border:1.5px solid #d8c3a5;background:#ffffff;color:#4a3f35}
+/* new stack list: equal width, role small / code big */
+.stack-list{display:flex;flex-direction:column;max-width:540px;margin:0 auto}
+.stack-step{border-radius:16px;padding:10px 18px;border:2px solid var(--line);background:var(--bg);text-align:left}
+.stack-step .srole2{display:block;font-size:.74rem;font-weight:900;letter-spacing:.08em;color:var(--ink2)}
+.stack-step .scode2{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.stack-step .scode2 b{font-size:1.55rem;line-height:1.25}
+.stack-step .scode2 span{font-size:.88rem;font-weight:700}
+.stack-step .sdesc{display:block;font-size:.85rem;color:var(--ink2)}
+.stack-step.lv1{background:var(--mbti-bg);border-color:var(--mbti)}
+.stack-step.lv2{background:var(--card);border-color:var(--mbti)}
+.stack-step.lv4{border-style:dashed;border-color:var(--warn);background:var(--warn-bg)}
+.sconn{width:2px;height:14px;background:var(--ink2);opacity:.55;margin:0 0 0 34px;position:relative}
+.sconn::after{content:"";position:absolute;left:-4px;bottom:-1px;border:5px solid transparent;border-top:6px solid var(--ink2);border-bottom:none}
+/* compact one-screen type cards */
+.stack-slim{display:flex;flex-direction:column;gap:4px;margin:4px 0 2px}
+.sslim{display:flex;align-items:baseline;gap:9px;border-radius:10px;padding:5px 12px;border:1.5px solid var(--line);background:var(--bg)}
+.sslim .sr{font-size:.72rem;font-weight:900;letter-spacing:.05em;color:var(--ink2);flex:0 0 92px}
+.sslim b{font-size:1.18rem;line-height:1.3}
+.sslim .sn{font-size:.84rem;font-weight:700}
+.sslim.lv1{background:var(--mbti-bg);border-color:var(--mbti)}
+.sslim.lv2{border-color:var(--mbti)}
+.sslim.lv4{border-style:dashed;border-color:var(--warn);background:var(--warn-bg)}
+.modela-compact{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:4px 0 2px}
+.modela-compact .m3{border-radius:9px;padding:5px 6px;font-size:.82rem;border:1.5px solid var(--line);background:var(--bg);text-align:center;min-width:0}
+.modela-compact .m3 b{font-size:.95rem;display:block;line-height:1.25}
+.modela-compact .m3 .p{font-size:.62rem;font-weight:900;color:var(--ink2);display:block;letter-spacing:.02em;white-space:nowrap}
+.modela-compact .m3.ego{background:var(--soc-bg);border-color:var(--soc)}
+.modela-compact .m3.polr{background:var(--warn-bg);border-color:var(--warn)}
+.modela-compact .m3.sugg{background:var(--pink-bg);border-color:var(--pink)}
+.tcard details.more{margin:8px 0 0;padding:0 12px 4px}
+.tcard details.more>summary{font-size:.85rem;padding:6px 0;min-height:2.2rem}
+/* type card bullets */
+.tbullets{list-style:none;margin:8px 0 0;padding:0;font-size:.89rem}
+.tbullets li{margin:0 0 8px;padding-left:14px;border-left:3px dotted var(--line)}
+.tbullets li b{display:block;font-size:.74rem;letter-spacing:.06em;color:var(--ink2)}
+.enn-flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:8px 0 2px;font-size:.84rem}
+.enn-flow .ef{border-radius:12px;padding:6px 10px;font-weight:700;border:1.5px solid var(--line);background:var(--bg)}
+/* glossary list */
+.gloss{display:flex;flex-direction:column;gap:12px;margin:16px 0}
+.gitem{background:var(--card);border:1.5px solid var(--line);border-radius:18px;padding:14px 18px}
+.gitem h4{margin:0 0 8px;font-size:1.05rem}
+.grow{display:flex;gap:10px;padding:5px 0;font-size:.9rem;flex-wrap:wrap}
+.grow .gsys{flex:0 0 86px;font-weight:900;font-size:.78rem;border-radius:8px;padding:2px 8px;text-align:center;height:fit-content}
+/* relation groups */
+.rel-group{margin:14px 0}
+.rel-group h4{margin:0 0 8px;font-size:1rem}
+.rel-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(215px,1fr));gap:10px}
+.rel{border-radius:14px;padding:10px 14px;border:2px solid var(--line);background:var(--bg);font-size:.88rem}
+.rel b{font-size:.98rem}
+/* element icon tiles */
+.elgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+.eltile{border-radius:16px;padding:12px 14px;border:2px solid var(--line);background:var(--bg);display:flex;gap:12px;align-items:flex-start}
+.eltile .gly2{font-size:1.6rem;line-height:1.2;width:34px;text-align:center;flex:none}
+.eltile b{font-size:1.05rem}
+.eltile p{font-size:.86rem;margin:.2em 0}
+/* quadra quadrant */
+.quad-map{display:grid;grid-template-columns:1fr 1fr;gap:10px;max-width:640px;margin:0 auto}
+@media(max-width:520px){.quad-map{grid-template-columns:1fr}}
+.func .gly3{font-size:1.3rem;margin-right:8px;vertical-align:-2px}
+/* contrast guard 2: scheme-colored panels take scheme text colors */
+.center-tri .ccell.adapt{color:var(--ink)}
+.center-tri .ccell.adapt .small{color:var(--ink2)}
+.deep .tag{color:var(--bg)}
+@media (prefers-color-scheme: dark){
+.ch-num{color:#2b2118}
+.b8cell .tag2{color:#2b2118}
+}
+/* maslow one-screen figure: pyramid steps and mapping boxes aligned by grid rows,
+   joined by real arrows; the enneagram box spans stages 2-3 via a bracket */
+.pyr3{display:grid;grid-template-columns:36px minmax(0,1.2fr) 46px minmax(0,1fr);gap:6px 2px;max-width:680px;margin:0 auto;align-items:stretch}
+.pyr3 .gr1{grid-row:1}.pyr3 .gr2{grid-row:2}.pyr3 .gr3{grid-row:3}.pyr3 .gr4{grid-row:4}.pyr3 .gr5{grid-row:5}
+.pyr3 .c-step{grid-column:2}.pyr3 .c-arrow{grid-column:3}.pyr3 .c-map{grid-column:4}
+.pyr-up{grid-column:1;grid-row:1/6;display:flex;align-items:stretch;justify-content:center;gap:4px;padding:12px 0 4px}
+.pyr-up .up-label{writing-mode:vertical-rl;transform:rotate(180deg);font-size:.72rem;font-weight:900;letter-spacing:.1em;color:var(--ink2);text-align:center}
+.pyr-up .up-shaft{position:relative;width:3px;background:var(--ink2);opacity:.55;border-radius:999px}
+.pyr-up .up-shaft::before{content:"";position:absolute;top:-11px;left:50%;transform:translateX(-50%);border:6px solid transparent;border-bottom:10px solid var(--ink2);border-top:none}
+.pyr3-stepcell{display:flex;align-items:center;min-width:0}
+.pyr3-step{margin:0 auto;border-radius:10px;padding:6px 10px;text-align:center;font-weight:800;font-size:.92rem;color:#4a3f35;line-height:1.45}
+.pyr3-step span{display:block;font-weight:500;font-size:.74rem;color:#6b5b49}
+.pyr3-arrow{display:flex;align-items:center;justify-content:center;font-weight:900;font-size:1.4rem;line-height:1}
+.pyr3-bracket{grid-column:3;grid-row:3/5;display:flex;align-items:center;gap:1px;min-width:0}
+.pyr3-bracket .brk{flex:none;width:12px;align-self:stretch;margin:10px 0;border-top:2.5px solid var(--enn);border-bottom:2.5px solid var(--enn);border-right:2.5px solid var(--enn);border-radius:0 5px 5px 0}
+.pyr3-bracket .barr{font-weight:900;font-size:1.4rem;line-height:1;color:var(--enn)}
+.pyr3-map{min-width:0;border-radius:10px;border:1.5px solid var(--line);background:var(--bg);padding:6px 10px;font-size:.8rem;line-height:1.55;display:flex;flex-direction:column;justify-content:center}
+.pyr3-map b{font-size:.88rem}
+.pyr3-map.span{grid-column:4;grid-row:3/5}
+.pyr3-note{min-width:0;font-size:.78rem;line-height:1.55;color:var(--ink2);display:flex;align-items:center;padding:4px 2px}
+@media(max-width:480px){.pyr3{grid-template-columns:30px minmax(0,1.15fr) 38px minmax(0,1fr)}.pyr3-map{font-size:.76rem;padding:6px 8px}.pyr3-step{font-size:.86rem;padding:6px 6px}.pyr3-step span{font-size:.7rem}.pyr3-arrow,.pyr3-bracket .barr{font-size:1.2rem}.pyr3-bracket .brk{width:9px}.pyr-up .up-label{font-size:.68rem}}
+
+/* ===== v10 iPhone composition pass: alignment, wrapping, line breaks ===== */
+/* Japanese line breaking: strict kinsoku + balanced headings / pretty body wrap,
+   so lines no longer end with a single orphan character (e.g. 「る」「い」だけの行) */
+html{-webkit-text-size-adjust:100%}
+body{line-break:strict;word-break:normal;overflow-wrap:break-word}
+h1,h2,h3,h4,.fig .fig-cap,.door .door-t,.tcard .catch,.qax-name,.qm-name,.vcard h4,.gitem h4{text-wrap:balance}
+p,li,.fig .fig-note,.fon-row .bubble,.vcard p,.rel,.cmp p{text-wrap:pretty}
+.ch-head>div{min-width:0}
+.vcard,.tcard,.mcell,.ccell,.tcell,.qcell,.acell,.seat{min-width:0}
+nav.top{scrollbar-width:none}
+nav.top::-webkit-scrollbar{display:none}
+@media(max-width:640px){
+  body{font-size:15.5px;line-height:1.9}
+  .wrap{padding:0 14px}
+  /* top nav: the shell already shows the title, so drop the repeated brand on phones
+     and give the chapter links the full width */
+  nav.top .brand{display:none}
+  nav.top a{font-size:.82rem;padding:6px 9px}
+  nav.top .wrap{padding-left:10px;padding-right:10px}
+  .hero{padding:34px 0 22px}
+  .hero .kicker{letter-spacing:.05em;font-size:.8rem;line-height:1.7}
+  .hero p.lead{font-size:1rem}
+  .notice{padding:14px 16px}
+  section.chapter{padding:44px 0 8px}
+  .ch-head{gap:10px;flex-wrap:wrap;margin-bottom:18px}
+  .ch-head h2{font-size:1.32rem}
+  .ch-head p{font-size:.88rem}
+  h3.sub{margin:28px 0 8px;padding:6px 12px;font-size:1.08rem}
+  /* nested panels were double-eating the width: trim padding layer by layer */
+  .fig{padding:18px 14px;margin:22px 0}
+  .fig .fig-cap{font-size:.95rem;line-height:1.55;margin-bottom:12px}
+  .fig .fig-note{text-align:left}
+  .box,.deep,.callout{padding:15px 16px;margin:20px 0}
+  .tcard{padding:16px}
+  .lens{padding:16px}
+  details.more{padding:4px 14px 8px}
+  .door{gap:12px;padding:12px 14px}
+  .door img{width:84px;height:68px}
+  .fon-row{padding:14px 16px;gap:12px}
+  .fon-row img{width:132px}
+  /* chip flows: stack vertically full-width, arrows turn downward —
+     no more chips squeezed side-by-side with text breaking mid-word */
+  .flowfig,.roadmap{flex-direction:column;align-items:stretch;gap:6px}
+  .flowfig .fchip,.roadmap .fchip{width:100%}
+  .flowfig .farrow,.roadmap .farrow{transform:rotate(90deg);align-self:center;line-height:1;font-size:1.05rem}
+  /* evidence bands: label + bar on one row, explanation full-width below */
+  .bandrow{gap:8px;margin:12px 0}
+  .bandrow .blab{flex:0 0 76px;font-size:.84rem}
+  .bandtrack{flex:1 1 120px;min-width:100px}
+  .bandrow .small{flex:1 1 100%}
+  /* centre / triad cells: full width, left aligned (centred text made the orphans) */
+  .center-tri .ccell,.triads .tcell{flex:1 1 100%;max-width:none;text-align:left}
+  /* MBTI slim stack: fixed 3-column grid so role / code / name never collide */
+  .sslim{display:grid;grid-template-columns:78px 42px minmax(0,1fr);column-gap:8px;align-items:baseline;padding:6px 10px}
+  .sslim .sr{flex:none;font-size:.68rem;line-height:1.45}
+  .sslim b{font-size:1.08rem}
+  .sslim .sn{font-size:.8rem}
+  /* Model A compact: 4 columns was unreadable at phone width -> 2 columns */
+  .modela-compact{grid-template-columns:repeat(2,1fr);gap:5px}
+  .modela-compact .m3{padding:7px 8px}
+  .modela-compact .m3 .p{white-space:normal;font-size:.66rem}
+  /* enneagram mini diagram: circle on top, legend full width below */
+  .enn-mini{flex-direction:column;align-items:center;gap:6px;padding:12px}
+  .enn-mini svg{width:118px;height:118px}
+  .enn-mini .legend{width:100%;font-size:.82rem;line-height:1.7}
+  /* card grids never force a minimum wider than the screen */
+  .type-grid{grid-template-columns:repeat(auto-fill,minmax(min(300px,100%),1fr))}
+  .func-grid{grid-template-columns:repeat(auto-fill,minmax(min(230px,100%),1fr))}
+  .cmp-grid{grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr))}
+  .rel-grid{grid-template-columns:repeat(auto-fill,minmax(min(215px,100%),1fr))}
+  .dual-grid{grid-template-columns:repeat(auto-fill,minmax(min(210px,100%),1fr))}
+  .elgrid{grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr))}
+  .vgrid{grid-template-columns:1fr}
+  /* filter chips: never break inside a chip; wrap whole chips to the next line */
+  .filters button{white-space:nowrap;flex:none}
+  /* glossary rows + quadra-matrix rows: let the text take the full width under the label */
+  .grow .gsys{flex:0 0 auto}
+  .qm-row{flex-wrap:wrap;row-gap:2px}
+  .stack-step{padding:10px 14px}
+  .stack-step .scode2 b{font-size:1.35rem}
+  .sconn{margin-left:26px}
+}
+/* Maslow figure on phones: the 4-column grid crushed both columns into
+   character-by-character wrapping. Reflow to one column — pyramid step,
+   down arrow, mapping box — so each correspondence reads in order. */
+@media(max-width:640px){
+  .pyr3{display:flex;flex-direction:column;gap:5px;max-width:520px}
+  .pyr-up{flex-direction:row;align-items:center;justify-content:center;gap:8px;padding:0 0 2px}
+  .pyr-up .up-label{writing-mode:horizontal-tb;transform:none;font-size:.74rem}
+  .pyr-up .up-shaft{width:3px;height:22px;flex:none}
+  .pyr3-stepcell{width:100%}
+  .pyr3-step{font-size:.92rem;padding:7px 12px}
+  .pyr3-step span{font-size:.76rem}
+  .pyr3-arrow{transform:rotate(-90deg);font-size:1.15rem;padding:1px 0}
+  .pyr3-bracket{justify-content:center}
+  .pyr3-bracket .brk{display:none}
+  .pyr3-bracket .barr{transform:rotate(-90deg);font-size:1.15rem}
+  .pyr3-map{font-size:.84rem;padding:9px 12px;line-height:1.65}
+  .pyr3-map b{font-size:.92rem}
+  .pyr3-note{font-size:.82rem;padding:2px 4px}
+}
+@media(max-width:380px){
+  .sslim{grid-template-columns:70px 38px minmax(0,1fr);column-gap:6px}
+  .door img{width:72px;height:60px}
+}
+/* dark-mode contrast pass (checked panel by panel):
+   in dark mode the accent colours flip to light pastels, so any element that
+   keeps white text on an accent background goes unreadable. The quadra axis
+   bars (.qp.on) were still white-on-pastel; give them the same dark text the
+   chapter chips and Beebe tags already use in dark mode.
+   Everything else with a fixed light background (centre cards, Maslow steps,
+   white chips) already pairs it with fixed dark text, and every scheme-tinted
+   panel (var(--*-bg)) takes var(--ink), so those stay as they are. */
+@media (prefers-color-scheme: dark){
+  .qp.on{color:#2b2118}
+}
+
+</style>
+<style>.fon-row img{background:transparent;box-shadow:none}.type-grid,.func-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}</style>
+<link rel="stylesheet" href="textbook-ui.css">
 </head>
-<body>
-<a class="skip" href="#main">本文へ</a>
-<header><div class="bar"><a class="brand" href="index.html">類型の教科書</a><label>表示 <select id="theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div></header>
-<main id="main">
-<nav aria-label="ページ案内"><a href="index.html">目次</a><a href="index.html#type-index">タイプ索引</a></nav>
-<section id="ennea"><p class="eyebrow">第2章</p><h1>エニアグラム</h1><p>同じように見える行動でも、背景にある怖れや欲求は人によって違います。9タイプは、3つのセンターに分けて読み始められます。</p><figure class="diagram"><figcaption>9タイプの円と3つのセンター</figcaption><div class="ring"><a class="ring-node peach" style="--angle:0deg;--reverse:0deg" href="#type-9" aria-label="タイプ9">9</a><a class="ring-node peach" style="--angle:40deg;--reverse:-40deg" href="#type-1" aria-label="タイプ1">1</a><a class="ring-node lilac" style="--angle:80deg;--reverse:-80deg" href="#type-2" aria-label="タイプ2">2</a><a class="ring-node lilac" style="--angle:120deg;--reverse:-120deg" href="#type-3" aria-label="タイプ3">3</a><a class="ring-node lilac" style="--angle:160deg;--reverse:-160deg" href="#type-4" aria-label="タイプ4">4</a><a class="ring-node mint" style="--angle:200deg;--reverse:-200deg" href="#type-5" aria-label="タイプ5">5</a><a class="ring-node mint" style="--angle:240deg;--reverse:-240deg" href="#type-6" aria-label="タイプ6">6</a><a class="ring-node mint" style="--angle:280deg;--reverse:-280deg" href="#type-7" aria-label="タイプ7">7</a><a class="ring-node peach" style="--angle:320deg;--reverse:-320deg" href="#type-8" aria-label="タイプ8">8</a></div></figure><div class="grid">
-<div class="card peach"><h3>本能</h3><p>8・9・1 ｜ 境界、怒り</p></div><div class="card lilac"><h3>感情</h3><p>2・3・4 ｜ つながり、自己像</p></div><div class="card mint"><h3>思考</h3><p>5・6・7 ｜ 安全、恐れ</p></div></div>
-<details><summary>深掘り：ウイング・矢印・本能変種</summary><p>ウイングは円の隣のタイプの影響を指します。矢印は円の内側でつながるタイプを指し、その方向の読み方は流派で異なります。自己保存（sp）、一対一（sx）、社会（so）は、関心が向きやすい領域を説明する枠組みです。</p></details><h3>9タイプの怖れと欲求</h3><div id="ennea-filter" class="filters" role="group" aria-label="センターで絞り込む"></div><div class="grid types" id="ennea-cards"></div></section>
-<div id="ads" hidden aria-label="広告"><small>広告</small></div><a class="cta" href="socionics.html">次へ · ソシオニクス →</a></main><footer><a href="index.html">目次へ戻る</a><a href="privacy.html">プライバシー</a></footer></body></html>
+<body><nav class="top"><div class="wrap"><a class="brand" href="index.html">類型の教科書</a><a href="index.html#contents">目次</a><a href="index.html#type-index">タイプ索引</a><label>表示 <select id="reading-theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div></nav><main class="wrap"><section class="chapter ch-enn" id="ennea">
+<div class="ch-head"><span class="ch-num">第2章</span><div><h2>エニアグラム — 動機の教科書</h2><p>合言葉は「行動ではなく、動機で見る」。</p></div></div><figure class="opening-diagram"><figcaption>9タイプの円と3センター</figcaption><img class="theme-diagram" src="assets/textbook-ennea-light.svg" data-dark="assets/textbook-ennea-dark.svg" width="360" height="210" alt="本能：8・9・1。感情：2・3・4。思考：5・6・7。"><p>本能：8・9・1。感情：2・3・4。思考：5・6・7。</p></figure>
+<div class="door"><img src="assets/phon.webp" alt="考え込んでいる、ふぉん先輩"><div><p class="door-t">合言葉は「行動ではなく、動機で見る」</p><p class="door-s">円の図と3つのセンターのカードから入ります。タイプカードには円の小図が付いています。</p></div></div>
+
+<h3 class="sub">1. 起源と系譜 — ここは「諸説あり」の領域です</h3>
+
+<p>エニアグラムは、<b>図形の流れ</b>と<b>人格論の流れ</b>が合流してできた体系です。くわしい系譜は、開いて読めます。</p><details class="more"><summary>もっと読む：エニアグラムの成り立ちと系譜</summary><ul class="tight">
+<li><strong>図形そのもの</strong>：9点図形を「エニアグラム」と呼び広めた最初期の人物は G. I. グルジェフ（Gurdjieff, d.1949）で、図形の既知の源泉は彼のみとされます。ただしグルジェフは、この図形を人格9タイプには使っていません。</li>
+<li><strong>人格論</strong>：主要な源泉は<strong>オスカー・イチーソ</strong>（Oscar Ichazo, 1931–2020）。1950年代から自己開発プログラムを指導し、Arica Institute を創設（チリ→1970年代に米国移転）。自我の固着（ego-fixations）、聖なる観念（holy ideas）、パッション、美徳を9点に対応づけ、「Enneagram of Personality」という語を作りました。</li>
+<li><strong>普及の起点</strong>：<strong>クラウディオ・ナランホ</strong>（Claudio Naranjo, 1932–2019）が1970年にイチーソに学び、精神医学・性格論の語彙で再構成して米国（バークレー、エサレン研究所）で教えました。なお、イチーソ自身はナランホらの解釈・使用を誤解・誤用として強く批判しました——「正統」をめぐる対立は、系譜の最初からあります。</li>
+<li>その後、Don Riso &amp; Russ Hudson（Enneagram Institute、RHETI、健全度レベル）、Helen Palmer &amp; David Daniels（Narrative 伝統、パネルインタビュー法）らが1980–90年代に書籍・教育体系化しました。</li>
+</ul><div class="box"><strong>「古代の叡智」という起源説について。</strong> 4世紀のエヴァグリオス（8つの logismoi）等との類似は指摘されますが、類似は系譜の証拠にはなりません。「2500年前／スーフィーの古代の叡智」といった主張には、独立した考古学・歴史学的証拠がありません。この教科書では古代起源を断定しません。</div></details>
+
+<h3 class="sub">2. 最小単位は9タイプではなく「3つのセンター」</h3>
+<p>9タイプはまず、3つのグループ（センター）に分かれます。センター分けは全流派でほぼ共通の、確定度の高い土台です。</p>
+<div class="vgrid">
+<div class="vcard" style="border-color:#e8a04c;background:#fdf3e3;color:#4a3f35"><h4>本能センター ・ 8／9／1</h4><p><b>核の感情：怒り</b>　直感・境界・存在感で処理する</p><div class="chiprow"><span class="nchip">8 ＝ 怒りを外に出す</span><span class="nchip">9 ＝ 怒りを否認する</span><span class="nchip">1 ＝ 怒りを抑え統制する</span></div></div>
+<div class="vcard" style="border-color:#e58aa5;background:#fdeef3;color:#4a3f35"><h4>感情センター ・ 2／3／4</h4><p><b>核の感情：恥</b>　感情・自己イメージ・つながりで処理する</p><div class="chiprow"><span class="nchip">2 ＝ 他者の愛情で</span><span class="nchip">3 ＝ 成果のイメージで</span><span class="nchip">4 ＝ 独自性で</span></div><p class="small" style="color:#7a6a56">恥への対処のしかたが、3タイプで分かれます。</p></div>
+<div class="vcard" style="border-color:#5b9bd5;background:#e8f0fa;color:#4a3f35"><h4>思考センター ・ 5／6／7</h4><p><b>核の感情：恐れ</b>　分析・計画・安全の確保で処理する</p><div class="chiprow"><span class="nchip">5 ＝ 撤退する</span><span class="nchip">6 ＝ 権威・支援を探す</span><span class="nchip">7 ＝ 先回りして多様化する</span></div><p class="small" style="color:#7a6a56">恐れへの対処のしかたが、3タイプで分かれます。</p></div>
+</div>
+<p class="small">注：各センターの「核の感情」の言い方は主に Riso-Hudson 系の整理で、ナランホ系では別の心理力動で語られることがあります。</p>
+
+
+<div class="fig"><p class="fig-cap">図解：3つのセンターは「反応のはじまり場所」</p>
+<div class="center-tri">
+<div class="ccell" style="background:#fdf3e3;border-color:#e8a04c"><b>本能センター 8・9・1</b><br>体の直感から反応する<br><span class="small">扱いにくい感情は「怒り」</span></div>
+<div class="ccell" style="background:#fdeef3;border-color:#e58aa5"><b>感情センター 2・3・4</b><br>気持ちと自己イメージから反応する<br><span class="small">扱いにくい感情は「恥」</span></div>
+<div class="ccell" style="background:#e8f0fa;border-color:#5b9bd5"><b>思考センター 5・6・7</b><br>頭の分析と計画から反応する<br><span class="small">扱いにくい感情は「恐れ」</span></div>
+</div>
+<p class="fig-note small">まず「自分はどのセンターから反応しやすいか」をつかむと、9タイプが3つずつのまとまりに見えてきます。</p></div>
+<div class="fig"><p class="fig-cap">図解：9タイプは、センター以外の物差しでも3つに分かれる</p>
+<p style="text-align:center;font-weight:900;margin:0 0 4px">分け方① 人との距離の取り方</p>
+<div class="triads">
+<div class="tcell" style="background:var(--enn-bg);border-color:var(--enn)"><b>前に出る組 3・7・8</b><br>欲しいものは、自分から取りに行く</div>
+<div class="tcell" style="background:var(--mbti-bg);border-color:var(--mbti)"><b>合わせる組 1・2・6</b><br>決まりや相手に合わせて、手に入れようとする</div>
+<div class="tcell" style="background:var(--soc-bg);border-color:var(--soc)"><b>引く組 4・5・9</b><br>一歩引いて、自分の内側の世界を守る</div>
+</div>
+<p style="text-align:center;font-weight:900;margin:16px 0 4px">分け方② うまくいかない時の反応</p>
+<div class="triads">
+<div class="tcell" style="background:var(--pink-bg);border-color:var(--pink)"><b>明るく切り替える組 2・7・9</b><br>良い面を探して、気持ちを立て直そうとする</div>
+<div class="tcell" style="background:var(--mbti-bg);border-color:var(--mbti)"><b>落ち着いて片づける組 1・3・5</b><br>感情をいったん脇に置いて、問題そのものに対処する</div>
+<div class="tcell" style="background:var(--warn-bg);border-color:var(--warn)"><b>気持ちを表に出す組 4・6・8</b><br>まず感情を出して、受け止めてもらえると落ち着く</div>
+</div>
+<p class="fig-note small">海外の解説でおなじみの2つの分け方（もとは心理学の考え方を取り入れた整理です）を、この本の言葉で描き直しました。センターの分け方と組み合わせると、「同じセンターなのに、この2人は何が違うのか」が見えてきます。</p></div>
+<div class="fig"><p class="fig-cap">図解：ウイングは「隣の色が少し混ざる」だけ</p>
+<div class="flowfig" role="img" aria-label="円の上で隣り合うタイプがウイングとして色づけを加えることを示す図">
+<span class="fchip" style="background:var(--bg2);border-color:var(--line)">隣のタイプ<small>例：タイプ3</small></span><span class="farrow">＋</span>
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">中心のタイプ<small>例：タイプ4 が土台</small></span><span class="farrow">＋</span>
+<span class="fchip" style="background:var(--bg2);border-color:var(--line)">隣のタイプ<small>例：タイプ5</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">4w3 または 4w5<small>土台は4のまま、片方の隣が色づけする</small></span>
+</div>
+<p class="fig-note small">ウイングは「中間のタイプ」になる仕組みではありません。中心は1つのままです。なお、両隣のどちらにもはっきり寄らない人もいる、という見方もあります（くわしくは下の発展概念「ウイング」へ）。</p></div>
+<h3 class="sub">3. 各タイプの読み方 — 「怖れ → 欲求 → 戦略」の3点セット</h3>
+<p>エニアグラムの各タイプは、次の連鎖で統一して読みます。</p>
+<div class="flowfig" role="img" aria-label="根源的な怖れから欲求が生まれ、それが防衛・戦略につながる流れの図解">
+<span class="fchip" style="background:var(--warn-bg);border-color:var(--warn)">根源的な怖れ<small>いちばん避けたいこと</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">根源的な欲求<small>怖れの裏返しに求めること</small></span><span class="farrow">→</span>
+<span class="fchip" style="background:var(--enn-bg);border-color:var(--enn)">防衛・戦略<small>ふだんのやり方</small></span>
+</div>
+<ul class="tight">
+<li><strong>パッション</strong>：囚われた時の感情の習慣（悪徳とも呼ばれる）</li>
+<li><strong>美徳</strong>：囚われから解けた時のあり方</li>
+</ul>
+<p>だから<strong>「行動が似ているけど動機が違う」</strong>ことが起きます。たとえば人の役に立つ行動は、タイプ2（愛されたい）からも、タイプ6（安全を確保したい）からも出てきます。行動だけではタイプは決まりません。下の9タイプ紹介では、この3点セットに、パッション／美徳と統合・分離の方向を添えて紹介します。各カードはスマホ1画面（スクショ1枚）に収まる要約版で、パッション／美徳と囚われのパターンは、カード内の「もっと見る」にあります。怖れ／欲求は Enneagram Institute（Riso-Hudson）の Basic Fear / Basic Desire、パッション／美徳はイチーソ由来の一覧に基づきます。</p>
+<p class="small">タイプの呼び方について：通称（「改革者」「助ける人」など）は流派ごとに異なります。この教科書では<strong>番号を主、通称を副</strong>とします。Enneagram Institute 自身も「数字は価値中立だから数字で呼ぶ」と説明しています。</p>
+<div class="fon-row small"><img src="assets/phon.webp" alt="本を読んでいる、ふぉん先輩"><div><p class="who">ふぉん先輩のひとこと</p><p class="bubble">エニアグラムで大事なのは「何をしたか」じゃなくて「なぜしたか」。お手伝いする行動ひとつでも、理由がちがえばタイプはちがうんだよ。</p></div></div>
+<div class="filters" id="ennFilters">
+<button class="on" data-f="all">すべて</button><button data-f="gut">本能センター（8・9・1）</button><button data-f="heart">感情センター（2・3・4）</button><button data-f="head">思考センター（5・6・7）</button>
+</div>
+<div class="type-grid" id="ennGrid"></div>
+
+<h3 class="sub">4. ここまで分かってから出す発展概念（定説と流派差を分けて）</h3>
+<div class="vgrid">
+<div class="vcard"><h4>ウイング</h4><p>円で隣り合う2タイプのうち、優勢な一方が基本タイプに色づけを加える（例：4w5、4w3）。</p><p class="small">両ウイングとも働くとするのが Institute 説。研究支援は乏しく、Narrative 系ではあまり重視しないなど、重みには流派差があります。</p><p><strong>「ウイングがない」可能性も、忘れずに。</strong> 両隣のどちらにもはっきり寄らない人もいる、という見方があります。その場合は、隣の色が混ざらない「生粋のタイプ」として、たとえばタイプ1なら <strong>1w1</strong> のように、中心のタイプをそのまま重ねて書く考え方です。これは主流の説明に対する一つの解釈で、定説として決まっているわけではありません。ただ、「ウイングは必ずどちらか」と決めつけてしまうと、どちらにも寄らない人の姿が見えなくなります。この本では、そういう可能性もあるものとして、併記しておきます。</p></div>
+<div class="vcard"><h4>統合・分離（矢印）</h4><p>成長時は「統合先」の健全な特徴を、ストレス時は「分離先」の平均〜不健全な特徴を取り込む、という見方。</p><p class="small">Institute 説。近年の一部教師は「矢印は両方向とも資源／負荷の両面がある」と修正しており、解釈は流動的です。</p></div>
+<div class="vcard"><h4>健全度レベル</h4><p>各タイプの中に9段階（健全1–3／平均4–6／不健全7–9）。同じタイプでも、レベルで全く違って見えることを説明します。</p><p class="small">Riso-Hudson 独自の貢献で、イチーソ／ナランホ原典の概念ではありません。</p></div>
+<div class="vcard"><h4>本能変種（サブタイプ）</h4><p><b>sp</b>＝自己保存（身体・資源・住まい・健康）／<b>sx</b>＝一対一（強度・魅力・融合）／<b>so</b>＝社会（集団・役割・帰属）。優勢な順に並べたものをスタッキングと書きます（例：sp/so）。</p><p class="small">9タイプ×3本能＝27サブタイプはナランホが説き、Chestnut が体系化。各タイプに「らしく見えない」カウンタータイプがあるとされます（例：sx6、sp2、so8）。</p></div>
+<div class="vcard"><h4>トライタイプ</h4><p>各センターから1タイプずつ（例：4-5-1）を取る考え方。27通りあります。</p><p class="small">Fauvre の商標付き後発理論。古典的エニアグラムには含まれず、独立した実証研究はありません。定説と混ぜず「発展的・論争的拡張」として扱います。</p></div>
+</div>
+<div class="fig"><p class="fig-cap">図解：本能変種は「関心の積み重なり順」</p>
+<div class="stack-list" role="img" aria-label="本能変種の積み重なり。上から優勢な本能、第2の本能、盲点の本能の順">
+<div class="stack-step" style="background:var(--enn-bg);border-color:var(--enn)"><span class="srole2">いちばん上 ・ 優勢な本能</span><span class="scode2"><b>例：sp</b></span><span class="sdesc">関心が真っ先に向く場所</span></div><div class="sconn" aria-hidden="true"></div>
+<div class="stack-step"><span class="srole2">まんなか ・ 第2の本能</span><span class="scode2"><b>例：sx</b></span><span class="sdesc">ふだんは支えとして働く</span></div><div class="sconn" aria-hidden="true"></div>
+<div class="stack-step" style="border-style:dashed;border-color:var(--enn)"><span class="srole2">いちばん下 ・ 盲点の本能</span><span class="scode2"><b>例：so</b></span><span class="sdesc">関心が向きにくく、後回しになりやすい</span></div>
+</div>
+<p class="fig-note small"><b>sp</b>＝自分の体・資源・暮らしを守る　／　<b>sx</b>＝特定の相手との強さ・深さ　／　<b>so</b>＝集団の中での役割とつながり。この並び順を「スタッキング（例：sp/sx）」と書きます。</p></div>
+<h3 class="sub">5. 本能変種を、ひとつずつしっかり読む — sp／sx／so</h3>
+<p>本能変種は、タイプとは別の物差しです。9タイプが「何を怖れて動くか」だとすれば、本能変種は<strong>「関心が、まずどこへ向かうか」</strong>。同じタイプでも、本能が違えば、ふだん気にしていることがまるで違って見えます。3つとも、誰の中にもあります。違うのは<strong>順番</strong>だけです。</p>
+<div class="vgrid">
+<div class="vcard" style="border-color:var(--enn);background:var(--enn-bg)"><h4>sp ・ 自己保存</h4>
+<span class="vlabel">何を見ているか</span><p>自分の体と暮らしの土台。「ちゃんと食べたか、眠れたか」「お金と時間に余裕があるか」「この場所は安全か」。まず土台の安心を確かめる本能です。</p>
+<span class="vlabel">日常の場面</span><p>予定を詰めすぎない、貯金や備蓄を欠かさない、体調の変化に早めに気づく、家の中を居心地よく整える——といった形で出ます。</p>
+<span class="vlabel">得意なところ</span><p>暮らしを安定させる力。リスクを早めに見つけて、先に手を打てます。</p>
+<span class="vlabel">盲点になりやすいところ</span><p>安心を優先するあまり、新しい誘いや変化を「危ないから」と遠ざけすぎることがあります。</p></div>
+<div class="vcard" style="border-color:var(--pink);background:var(--pink-bg)"><h4>sx ・ 一対一</h4>
+<span class="vlabel">何を見ているか</span><p>特定の相手との「強さと深さ」。「この人と、ちゃんと深くつながれているか」「この関わりは本気か」。広さより、ひとつの関わりの熱量を見る本能です。</p>
+<span class="vlabel">日常の場面</span><p>好きな人とは長く深く話したい、興味のあることにはのめり込む、逆に「薄い」と感じる集まりでは急に静かになる——といった形で出ます。</p>
+<span class="vlabel">得意なところ</span><p>人や物事と深く結びつく力。本気の関わりの中で、相手の本音に届きます。</p>
+<span class="vlabel">盲点になりやすいところ</span><p>「特別な相手・特別な体験」に引っ張られて、日常の土台や周りの人への配慮が後回しになることがあります。</p></div>
+<div class="vcard" style="border-color:var(--soc);background:var(--soc-bg)"><h4>so ・ 社会</h4>
+<span class="vlabel">何を見ているか</span><p>集団の中での「自分の居場所と役割」。「この場で自分は役に立てているか」「みんなとうまくやれているか」。場全体の空気とつながりを見る本能です。</p>
+<span class="vlabel">日常の場面</span><p>場の輪に入れていない人を自然に気にかける、集まりの段取りを買って出る、評判や「みんなの目」を意識する——といった形で出ます。</p>
+<span class="vlabel">得意なところ</span><p>場をつなぐ力。人の輪を作り、集団を回していく感覚に長けています。</p>
+<span class="vlabel">盲点になりやすいところ</span><p>「みんな」の方を向きすぎて、自分の本音や、一対一の深い関わりが薄くなることがあります。</p></div>
+</div>
+<div class="box"><strong>スタッキングの読み方。</strong> 3つの本能を、関心の強い順に並べたものを<strong>スタッキング</strong>と呼び、優勢な2つを「sp/sx」のように書きます。たとえば <strong>sp/sx</strong> は「いちばん上が sp（暮らしの土台が最優先）、支えが sx（深い関わり）、いちばん下＝盲点が so（集団の輪や役割は後回しになりやすい）」という読みです。書き方はいつも同じで、<strong>左（前）が優勢、右（後）が盲点に近い方</strong>です。</div>
+<div class="box"><strong>優勢と盲点で、何が変わるの？</strong> 優勢な本能は「放っておいても目が向く場所」なので、得意にもなれば、気にしすぎて疲れる場所にもなります。逆に盲点の本能は「大事だと頭では分かっていても、つい後回しになる場所」。たとえば sp 優勢・so 盲点の人は、暮らしは堅実でも「集まりに参加する・近況を共有する」が億劫になりやすく、so 優勢・sp 盲点の人は、場では頼られても自分の休息や体調管理が崩れがちです。タイプの説明が「何かしっくりこない」時は、タイプではなく本能の順番がずれていることがよくあります。</div>
+
+<details class="more deep"><summary>深掘りBOX：情報源ごとの食い違い</summary><p><strong>情報源ごとの食い違い。</strong> Enneagram Institute（Riso &amp; Hudson）は Basic Fear/Desire・健全度レベル・RHETI の流派で、最も普及した英語圏の整理ですが、レベル概念と怖れ／欲求の定式化はこの流派の編集です。Narrative Enneagram（Palmer &amp; Daniels 系）は本人の語り（パネル法）でタイプを同定する伝統で、テストより物語を重視し、ウイング／レベルの扱いは軽めです。IEA（International Enneagram Association）は流派横断の学会・認定団体で「公式の単一解釈」を持ちません——その存在自体が「正統は一つではない」ことの証拠です。ナランホ／Chestnut 系は心理力動・サブタイプ・カウンタータイプを重視するため、同じタイプでも Institute 系の単一プロフィールと記述が衝突しやすい点に注意。</p>
+<p><strong>科学的評価。</strong> Hook ら（2021、Journal of Clinical Psychology、104独立標本）の結論は「信頼性・妥当性の証拠はまちまち（mixed）。因子分析では通常9因子未満しか得られず、9タイプをクラスタリングで導いた研究はない。ウイングやタイプ間移動など二次的側面の研究支援は乏しい」。主要テスト同士（RHETI と WEPSS）でも同一タイプ一致率が低い（42%と報告）とする二次紹介もあります。落としどころは「成長の語彙としての有用性報告はあるが、測定理論としては未確立」です。また、テスト結果だけでタイプを確定せず、本人の内省・語りで検証する伝統（Narrative）があることも覚えておいてください。</p></details>
+<details class="more deep"><summary>深掘りBOX：健全度レベルを、もう少しだけ</summary><p>Riso-Hudson の健全度レベルは、同じタイプでも「調子の良い時と悪い時で別人のように見える」理由を説明するための物差しです。健全（1–3）ではタイプの強みがそのまま出て、平均（4–6）では防衛のクセが少しずつ強まり、不健全（7–9）では怖れに囚われた行動が目立ちます。大事なのは、レベルは<strong>固定された格付けではなく、時期によって上下する状態</strong>として読むことです。誰かを「レベルが低い」と判定するための道具ではありません。</p></details>
+<details class="more deep"><summary>深掘りBOX：27サブタイプとカウンタータイプ</summary><p>9タイプ×3本能＝<strong>27サブタイプ</strong>は、ナランホが説き、Beatrice Chestnut が体系化した発展理論です。各タイプには、そのタイプらしく見えにくい<strong>カウンタータイプ</strong>が1つずつあるとされます（例：sx6 は恐れを隠して強く振る舞うため8に見えやすい、sp2 は「かわいらしさ」で近づくため2に見えにくい、so8 は集団を守る側に回るため柔らかく見える）。「タイプの説明が自分に当てはまらない」と感じる時、本能側から読み直すと合うことがある——そのための考え方です。古典の中核ではなく発展理論として、本文とは分けて扱います。</p></details>
+<p class="small">主な出典：Enneagram of Personality（系譜・起源論争）／ The Enneagram Institute「How the Enneagram System Works」／ Hook et al. 2021 系統的レビュー／ Chestnut 系の27サブタイプ整理。完全な出典リストは付録にあります。</p>
+</section><div class="chapter-ad" aria-label="広告" hidden><small>広告</small></div><p> <a href="index.html#contents">章の一覧へ</a></p></main><script src="textbook.js" defer></script><script src="textbook-ui.js" defer></script></body></html>

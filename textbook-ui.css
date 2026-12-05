@@ -1,0 +1,39 @@
+:root[data-reading-theme="light"]{color-scheme:light;
+  --bg:#fffaf1; --bg2:#fdf0dd; --card:#ffffff; --ink:#4a3f35; --ink2:#8a7a68; --line:#f0dcc0;
+  --mbti:#2e8b8b; --mbti-bg:#e2f3f1; --enn:#d97b3f; --enn-bg:#fdeeda; --soc:#6f9e4a; --soc-bg:#ecf3df;
+  --warn:#b3543f; --warn-bg:#fdeae3; --gold:#bd942a;
+  --pink:#e58aa5; --pink-bg:#fdeef3; --pink-ink:#c05b7e;
+  --radius:20px;
+}
+:root[data-reading-theme="dark"]{color-scheme:dark; --bg:#262019; --bg2:#2f2820; --card:#332b23; --ink:#f3e9dc; --ink2:#c6b198; --line:#504335;
+  --mbti:#6fd1c8; --mbti-bg:#1d3331; --enn:#f0a868; --enn-bg:#3a2a18; --soc:#a8d184; --soc-bg:#2c3a1e;
+  --warn:#f0988a; --warn-bg:#3d2320; --gold:#e3c56a;
+  --pink:#f0a8c0; --pink-bg:#382630; --pink-ink:#f0a8c0; }
+html { scroll-padding-top:5rem; }
+p, li, dd, summary, .catch, .ch-head { line-break:strict; overflow-wrap:anywhere; }
+.opening-diagram { margin:1rem 0 1.5rem; }
+.opening-diagram img { display:block; width:min(100%,40rem); height:auto; margin:auto; }
+.opening-diagram figcaption { margin-bottom:.4rem; font-weight:800; }
+.opening-diagram p { font-size:.94rem; }
+.reading-links { display:flex; flex-wrap:wrap; gap:.45rem; padding:0; list-style:none; }
+.reading-links a,.card-link { display:inline-flex; align-items:center; min-height:44px; padding:0 .65rem; background:var(--card); border:1px solid var(--line); border-radius:.65rem; }
+.card-link { align-self:flex-end; font-size:.85rem; }
+#reading-search, #reading-theme { font:inherit; min-height:44px; color:var(--ink); border:1px solid var(--line); background:var(--card); border-radius:.5rem; }
+#reading-search { display:block; width:min(100%,24rem); margin-top:.35rem; padding:.4rem .6rem; font-size:1rem; }
+nav.top .wrap { flex-wrap:wrap; white-space:normal; }
+nav.top a { display:inline-flex; align-items:center; min-height:44px; }
+.fig { min-width:0; }
+.fig img,.fig svg { max-width:100%; height:auto; }
+.chapter-ad { margin:2rem 0; text-align:center; }
+@media(max-width:480px) {
+  .wrap { padding-inline:clamp(12px,4vw,20px); }
+  nav.top .wrap { column-gap:0; padding-block:0; }
+  nav.top .brand { flex-basis:100%; margin:0; min-height:32px; }
+  nav.top a { padding-inline:.4rem; }
+  .ch-head { flex-wrap:wrap; gap:.55rem; }
+  .fig { padding-inline:.65rem; }
+  .type-grid,.func-grid { grid-template-columns:minmax(0,1fr); }
+  .modela-compact { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .fon-row img,.door img { background:transparent; box-shadow:none; }
+  .tcard, .door > div { min-width:0; }
+}
