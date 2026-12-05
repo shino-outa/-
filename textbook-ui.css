@@ -78,3 +78,33 @@ nav.top a { display:inline-flex; align-items:center; min-height:44px; }
 .lens-answer h3 { margin:0 0 .35rem; font-size:1.08rem; }
 .lens-answer p { margin:.3rem 0; }
 .lens-answer a { display:inline-flex; align-items:center; min-height:44px; }
+
+nav.top .wrap { flex-wrap:nowrap; gap:.45rem; }
+nav.top .brand { flex:1 1 auto; margin:0; }
+.toc-toggle,.toc-heading button { min-height:44px; padding:.2rem .7rem; color:var(--ink); background:var(--card); border:1px solid var(--line); border-radius:.65rem; font:inherit; font-size:.88rem; white-space:nowrap; }
+nav.top .toc-toggle { margin-inline-start:auto; }
+.toc-drawer { position:fixed; inset:0 0 0 auto; margin:0; width:min(23rem,92vw); max-width:none; height:100dvh; max-height:none; padding:1rem max(1rem,env(safe-area-inset-right)) max(1rem,env(safe-area-inset-bottom)) 1rem; border:0; border-inline-start:1px solid var(--line); color:var(--ink); background:var(--bg); }
+.toc-drawer::backdrop { background:rgba(20,14,9,.55); }
+.toc-heading { display:flex; align-items:center; justify-content:space-between; gap:.5rem; border-bottom:1px solid var(--line); }
+.toc-heading h2 { margin:.4rem 0; font-size:1.4rem; }
+.toc-drawer ul { list-style:none; margin:0; padding:0; }
+.toc-drawer a { display:flex; align-items:center; min-height:44px; padding:.4rem .5rem; border-bottom:1px solid var(--line); color:var(--ink); }
+.toc-drawer a[aria-current="page"] { font-weight:800; background:var(--soc-bg); }
+html:has(.toc-drawer[open]) { overflow:hidden; }
+.dcnh-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.5rem; margin:.5rem 0; }
+.dcnh-grid > div,.dcnh-examples > article { border-color:var(--dcnh-accent); background:var(--dcnh-bg); }
+.dcnh-grid > div { padding:.55rem; border-width:1px; border-style:solid; border-radius:.7rem; }
+.dcnh-grid dt { font-weight:800; }
+.dcnh-grid dd { margin:.2rem 0 0; font-size:.85rem; }
+.dcnh-d { --dcnh-accent:var(--warn); --dcnh-bg:var(--warn-bg); }
+.dcnh-c { --dcnh-accent:var(--enn); --dcnh-bg:var(--enn-bg); }
+.dcnh-n { --dcnh-accent:var(--soc); --dcnh-bg:var(--soc-bg); }
+.dcnh-h { --dcnh-accent:var(--mbti); --dcnh-bg:var(--mbti-bg); }
+.dcnh-examples { grid-template-columns:repeat(2,minmax(0,1fr)); }
+@media(max-width:480px) {
+  nav.top .wrap { gap:.25rem; }
+  nav.top .brand { flex-basis:auto; font-size:.86rem; }
+  nav.top label { font-size:.78rem; white-space:nowrap; }
+  nav.top .toc-toggle { padding-inline:.45rem; }
+  .dcnh-examples { grid-template-columns:1fr; }
+}

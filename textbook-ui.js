@@ -101,3 +101,21 @@ for (const example of document.querySelectorAll('.lens-lab')) {
   selectLens(choices[0].dataset.lens);
   controls.hidden = false;
 }
+
+const toc = document.querySelector('.toc-drawer');
+if (toc) {
+  function openToc() {
+    if (!toc.open) toc.showModal();
+  }
+  for (const trigger of document.querySelectorAll('[data-open-toc]')) {
+    trigger.addEventListener('click', openToc);
+  }
+  toc.addEventListener('click', event => {
+    if (event.target.closest('a')) toc.close();
+    else if (event.target === toc && event.clientX < toc.getBoundingClientRect().left) toc.close();
+  });
+  window.addEventListener('hashchange', () => {
+    if (location.hash === '#contents') openToc();
+  });
+  if (location.hash === '#contents') openToc();
+}

@@ -469,9 +469,9 @@ nav.top::-webkit-scrollbar{display:none}
 
 </style>
 <style>.fon-row img{background:transparent;box-shadow:none}.type-grid,.func-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}</style>
-<link rel="stylesheet" href="textbook-ui.css?v=original-figures">
+<link rel="stylesheet" href="textbook-ui.css?v=dcnh">
 </head>
-<body><nav class="top"><div class="wrap"><a class="brand" href="index.html">類型の教科書</a><a href="index.html#contents">目次</a><a href="index.html#type-index">タイプ索引</a><label>表示 <select id="reading-theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label></div></nav>
+<body><nav class="top"><div class="wrap"><a class="brand" href="index.html">類型の教科書</a><label>表示 <select id="reading-theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label><button type="button" class="toc-toggle" data-open-toc aria-controls="contents">目次</button></div></nav><dialog class="toc-drawer" id="contents" aria-labelledby="toc-title"><div class="toc-heading"><h2 id="toc-title">目次</h2><form method="dialog"><button type="submit" autofocus aria-label="目次を閉じる">閉じる</button></form></div><nav aria-label="章の一覧"><ul><li><a href="intro.html">はじめに</a></li><li><a href="map.html">第0章　3つの物差し</a></li><li><a href="mbti.html">第1章　MBTI</a></li><li><a href="enneagram.html">第2章　エニアグラム</a></li><li><a href="socionics.html">第3章　ソシオニクス</a></li><li><a href="socionics.html#dcnh">DCNHサブタイプ</a></li><li><a href="compare.html">第4章　つなげて読む</a></li><li><a href="sources.html">付録　用語・出典</a></li><li><a href="index.html#type-index">タイプ索引</a></li></ul></nav></dialog>
 
 <header class="hero"><div class="wrap">
 <p class="kicker">MBTI ／ エニアグラム ／ ソシオニクス　初心者のための入門書</p>
@@ -494,7 +494,7 @@ nav.top::-webkit-scrollbar{display:none}
 <div id="lens-mbti" class="lens-answer" data-lens="mbti"><h3>何に気づいて、どう決めた？</h3><p>前に練習してうまくいったことを思い出し、今回も役立ちそうだと考えた。MBTIでは、情報の取り入れ方と判断のしかたに注目します。</p><a href="mbti.html">MBTIの章へ</a></div>
 <div id="lens-ennea" class="lens-answer" data-lens="ennea"><h3>なぜ手を貸したかった？</h3><p>頼れる存在でいたかったのか、一人で不安を抱えてほしくなかったのか。エニアグラムでは、行動の奥にある動機に注目します。</p><a href="enneagram.html">エニアグラムの章へ</a></div>
 <div id="lens-socio" class="lens-answer" data-lens="socio"><h3>相手と何をやり取りした？</h3><p>手順を整理して渡したら、相手はその場の反応から話し方を調整した。ソシオニクスでは、情報の扱い方と、やり取りの関係に注目します。</p><a href="socionics.html">ソシオニクスの章へ</a></div>
-</div></section><section class="chapter" id="contents"><h2>目次</h2><ul class="reading-links"><li><a href="intro.html">はじめに</a></li><li><a href="map.html">3つの物差しの地図</a></li><li><a href="mbti.html">MBTI</a></li><li><a href="enneagram.html">エニアグラム</a></li><li><a href="socionics.html">ソシオニクス</a></li><li><a href="compare.html">つなげて読む</a></li><li><a href="sources.html">用語・出典</a></li></ul></section><section class="chapter" id="type-index"><h2>タイプ索引</h2><label for="reading-search">タイプ名・番号で探す</label><input id="reading-search" type="search" placeholder="INFJ、タイプ4、IEI"><p id="reading-count" role="status"></p><div id="reading-results"></div></section>
+</div></section><section class="chapter" id="type-index"><h2>タイプ索引</h2><label for="reading-search">タイプ名・番号で探す</label><input id="reading-search" type="search" placeholder="INFJ、タイプ4、IEI"><p id="reading-count" role="status"></p><div id="reading-results"></div></section>
 
 <section class="chapter" id="intro">
 <div class="ch-head"><span class="ch-num" style="background:var(--ink2)">序</span><h2>はじめに — 類型は「ラベル貼り」じゃない</h2></div><figure class="opening-diagram"><figcaption>章の見取り図</figcaption><img class="theme-diagram" src="assets/textbook-intro-light.svg" data-dark="assets/textbook-intro-dark.svg" width="360" height="210" alt="類型を自己観察に使う3つの手順"><p>類型を自己観察に使う3つの手順</p></figure>
@@ -1044,7 +1044,33 @@ nav.top::-webkit-scrollbar{display:none}
 
 <details class="more deep"><summary>深掘りBOX：流派差</summary><p><strong>流派差。</strong> ソシオニクスには統一的な governing body（統括機関）が存在せず、同じ人物でも流派によってタイプ判定が割れることがあります。これは明記すべき構造的事実です。主な流れ：古典ソシオニクス（Augusta 起源。Model A＋タイプ間関係が共通核）／ International Institute of Socionics（Kyiv、Bukalov。1991/92年設立、機能の次元性）／ School of System Socionics（Kyiv、Ermak。最も厳密な Model A 派、構造化インタビュー、Reinin 二分法を否定）／ School of Humanitarian Socionics（Kyiv、Gulenko。Model G、DCNH サブタイプ。古典派からは論争的）／ Western Socionics（Rick DeLong 系の英語圏。要素・機能・クアドラ中心の実践的アプローチ）。<strong>Reinin 二分法</strong>（15二分法による細分化）の採用／否定は、流派を分ける代表的論点です。</p>
 <p><strong>情報源の注意。</strong> Wikisocion は英語圏の古典ソシオニクスの大規模 Wiki で標準的参照元ですが、未完成ページや旧説も混在します。Sociotype.com は入門に使えますが、上記の通り変換記事に取り違えがあり、単独で鵜呑みにしないでください。</p></details>
-<details class="more deep"><summary>深掘りBOX：レイニン二分法・DCNH・Model G — 流派で分かれる発展理論</summary><p><strong>レイニン二分法</strong>は、16タイプを分ける物差しを15組まで増やす考え方で、クアドラを分ける3つの物差し（第3章の図解）もその一部です。採る流派と採らない流派があり、古典派の一部は強く否定します。<strong>DCNH</strong> は Gulenko のサブタイプ論で、同じタイプの中の「役割の出方」の違いを4種に分けるものです。<strong>Model G</strong> は Model A にエネルギー代謝の考えを加えた別モデルで、席の配置自体が Model A と異なります。どれも「ソシオニクスの定説」ではなく、流派ごとの発展理論として、本文の Model A とは分けて読んでください。</p></details>
+<div class="dcnh-section" aria-labelledby="dcnh">
+<h3 class="sub" id="dcnh">DCNHサブタイプ｜同じタイプでも、動き方は4通り</h3>
+<p>DCNHは、ヴィクトル・グレンコが提案した人道ソシオニクスのサブタイプ論です。16タイプのそれぞれにD・C・N・Hの4つの出方を考えます。同じIEEでも、提案で場を動かす人と、話を聴いて変化に合わせる人がいる、という違いを説明しようとする枠組みです。</p>
+<div class="fig dcnh-overview">
+<p class="fig-cap">4つのサブタイプを、2つの軸で見比べる</p>
+<dl class="dcnh-grid">
+<div class="dcnh-d"><dt>D ドミナント</dt><dd>接触型 × 完遂型</dd><dd>目標を決め、前に進める</dd></div>
+<div class="dcnh-c"><dt>C クリエイティブ</dt><dd>接触型 × 始動型</dd><dd>新しい手を試し、展開を変える</dd></div>
+<div class="dcnh-n"><dt>N ノーマライジング</dt><dd>距離型 × 完遂型</dd><dd>基準と手順をそろえ、仕上げる</dd></div>
+<div class="dcnh-h"><dt>H ハーモナイジング</dt><dd>距離型 × 始動型</dd><dd>変化を察知し、負荷に合わせて調整する</dd></div>
+</dl>
+<p class="fig-note small">接触／距離は他者との関わり方、完遂／始動は取り組み方を表します。グレンコは周囲の変化への反応も加え、D・Hは変化を拾いやすく、C・Nはその影響を受けにくい側に置きました。</p>
+</div>
+<h4>同じ場面で読む｜文化祭の準備が遅れている</h4>
+<div class="vgrid dcnh-examples">
+<article class="vcard dcnh-d"><h4>D ドミナント（Dominant）</h4><p>「今日中に看板を完成させよう。私は材料を手配するね」。目標を切り、担当を決めて前進させます。前進を急ぐと、周囲の負荷を見落とすこともあります。</p></article>
+<article class="vcard dcnh-c"><h4>C クリエイター（Creative）</h4><p>「印刷が間に合わないなら、手描きで作ってみない？」。別案を出し、まず小さく試します。案を次々に切り替えると、仕上げの作業が残ることもあります。</p></article>
+<article class="vcard dcnh-n"><h4>N ノーマライザー（Normalizing）</h4><p>「必要なものを一覧にして、提出前に寸法と文字を確認しよう」。確認基準や段取りをそろえ、作業を完了まで持っていきます。急な方針変更には時間が必要なこともあります。</p></article>
+<article class="vcard dcnh-h"><h4>H ハーモナイザー（Harmonizing）</h4><p>「作業が集中している人がいるね。少し分けたら続けやすそう」。周囲の反応や負荷の変化を拾って、関わり方を調整します。調整が優先され、決断が後になることもあります。</p></article>
+</div>
+<details class="more deep"><summary>深掘り｜機能ペアと、タイプとの関係</summary>
+<p>グレンコの2007年の論文では、強調される機能をD＝E・P（Fe・Te）、C＝I・F（Ne・Se）、N＝L・R（Ti・Fi）、H＝S・T（Si・Ni）のペアでも説明しています。これは人道ソシオニクスでの表れ方の説明で、Model Aの機能を入れ替える手順ではありません。</p>
+<p>たとえば <b>IEE-C</b> は基本タイプがIEEで、サブタイプがCという表記です。クアドラは基本タイプが共有する価値要素の組、DCNHは同じ基本タイプの内側での違いを扱います。</p>
+<p>4つの会話は教科書用の架空例です。場面ごとの役割は経験や担当でも変わります。DCNHは特定流派の理論で、一度の行動からの判定や適性評価に使えることを示すものではありません。</p></details>
+<p class="small">出典　<a href="https://publishing.socionic.info/index.php/socionics/article/view/1856">グレンコ「サブタイプ論：DCNH」（2007）</a> ／ <a href="https://socioniks.net/article/?id=35">人道ソシオニクス学派の解説</a> ／ <a href="https://socioniks.net/en/article/?id=339">同学派によるIEEの4例</a></p>
+</div>
+<details class="more deep"><summary>深掘りBOX：レイニン二分法・DCNH・Model G — 流派で分かれる発展理論</summary><p><strong>レイニン二分法</strong>は、16タイプを分ける物差しを15組まで増やす考え方で、クアドラを分ける3つの物差し（第3章の図解）もその一部です。採る流派と採らない流派があり、古典派の一部は強く否定します。<a href="#dcnh">DCNHサブタイプは上の図と実例</a>で確認できます。<strong>Model G</strong> は Model A にエネルギー代謝の考えを加えた別モデルで、席の配置自体が Model A と異なります。どれも「ソシオニクスの定説」ではなく、流派ごとの発展理論として、本文の Model A とは分けて読んでください。</p></details>
 <p class="small">主な出典：Sociotype.com（起源・Model A）／ Socionics Association of Japan（Model A・体系間比較）／ Wikisocion（クアドラ・タイプ間関係）／ Socionics Insight（16タイプ・流派・J/P反転）。完全な出典リストは付録にあります。</p>
 </div></section><div class="chapter-ad" aria-label="広告" hidden><small>広告</small></div>
 
@@ -1214,7 +1240,7 @@ nav.top::-webkit-scrollbar{display:none}
 <p><a href="privacy.html">プライバシー</a></p></div></footer>
 
 <script src="textbook.js?v=original-figures" defer></script>
-<script src="textbook-ui.js" defer></script>
+<script src="textbook-ui.js?v=dcnh" defer></script>
 
 
 </body></html>
