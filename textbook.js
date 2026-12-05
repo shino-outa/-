@@ -83,7 +83,7 @@ if (document.getElementById("mbtiGrid")) document.getElementById("mbtiGrid").inn
   var cls=i===0?" lv1":(i===1?" lv2":(i===3?" lv4":""));
   return '<div class="sslim'+cls+'"><span class="sr">'+(i+1)+'番目 ・ '+STACK_ROLES[i]+'</span><b>'+p+'</b><span class="sn">'+(FNAME[p]||"")+'</span></div>';
  }).join("");
- return '<article class="tcard" id="type-'+t.c.toLowerCase()+'"><a class="card-link" href="#type-'+t.c.toLowerCase()+'">このカードへのリンク</a><button type="button" class="share-open share-type-open">スクショ用に表示</button><div><span class="code">'+t.c+'</span></div><p class="catch">'+t.core+'</p><p class="diag-label">機能スタック（上から信頼の順番）</p><div class="stack-slim" role="img" aria-label="'+t.c+'の機能スタック。上から'+t.s+'の順">'+steps+'</div><ul class="tbullets"><li><b>得意なこと</b>'+t.str+'</li></ul><details class="more"><summary>もっと見る：しんどい時と、似たタイプとの違い</summary><ul class="tbullets"><li><b>しんどい時・ストレス時</b>'+t.weak+'</li><li><b>似たタイプとの違い</b>'+t.diff+'</li></ul></details></article>';
+ return '<article class="tcard" id="type-'+t.c.toLowerCase()+'"><div><span class="code">'+t.c+'</span></div><p class="catch">'+t.core+'</p><p class="diag-label">機能スタック（上から信頼の順番）</p><div class="stack-slim" role="img" aria-label="'+t.c+'の機能スタック。上から'+t.s+'の順">'+steps+'</div><ul class="tbullets"><li><b>得意なこと</b>'+t.str+'</li></ul><details class="more"><summary>もっと見る：しんどい時と、似たタイプとの違い</summary><ul class="tbullets"><li><b>しんどい時・ストレス時</b>'+t.weak+'</li><li><b>似たタイプとの違い</b>'+t.diff+'</li></ul></details></article>';
 }).join("");
 var ENN_ORDER=[9,1,2,3,4,5,6,7,8];
 function ennPos(num){
@@ -116,7 +116,7 @@ function renderEnn(f){
  if (!document.getElementById("ennGrid")) return;
  var list=ENN.filter(function(t){return f==="all"||t.ctr===f;});
  document.getElementById("ennGrid").innerHTML=list.map(function(t){
-  return '<article class="tcard" id="type-'+t.n+'"><a class="card-link" href="#type-'+t.n+'">このカードへのリンク</a><button type="button" class="share-open share-type-open">スクショ用に表示</button><div><span class="code">タイプ '+t.n+'</span><br><span class="stack">'+t.ctrName+' ／ 通称：'+t.alias+'（流派で異なる）</span></div>'+ennMini(t)+'<div class="enn-flow"><span class="ef">怖れ：'+t.fear+'</span><span aria-hidden="true">→</span><span class="ef">欲求：'+t.desire+'</span></div><ul class="tbullets"><li><b>ふだんの戦略</b>'+t.strat+'</li><li><b>強み</b>'+t.str+'</li></ul><details class="more"><summary>もっと見る：パッション／美徳と、囚われのパターン</summary><ul class="tbullets"><li><b>パッション ／ 美徳</b>'+t.pv+'</li><li><b>囚われのパターン</b>'+t.trap+'</li><li><b>統合・分離</b>'+t.arrow+'</li></ul></details></article>';
+  return '<article class="tcard" id="type-'+t.n+'"><div><span class="code">タイプ '+t.n+'</span><br><span class="stack">'+t.ctrName+' ／ 通称：'+t.alias+'（流派で異なる）</span></div>'+ennMini(t)+'<div class="enn-flow"><span class="ef">怖れ：'+t.fear+'</span><span aria-hidden="true">→</span><span class="ef">欲求：'+t.desire+'</span></div><ul class="tbullets"><li><b>ふだんの戦略</b>'+t.strat+'</li><li><b>強み</b>'+t.str+'</li></ul><details class="more"><summary>もっと見る：パッション／美徳と、囚われのパターン</summary><ul class="tbullets"><li><b>パッション ／ 美徳</b>'+t.pv+'</li><li><b>囚われのパターン</b>'+t.trap+'</li><li><b>統合・分離</b>'+t.arrow+'</li></ul></details></article>';
  }).join("");
 }
 renderEnn("all");
@@ -151,7 +151,7 @@ function renderSoc(f){
  if (!document.getElementById("socGrid")) return;
  var list=SOC.filter(function(t){return f==="all"||t.q===f;});
  document.getElementById("socGrid").innerHTML=list.map(function(t){
-  return '<article class="tcard" id="type-'+t.c.toLowerCase()+'"><a class="card-link" href="#type-'+t.c.toLowerCase()+'">このカードへのリンク</a><button type="button" class="share-open share-type-open">スクショ用に表示</button><div><span class="code">'+t.c+'</span> <span class="small">（'+t.f+'）</span><br><span class="stack">主導-創造：'+t.lead+' ／ '+t.qn+'・クアドラ</span></div><p class="catch">'+t.core+'</p><p class="diag-label">図解：Model A の8つの席（4×2）</p>'+socMini(t)+'<ul class="tbullets"><li><b>読み方</b>主導 '+t.lead.split("-")[0]+' が中核、創造 '+t.lead.split("-")[1]+' がそれを実現する道具</li></ul><p class="small">緑＝Ego（得意な席）／赤＝脆弱（傷つきやすい席）／ピンク＝示唆（人に満たしてほしい席）。席の並びは上段が位置1〜4（意識の側）、下段が位置5〜8（無意識の側）</p></article>';
+  return '<article class="tcard" id="type-'+t.c.toLowerCase()+'"><div><span class="code">'+t.c+'</span> <span class="small">（'+t.f+'）</span><br><span class="stack">主導-創造：'+t.lead+' ／ '+t.qn+'・クアドラ</span></div><p class="catch">'+t.core+'</p><p class="diag-label">図解：Model A の8つの席（4×2）</p>'+socMini(t)+'<ul class="tbullets"><li><b>読み方</b>主導 '+t.lead.split("-")[0]+' が中核、創造 '+t.lead.split("-")[1]+' がそれを実現する道具</li></ul><p class="small">緑＝Ego（得意な席）／赤＝脆弱（傷つきやすい席）／ピンク＝示唆（人に満たしてほしい席）。席の並びは上段が位置1〜4（意識の側）、下段が位置5〜8（無意識の側）</p></article>';
  }).join("");
 }
 renderSoc("all");

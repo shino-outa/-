@@ -482,7 +482,19 @@ nav.top::-webkit-scrollbar{display:none}
 <div class="fon-row"><img src="assets/phon.webp" alt="前足を上げて案内する、ふぉん先輩"><div><p class="who">あんない役 ・ ふぉん先輩</p><p class="bubble">はじめまして、ふぉん先輩だよ。この本はね、「むずかしい言葉」が出てくる前に、ふだんの言葉でゆっくり説明してあるの。わからなくなったら、わたしが顔を出すところまで戻ってみてね。そこが、いちばんやさしい説明の場所だよ。</p></div></div>
 </div></header>
 
-<main class="wrap"><section class="chapter" id="contents"><h2>目次</h2><ul class="reading-links"><li><a href="intro.html">はじめに</a></li><li><a href="map.html">3つの物差しの地図</a></li><li><a href="mbti.html">MBTI</a></li><li><a href="enneagram.html">エニアグラム</a></li><li><a href="socionics.html">ソシオニクス</a></li><li><a href="compare.html">つなげて読む</a></li><li><a href="sources.html">用語・出典</a></li></ul></section><section class="chapter" id="type-index"><h2>タイプ索引</h2><label for="reading-search">タイプ名・番号で探す</label><input id="reading-search" type="search" placeholder="INFJ、タイプ4、IEI"><p id="reading-count" role="status"></p><div id="reading-results"></div></section>
+<main class="wrap"><section class="lens-lab" aria-labelledby="lens-lab-title">
+<h2 id="lens-lab-title">同じ一言、3つの見方</h2>
+<p class="lens-scene"><img src="assets/phon.webp" width="640" height="427" alt=""><span>友だちが発表の前に困っている。あなたは「一緒に練習しよう」と声をかけた。</span></p>
+<div class="lens-switch" role="group" aria-label="見方を切り替える" hidden>
+<button type="button" data-lens="mbti" aria-pressed="true" aria-controls="lens-mbti">MBTI</button>
+<button type="button" data-lens="ennea" aria-pressed="false" aria-controls="lens-ennea">エニアグラム</button>
+<button type="button" data-lens="socio" aria-pressed="false" aria-controls="lens-socio">ソシオニクス</button>
+</div>
+<div class="lens-results" aria-live="polite">
+<div id="lens-mbti" class="lens-answer" data-lens="mbti"><h3>何に気づいて、どう決めた？</h3><p>前に練習してうまくいったことを思い出し、今回も役立ちそうだと考えた。MBTIでは、情報の取り入れ方と判断のしかたに注目します。</p><a href="mbti.html">MBTIの章へ</a></div>
+<div id="lens-ennea" class="lens-answer" data-lens="ennea"><h3>なぜ手を貸したかった？</h3><p>頼れる存在でいたかったのか、一人で不安を抱えてほしくなかったのか。エニアグラムでは、行動の奥にある動機に注目します。</p><a href="enneagram.html">エニアグラムの章へ</a></div>
+<div id="lens-socio" class="lens-answer" data-lens="socio"><h3>相手と何をやり取りした？</h3><p>手順を整理して渡したら、相手はその場の反応から話し方を調整した。ソシオニクスでは、情報の扱い方と、やり取りの関係に注目します。</p><a href="socionics.html">ソシオニクスの章へ</a></div>
+</div></section><section class="chapter" id="contents"><h2>目次</h2><ul class="reading-links"><li><a href="intro.html">はじめに</a></li><li><a href="map.html">3つの物差しの地図</a></li><li><a href="mbti.html">MBTI</a></li><li><a href="enneagram.html">エニアグラム</a></li><li><a href="socionics.html">ソシオニクス</a></li><li><a href="compare.html">つなげて読む</a></li><li><a href="sources.html">用語・出典</a></li></ul></section><section class="chapter" id="type-index"><h2>タイプ索引</h2><label for="reading-search">タイプ名・番号で探す</label><input id="reading-search" type="search" placeholder="INFJ、タイプ4、IEI"><p id="reading-count" role="status"></p><div id="reading-results"></div></section>
 
 <section class="chapter" id="intro">
 <div class="ch-head"><span class="ch-num" style="background:var(--ink2)">序</span><h2>はじめに — 類型は「ラベル貼り」じゃない</h2></div><figure class="opening-diagram"><figcaption>章の見取り図</figcaption><img class="theme-diagram" src="assets/textbook-intro-light.svg" data-dark="assets/textbook-intro-dark.svg" width="360" height="210" alt="類型を自己観察に使う3つの手順"><p>類型を自己観察に使う3つの手順</p></figure>
@@ -705,18 +717,18 @@ nav.top::-webkit-scrollbar{display:none}
 <h3 class="sub">2. 最小単位は9タイプではなく「3つのセンター」</h3>
 <p>9タイプはまず、3つのグループ（センター）に分かれます。センター分けは全流派でほぼ共通の、確定度の高い土台です。</p>
 <div class="vgrid">
-<div class="vcard" style="border-color:#e8a04c;background:#fdf3e3;color:#4a3f35"><h4>本能センター ・ 8／9／1</h4><p><b>核の感情：怒り</b>　直感・境界・存在感で処理する</p><div class="chiprow"><span class="nchip">8 ＝ 怒りを外に出す</span><span class="nchip">9 ＝ 怒りを否認する</span><span class="nchip">1 ＝ 怒りを抑え統制する</span></div></div>
-<div class="vcard" style="border-color:#e58aa5;background:#fdeef3;color:#4a3f35"><h4>感情センター ・ 2／3／4</h4><p><b>核の感情：恥</b>　感情・自己イメージ・つながりで処理する</p><div class="chiprow"><span class="nchip">2 ＝ 他者の愛情で</span><span class="nchip">3 ＝ 成果のイメージで</span><span class="nchip">4 ＝ 独自性で</span></div><p class="small" style="color:#7a6a56">恥への対処のしかたが、3タイプで分かれます。</p></div>
-<div class="vcard" style="border-color:#5b9bd5;background:#e8f0fa;color:#4a3f35"><h4>思考センター ・ 5／6／7</h4><p><b>核の感情：恐れ</b>　分析・計画・安全の確保で処理する</p><div class="chiprow"><span class="nchip">5 ＝ 撤退する</span><span class="nchip">6 ＝ 権威・支援を探す</span><span class="nchip">7 ＝ 先回りして多様化する</span></div><p class="small" style="color:#7a6a56">恐れへの対処のしかたが、3タイプで分かれます。</p></div>
+<div class="vcard center-tone" data-center="gut"><h4>本能センター ・ 8／9／1</h4><p><b>核の感情：怒り</b>　直感・境界・存在感で処理する</p><div class="chiprow"><span class="nchip">8 ＝ 怒りを外に出す</span><span class="nchip">9 ＝ 怒りを否認する</span><span class="nchip">1 ＝ 怒りを抑え統制する</span></div></div>
+<div class="vcard center-tone" data-center="heart"><h4>感情センター ・ 2／3／4</h4><p><b>核の感情：恥</b>　感情・自己イメージ・つながりで処理する</p><div class="chiprow"><span class="nchip">2 ＝ 他者の愛情で</span><span class="nchip">3 ＝ 成果のイメージで</span><span class="nchip">4 ＝ 独自性で</span></div><p class="small" style="color:#7a6a56">恥への対処のしかたが、3タイプで分かれます。</p></div>
+<div class="vcard center-tone" data-center="head"><h4>思考センター ・ 5／6／7</h4><p><b>核の感情：恐れ</b>　分析・計画・安全の確保で処理する</p><div class="chiprow"><span class="nchip">5 ＝ 撤退する</span><span class="nchip">6 ＝ 権威・支援を探す</span><span class="nchip">7 ＝ 先回りして多様化する</span></div><p class="small" style="color:#7a6a56">恐れへの対処のしかたが、3タイプで分かれます。</p></div>
 </div>
 <p class="small">注：各センターの「核の感情」の言い方は主に Riso-Hudson 系の整理で、ナランホ系では別の心理力動で語られることがあります。</p>
 
 
 <div class="fig"><p class="fig-cap">図解：3つのセンターは「反応のはじまり場所」</p>
 <div class="center-tri">
-<div class="ccell" style="background:#fdf3e3;border-color:#e8a04c"><b>本能センター 8・9・1</b><br>体の直感から反応する<br><span class="small">扱いにくい感情は「怒り」</span></div>
-<div class="ccell" style="background:#fdeef3;border-color:#e58aa5"><b>感情センター 2・3・4</b><br>気持ちと自己イメージから反応する<br><span class="small">扱いにくい感情は「恥」</span></div>
-<div class="ccell" style="background:#e8f0fa;border-color:#5b9bd5"><b>思考センター 5・6・7</b><br>頭の分析と計画から反応する<br><span class="small">扱いにくい感情は「恐れ」</span></div>
+<div class="ccell center-tone" data-center="gut"><b>本能センター 8・9・1</b><br>体の直感から反応する<br><span class="small">扱いにくい感情は「怒り」</span></div>
+<div class="ccell center-tone" data-center="heart"><b>感情センター 2・3・4</b><br>気持ちと自己イメージから反応する<br><span class="small">扱いにくい感情は「恥」</span></div>
+<div class="ccell center-tone" data-center="head"><b>思考センター 5・6・7</b><br>頭の分析と計画から反応する<br><span class="small">扱いにくい感情は「恐れ」</span></div>
 </div>
 <p class="fig-note small">まず「自分はどのセンターから反応しやすいか」をつかむと、9タイプが3つずつのまとまりに見えてきます。</p></div>
 <div class="fig"><p class="fig-cap">図解：9タイプは、センター以外の物差しでも3つに分かれる</p>
@@ -1084,17 +1096,17 @@ nav.top::-webkit-scrollbar{display:none}
 <div class="fig"><p class="fig-cap">図解：欲求の階段で、3つの物差しを並べ替えてみる</p>
 <div class="pyr3" role="img" aria-label="欲求の階段5段と、3つの物差しの対応を矢印でつないだ図。左脇の上向き矢印は、下の段が満たされるほど関心が上へ向かうことを示す。MBTIの箱からは5段目の自己実現へ、ソシオニクスの箱からは4段目の承認へ矢印が伸びる。エニアグラムの箱はブラケットで3段目の所属と愛と2段目の安全にまたがってつながる。1段目の生理は土台で、どの物差しもこの上にある">
 <div class="pyr-up" aria-hidden="true"><span class="up-label">満たされるほど、関心は上へ</span><span class="up-shaft"></span></div>
-<div class="pyr3-stepcell c-step gr1"><div class="pyr3-step" style="background:#cfe3f5;width:48%">5 ・ 自己実現<span>自分らしく生きたい</span></div></div>
+<div class="pyr3-stepcell c-step gr1"><div class="pyr3-step" style="background:var(--pyramid-1);width:48%">5 ・ 自己実現<span>自分らしく生きたい</span></div></div>
 <div class="pyr3-arrow c-arrow gr1" style="color:var(--mbti)" aria-hidden="true">←</div>
 <div class="pyr3-map c-map gr1" style="border-color:var(--mbti);background:var(--mbti-bg)"><b>MBTI が照らす段</b>自分らしい心の使い方を見つけて、伸ばしていく層</div>
-<div class="pyr3-stepcell c-step gr2"><div class="pyr3-step" style="background:#d9ecc4;width:64%">4 ・ 承認<span>認められたい、役割を果たしたい</span></div></div>
+<div class="pyr3-stepcell c-step gr2"><div class="pyr3-step" style="background:var(--pyramid-2);width:64%">4 ・ 承認<span>認められたい、役割を果たしたい</span></div></div>
 <div class="pyr3-arrow c-arrow gr2" style="color:var(--soc)" aria-hidden="true">←</div>
 <div class="pyr3-map c-map gr2" style="border-color:var(--soc);background:var(--soc-bg)"><b>ソシオニクス が照らす段</b>社会の中でどんな役割を担い、どう認められたいか、という層</div>
-<div class="pyr3-stepcell c-step gr3"><div class="pyr3-step" style="background:#fdeec0;width:80%">3 ・ 所属と愛<span>人とつながりたい</span></div></div>
-<div class="pyr3-stepcell c-step gr4"><div class="pyr3-step" style="background:#fbd9a8;width:92%">2 ・ 安全<span>安心したい、安定していたい</span></div></div>
+<div class="pyr3-stepcell c-step gr3"><div class="pyr3-step" style="background:var(--pyramid-3);width:80%">3 ・ 所属と愛<span>人とつながりたい</span></div></div>
+<div class="pyr3-stepcell c-step gr4"><div class="pyr3-step" style="background:var(--pyramid-4);width:92%">2 ・ 安全<span>安心したい、安定していたい</span></div></div>
 <div class="pyr3-bracket" aria-hidden="true"><span class="brk"></span><span class="barr">←</span></div>
 <div class="pyr3-map span" style="border-color:var(--enn);background:var(--enn-bg)"><b>エニアグラム が照らす段（2〜3段）</b>「何を怖れ、何を強く求めるか」という原動力の層。左のブラケットのとおり、安全（2段）から所属（3段）にまたがります</div>
-<div class="pyr3-stepcell c-step gr5"><div class="pyr3-step" style="background:#f7cdd8;width:100%">1 ・ 生理<span>食べる・眠る — 生きる土台</span></div></div>
+<div class="pyr3-stepcell c-step gr5"><div class="pyr3-step" style="background:var(--pyramid-5);width:100%">1 ・ 生理<span>食べる・眠る — 生きる土台</span></div></div>
 <div class="pyr3-arrow c-arrow gr5" style="color:var(--ink2);font-size:1.1rem" aria-hidden="true">←</div>
 <div class="pyr3-note c-map gr5">土台の段。どの物差しも、まずこの土台の上にあります</div>
 </div>

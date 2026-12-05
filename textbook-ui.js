@@ -84,3 +84,20 @@ if (/^ca-pub-\d+$/.test(publisher)) {
   });
   document.head.append(tag);
 }
+
+for (const example of document.querySelectorAll('.lens-lab')) {
+  const controls = example.querySelector('.lens-switch');
+  const choices = [...controls.querySelectorAll('button')];
+  const answers = [...example.querySelectorAll('.lens-answer')];
+  function selectLens(lens) {
+    for (const choice of choices) {
+      choice.setAttribute('aria-pressed', String(choice.dataset.lens === lens));
+    }
+    for (const answer of answers) answer.hidden = answer.dataset.lens !== lens;
+  }
+  for (const choice of choices) {
+    choice.addEventListener('click', () => selectLens(choice.dataset.lens));
+  }
+  selectLens(choices[0].dataset.lens);
+  controls.hidden = false;
+}
