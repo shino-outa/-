@@ -128,3 +128,7 @@ html:has(.toc-drawer[open]) { overflow:hidden; }
   .flow-label .arrow-narrow { display:inline; }
   .stack-steps { grid-template-columns:1fr; }
 }
+
+.illustrated-figure { margin-inline:0; }
+.illustrated-diagram { display:block; width:100%; max-width:58rem; height:auto; margin-inline:auto; border-radius:.65rem; }
+.illustrated-figure details { margin-top:.8rem; }
