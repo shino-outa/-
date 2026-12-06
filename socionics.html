@@ -469,7 +469,7 @@ nav.top::-webkit-scrollbar{display:none}
 
 </style>
 <style>.fon-row img{background:transparent;box-shadow:none}.type-grid,.func-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}</style>
-<link rel="stylesheet" href="textbook-ui.css?v=dcnh">
+<link rel="stylesheet" href="textbook-ui.css?v=flow-layout">
 </head>
 <body><nav class="top"><div class="wrap"><a class="brand" href="index.html">類型の教科書</a><label>表示 <select id="reading-theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label><button type="button" class="toc-toggle" data-open-toc aria-controls="contents">目次</button></div></nav><dialog class="toc-drawer" id="contents" aria-labelledby="toc-title"><div class="toc-heading"><h2 id="toc-title">目次</h2><form method="dialog"><button type="submit" autofocus aria-label="目次を閉じる">閉じる</button></form></div><nav aria-label="章の一覧"><ul><li><a href="intro.html">はじめに</a></li><li><a href="map.html">第0章　3つの物差し</a></li><li><a href="mbti.html">第1章　MBTI</a></li><li><a href="enneagram.html">第2章　エニアグラム</a></li><li><a href="socionics.html" aria-current="page">第3章　ソシオニクス</a></li><li><a href="socionics.html#dcnh">DCNHサブタイプ</a></li><li><a href="compare.html">第4章　つなげて読む</a></li><li><a href="sources.html">付録　用語・出典</a></li><li><a href="index.html#type-index">タイプ索引</a></li></ul></nav></dialog><main class="wrap"><section class="chapter ch-soc" id="socio">
 <div class="ch-head"><span class="ch-num">第3章</span><div><h2>ソシオニクス — 関係の教科書</h2><p>MBTIと文字が似ているのに別物。まず、その混乱を潰してから入ります。</p></div></div><figure class="opening-diagram"><figcaption>Model Aの8つの席</figcaption><img class="theme-diagram" src="assets/textbook-socio-light.svg" data-dark="assets/textbook-socio-dark.svg" width="360" height="210" alt="上から順に1〜8。2つの席で1つのブロックを構成します。"><p>上から順に1〜8。2つの席で1つのブロックを構成します。</p></figure>
@@ -657,7 +657,7 @@ nav.top::-webkit-scrollbar{display:none}
 <p class="fig-note small">クアドラの短い呼び方は、この本で付けた愛称です。仕事の例は「そのタイプが担いやすい役どころ」のイメージとして、この本が一般的な職種から割り当てたもので、古典理論そのものではなく、仕事の場面で見た応用例です。タイプで職業が決まる、という意味ではありません。</p></div>
 <div class="fig"><p class="fig-cap">図解：双対は「自分の苦手な席を、相手の得意な席が埋める」関係</p>
 <div class="flowfig" role="img" aria-label="自分の示唆・動員の席を、相手の主導・創造の席が満たす双対関係の図">
-<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">わたしの Super-Id<small>示唆・動員：自分では作れないけれど欲しい場所</small></span><span class="farrow">← 満たす</span>
+<span class="fchip" style="background:var(--pink-bg);border-color:var(--pink)">わたしの Super-Id<small>示唆・動員：自分では作れないけれど欲しい場所</small></span><span class="farrow flow-label"><span class="arrow-wide" aria-hidden="true">←</span><span class="arrow-narrow" aria-hidden="true">↑</span><span>満たす</span></span>
 <span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">相手の Ego<small>主導・創造：相手がいちばん得意な場所</small></span>
 </div>
 <p class="fig-note small">逆向きも同時に成り立つので、双対どうしは「お互いの欲しいものを、お互いが自然に持っている」形になります。</p></div>
@@ -694,11 +694,11 @@ nav.top::-webkit-scrollbar{display:none}
 </ul>
 <p>しかも、J/P反転で機械変換しても一致しない理由は他にもあります。①情報要素の定義自体がMBTIの機能定義とずれる ②MBTIは上位4機能中心だが Model A は8位置すべてに意味を与え、PoLR や示唆など MBTI に対応概念がない位置がある ③MBTIは個人の選好の理論、ソシオニクスは情報交換と関係の理論で目的が違う ④タイプ判定方法（質問紙 vs インタビュー／観察）も流派で異なる。結論：<strong>変換表は「仮説の出発点」止まり。ソシオニクスのタイプは、ソシオニクス側で独立に判定すべきです。</strong></p>
 <div class="flowfig" role="img" aria-label="MBTIのINFJは機能ではIEIに、INFPはEIIに対応し、文字のまま写すとずれることを示す図">
-<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">MBTI INFJ<small>Ni-Fe が中核</small></span><span class="farrow">→ 機能で見ると</span>
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">MBTI INFJ<small>Ni-Fe が中核</small></span><span class="farrow flow-label"><span class="arrow-wide" aria-hidden="true">→</span><span class="arrow-narrow" aria-hidden="true">↓</span><span>機能で見ると</span></span>
 <span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">IEI（INFp）<small>主導 Ni・創造 Fe</small></span>
 </div>
 <div class="flowfig" role="img" aria-label="MBTIのINFPは機能ではEIIに対応することを示す図">
-<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">MBTI INFP<small>Fi-Ne が中核</small></span><span class="farrow">→ 機能で見ると</span>
+<span class="fchip" style="background:var(--mbti-bg);border-color:var(--mbti)">MBTI INFP<small>Fi-Ne が中核</small></span><span class="farrow flow-label"><span class="arrow-wide" aria-hidden="true">→</span><span class="arrow-narrow" aria-hidden="true">↓</span><span>機能で見ると</span></span>
 <span class="fchip" style="background:var(--soc-bg);border-color:var(--soc)">EII（INFj）<small>主導 Fi・創造 Ne</small></span>
 </div>
 <p class="fig-note small" style="text-align:center">文字をそのまま写すと（INFJ→INFj）、主導機能から別の人を指してしまいます。</p>
@@ -719,6 +719,13 @@ nav.top::-webkit-scrollbar{display:none}
 </dl>
 <p class="fig-note small">接触／距離は他者との関わり方、完遂／始動は取り組み方を表します。グレンコは周囲の変化への反応も加え、D・Hは変化を拾いやすく、C・Nはその影響を受けにくい側に置きました。</p>
 </div>
+<figure class="fig">
+<figcaption class="fig-cap">「IEE-C」を2つに分けて読む</figcaption>
+<dl class="reading-diagram dcnh-code">
+  <div><dt>IEE <small>基本タイプ</small></dt><dd>価値要素を共有する組は、デルタ・クアドラ。</dd></div>
+  <div><dt>C <small>サブタイプ</small></dt><dd>同じIEEの中で、新しい案を試して展開を変える出方。</dd></div>
+</dl>
+</figure>
 <h4>同じ場面で読む｜文化祭の準備が遅れている</h4>
 <div class="vgrid dcnh-examples">
 <article class="vcard dcnh-d"><h4>D ドミナント（Dominant）</h4><p>「今日中に看板を完成させよう。私は材料を手配するね」。目標を切り、担当を決めて前進させます。前進を急ぐと、周囲の負荷を見落とすこともあります。</p></article>
@@ -728,7 +735,7 @@ nav.top::-webkit-scrollbar{display:none}
 </div>
 <details class="more deep"><summary>深掘り｜機能ペアと、タイプとの関係</summary>
 <p>グレンコの2007年の論文では、強調される機能をD＝E・P（Fe・Te）、C＝I・F（Ne・Se）、N＝L・R（Ti・Fi）、H＝S・T（Si・Ni）のペアでも説明しています。これは人道ソシオニクスでの表れ方の説明で、Model Aの機能を入れ替える手順ではありません。</p>
-<p>たとえば <b>IEE-C</b> は基本タイプがIEEで、サブタイプがCという表記です。クアドラは基本タイプが共有する価値要素の組、DCNHは同じ基本タイプの内側での違いを扱います。</p>
+
 <p>4つの会話は教科書用の架空例です。場面ごとの役割は経験や担当でも変わります。DCNHは特定流派の理論で、一度の行動からの判定や適性評価に使えることを示すものではありません。</p></details>
 <p class="small">出典　<a href="https://publishing.socionic.info/index.php/socionics/article/view/1856">グレンコ「サブタイプ論：DCNH」（2007）</a> ／ <a href="https://socioniks.net/article/?id=35">人道ソシオニクス学派の解説</a> ／ <a href="https://socioniks.net/en/article/?id=339">同学派によるIEEの4例</a></p>
 </div>

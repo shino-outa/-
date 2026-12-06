@@ -469,7 +469,7 @@ nav.top::-webkit-scrollbar{display:none}
 
 </style>
 <style>.fon-row img{background:transparent;box-shadow:none}.type-grid,.func-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}</style>
-<link rel="stylesheet" href="textbook-ui.css?v=dcnh">
+<link rel="stylesheet" href="textbook-ui.css?v=flow-layout">
 </head>
 <body><nav class="top"><div class="wrap"><a class="brand" href="index.html">類型の教科書</a><label>表示 <select id="reading-theme"><option value="system">端末設定</option><option value="light">ライト</option><option value="dark">ダーク</option></select></label><button type="button" class="toc-toggle" data-open-toc aria-controls="contents">目次</button></div></nav><dialog class="toc-drawer" id="contents" aria-labelledby="toc-title"><div class="toc-heading"><h2 id="toc-title">目次</h2><form method="dialog"><button type="submit" autofocus aria-label="目次を閉じる">閉じる</button></form></div><nav aria-label="章の一覧"><ul><li><a href="intro.html">はじめに</a></li><li><a href="map.html">第0章　3つの物差し</a></li><li><a href="mbti.html" aria-current="page">第1章　MBTI</a></li><li><a href="enneagram.html">第2章　エニアグラム</a></li><li><a href="socionics.html">第3章　ソシオニクス</a></li><li><a href="socionics.html#dcnh">DCNHサブタイプ</a></li><li><a href="compare.html">第4章　つなげて読む</a></li><li><a href="sources.html">付録　用語・出典</a></li><li><a href="index.html#type-index">タイプ索引</a></li></ul></nav></dialog><main class="wrap"><section class="chapter ch-mbti" id="mbti">
 <div class="ch-head"><span class="ch-num">第1章</span><div><h2>MBTI — 心の使い方の教科書</h2><p>※ ここで扱うのは、SNSで広く知られる「16パーソナリティ」とは別の、本来のMBTIです。</p></div></div><figure class="opening-diagram"><figcaption>8機能とスタック</figcaption><img class="theme-diagram" src="assets/textbook-mbti-light.svg" data-dark="assets/textbook-mbti-dark.svg" width="360" height="210" alt="知覚と判断に4機能ずつ。右はINFJの機能スタックの例。"><p>知覚と判断に4機能ずつ。右はINFJの機能スタックの例。</p></figure>
@@ -547,11 +547,15 @@ nav.top::-webkit-scrollbar{display:none}
 <div class="stack-step lv4"><span class="srole2">4番目 ・ 劣等機能</span><span class="scode2"><b>Se</b><span>外向感覚</span></span><span class="sdesc">いちばん苦手で、無意識に出やすい</span></div>
 </div>
 <p class="fig-note small">読み方は全タイプ共通です。段の幅はどれも同じで、上から順に「役割（小さな文字）→ 機能（大きな文字）」と読んでください。4文字コードは、この並びを暗号化したものです。</p></div>
-<ol>
-<li>コードの中央2文字（S/NとT/F）が、その人が選好する2つの機能を示します。</li>
-<li>末尾の J/P は性格の描写ではなく、<strong>「外界に見せる（外向させる）機能がどちらか」を示すポインタ</strong>です。Jなら判断機能（T/F）を、Pなら知覚機能（S/N）を外に見せます。</li>
-<li>先頭の E/I で決まります。外向型は「外に見せる機能＝主機能」。内向型は「外に見せる機能＝補助機能」で、主機能はもう一方の内向機能になります。</li>
+<figure class="fig">
+<figcaption class="fig-cap">4文字から主機能を読む｜INFJの例</figcaption>
+<ol class="reading-diagram stack-steps">
+  <li><b>1　中央の N・F</b><span>知覚は直観（N）、判断は感情（F）。</span></li>
+  <li><b>2　末尾の J</b><span>外向きは判断機能。F なので Fe。</span></li>
+  <li><b>3　先頭の I</b><span>内向型なので Fe は補助。もう一方の Ni が主機能。</span></li>
 </ol>
+<p class="fig-note small">末尾がPなら外向きは知覚機能。先頭がEなら、外向きの機能が主機能です。</p>
+</figure>
 <p>例：INFJ は J なので Fe を外に見せますが、内向型なので主機能はもう一方の Ni。スタックは Ni-Fe-Ti-Se です。INFP は P なので Ne を外に見せますが、主機能は Fi。スタックは Fi-Ne-Si-Te。<strong>「Jなのに主機能は知覚機能」「Pなのに主機能は判断機能」という逆転は、バグではなく仕様です。</strong></p>
 <div class="fig"><p class="fig-cap">図解：ストレスで「グリップ」が起きるまで</p>
 <div class="flowfig" role="img" aria-label="ふだんは主機能が働き、疲れが続くと劣等機能が未熟な形で噴出する流れの図">
